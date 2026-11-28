@@ -84,7 +84,24 @@ object Day23Test extends ZIOSpecDefault:
     ,
     test("readFile and part1 - personal input"):
       readFile("inputs/Day23.txt")
-        .map(input => assertTrue(input.size == 26 && part1(input) == 12560)),
+        .map(input => assertTrue(input.size == 26 && part1(input) == 12560))
+    ,
+    test("part2 - official example ends with a = 3"):
+      assertTrue(parse("sample", officialExample).map(part2) == Right(3))
+    ,
+    test("part2 - collapsing a countdown loop matches a faithful step run"):
+      val countdown = Seq(
+        Copy(Literal(5), C),
+        Increment(A),
+        Decrement(C),
+        JumpNotZero(RegisterValue(C), Literal(-2)),
+      )
+      val collapsed = part2(countdown)
+      val faithful = execute(countdown, Registers(a = 12, b = 0, c = 0, d = 0)).a
+      assertTrue(collapsed == faithful && collapsed == 17)
+    ,
+    test("readFile and part2 - personal input"):
+      readFile("inputs/Day23.txt").map(input => assertTrue(part2(input) == 479009120)),
   )
 
   end spec
