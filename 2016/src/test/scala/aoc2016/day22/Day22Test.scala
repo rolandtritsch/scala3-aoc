@@ -51,7 +51,14 @@ object Day22Test extends ZIOSpecDefault:
       assertTrue(part1(input) == 7)
     ,
     test("part1 - personal input"):
-      readFile("inputs/Day22.txt").map(input => assertTrue(part1(input) == 924)),
+      readFile("inputs/Day22.txt").map(input => assertTrue(part1(input) == 924))
+    ,
+    test("part2 - official example needs 7 steps"):
+      val input = parse("sample", example).toOption.get
+      assertTrue(part2(input) == Some(7))
+    ,
+    test("part2 - personal input"):
+      readFile("inputs/Day22.txt").map(input => assertTrue(part2(input) == Some(213))),
   )
 
   end spec
