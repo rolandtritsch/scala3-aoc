@@ -6301,6 +6301,74 @@
         "observedAt": "2026-11-28T17:58:16.513766+00:00"
       },
       "verdict": "That's the right answer! You are one gold star closer to fixing the sleigh. You have completed Day 22! You can [Shareon Bluesky Twitter Mastodon] this victory or [Return to Your Advent Calendar]."
+    },
+    "2016/23/1": {
+      "at": "2026-11-28T18:22:23.374926+00:00",
+      "attempt": 0,
+      "kind": "computational",
+      "outcome": "accepted",
+      "receipt": {
+        "answer": "12560",
+        "commit": "a9a58bdf8b2acade82dbcc3fcc6101aedbb9bbf9",
+        "day": 23,
+        "files": {
+          "2016/.scalafix.conf": "d2ab634ad8b7e126aa6c0e8d6553de8d1cc762cc615f85e5c274a32ffb8aab8a",
+          "2016/.scalafix/FunctionEndMarkers.scala": "53d0291feef3fe3c14ba911c96db50858209fd642baa6b1a73ad4804787c4742",
+          "2016/.scalafmt.conf": "b2791fe044d79a5cfceffb0f4f5afabce5a9c7874b56b5dce073e01972117b24",
+          "2016/.tool-versions": "e083b84be3727290ae24bd48449cb66a3d852defdfc47f14c56e9d6e75adf73a",
+          "2016/build.sbt": "4b042505fadfdb593d3d8fb25d76b0a1d59f23d496161bc8b401de8b347d394e",
+          "2016/project/build.properties": "a3b9ff27fef238140095357b541756cbfd22196f8583503e1d2b7ea1ddf9793e",
+          "2016/project/plugins.sbt": "c2fed9f4cecd751a2ceaab0fc3c54c95657e7dc627424452e1dc55403bbe4d05",
+          "2016/src/main/resources/inputs/Day23.txt": "2d64d5f2eabf138be32149d62950efeedfb8d5b81e10242cfef991371b3daf40",
+          "2016/src/main/resources/logback.xml": "95543602f128c0a5c6e037e1b4f98aa27cff290f1310b90d03dc7624b052f6a5",
+          "2016/src/main/scala/aoc2016/day23/Execute.scala": "4a4632b69d834245fb55fc8664d387b82b71fdbcfb043ce92a7f8fbd4529e5ac",
+          "2016/src/main/scala/aoc2016/day23/Instruction.scala": "f5a978ff66f7d4d085330965b5b3efc4b5314839727c7406066ec41019bbbe76",
+          "2016/src/main/scala/aoc2016/day23/Parse.scala": "6c8737693660245a8698d04130f9ed3b355a92d1f54bb5ee9c2deeba0aa71be6",
+          "2016/src/main/scala/aoc2016/day23/Part1.scala": "0f1e6e81661f5d67871ce3dfd566f81086a64ef72d84c059da1fe0c8d2b5b663",
+          "2016/src/main/scala/aoc2016/day23/ReadFile.scala": "c68151dbbb9d052160dfa93d684c92925729b6363704bf14d5f54bcf7b751e17",
+          "2016/src/main/scala/aoc2016/day23/Register.scala": "5dc9064f5198f505e1576c3a2314ef0d66e78d82028c0dcffa9afa4838e2078b",
+          "2016/src/main/scala/aoc2016/day23/Registers.scala": "41a9998bd3344dcc1a9ba21a960d0292133002b78891e7d3e5bee50a5353d37d",
+          "2016/src/main/scala/aoc2016/day23/Value.scala": "c16b0b8d82db152c02429765cb2f87e7c5311aac38b17cb46c598ac9084585e1",
+          "2016/src/main/scala/aoc2016/package.scala": "fa1a7229c307685b8f035b345ea8d066df82c6e9e741afe9ce97ae91d2e43672",
+          "2016/src/main/scala/aoc2016/util/AocError.scala": "c0c37b3ea32689cac220f8be04be54f973a2064831eb8108480ec5a1dc3fe99e",
+          "2016/src/main/scala/aoc2016/util/ReadResource.scala": "28a85e8ad3d8e783b56988eb1436844d52d2a29aa9e4131b8e927d515b6427c5",
+          "2016/src/test/resources/logback-test.xml": "95543602f128c0a5c6e037e1b4f98aa27cff290f1310b90d03dc7624b052f6a5",
+          "2016/src/test/resources/tests/GridTest-Large.txt": "62e0cefe3b2a66e1833939eacfcd6ea736d45541527c632aedd8df041a4b840a",
+          "2016/src/test/resources/tests/GridTest-Medium.txt": "2e27b2bc827961a77653f5152cb73ee9b3e0986c56bd149769d64fa5fde35475",
+          "2016/src/test/resources/tests/GridTest-NoBoundaries.txt": "e21a84e37c3f59650ffe6b261953862eca119b910519932f5a1c0f777b0d3786",
+          "2016/src/test/resources/tests/GridTest-NoPath.txt": "76f7bb89a1980b16596f64c8e4785ae72cec1b5dd573dcb44ee91bfef3b9567e",
+          "2016/src/test/resources/tests/GridTest-Simple.txt": "159304462e6947c9f9558cca60bec1a94374358874fab1d0be9df1a44d275d11",
+          "2016/src/test/resources/tests/GridTest-Small.txt": "fe66eddc6bd5b3c1a1fcd9d902adc353616b78ef878cbb343dbcec784b4cb8c8",
+          "2016/src/test/resources/tests/GridTest-SmallMedium.txt": "0de234a357c61b07bf695979a92cc85a9e6100c5085c253eb3c8dee687ea7e32",
+          "2016/src/test/resources/tests/GridTest.txt": "159304462e6947c9f9558cca60bec1a94374358874fab1d0be9df1a44d275d11",
+          "2016/src/test/scala/aoc2016/day23/Day23Test.scala": "fea9ffc591ab9f3e069189880d66f5b9b8c66533eab3f298c214662b6fa87eeb"
+        },
+        "formatting": "passed",
+        "owner": {
+          "company": "61fdfdaf-9385-4c0c-a3df-dbe63e3fef33",
+          "generation": "c38cffb3-d798-495a-8b0f-ce65d4a0121e"
+        },
+        "part": 1,
+        "runner": "passed",
+        "schema": 1,
+        "tests": "passed",
+        "verification": {
+          "tree": "0fe856b70d099888e274e184a0ebb1c77d0f3c49",
+          "yearChecksAt": "2026-11-28T18:22:21.744484+00:00",
+          "yearChecksCommit": "a9a58bdf8b2acade82dbcc3fcc6101aedbb9bbf9"
+        },
+        "verifiedAt": "2026-11-28T18:22:22.467121+00:00",
+        "year": 2016
+      },
+      "site": {
+        "account": "b412c0ed92a2fe625f069cc5c6e27115bc25830227e8b4d96cbfa2b5f5eaa3e1",
+        "answers": [
+          "12560"
+        ],
+        "complete": 1,
+        "observedAt": "2026-11-28T18:22:23.846760+00:00"
+      },
+      "verdict": "That's the right answer! You are one gold star closer to fixing the sleigh. [Continue to Part Two]"
     }
   },
   "schema": 1
