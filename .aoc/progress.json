@@ -7156,6 +7156,70 @@
         "complete": 2,
         "observedAt": "2026-11-29T22:25:16.013404+00:00"
       }
+    },
+    "2017/04/2": {
+      "kind": "compare_only",
+      "outcome": "accepted",
+      "receipt": {
+        "answer": "265",
+        "commit": "c71902a2f7f0bae34459804d9eeb2adae236ea08",
+        "day": 4,
+        "files": {
+          "2017/.scalafix.conf": "d2ab634ad8b7e126aa6c0e8d6553de8d1cc762cc615f85e5c274a32ffb8aab8a",
+          "2017/.scalafix/FunctionEndMarkers.scala": "53d0291feef3fe3c14ba911c96db50858209fd642baa6b1a73ad4804787c4742",
+          "2017/.scalafmt.conf": "b2791fe044d79a5cfceffb0f4f5afabce5a9c7874b56b5dce073e01972117b24",
+          "2017/.tool-versions": "e083b84be3727290ae24bd48449cb66a3d852defdfc47f14c56e9d6e75adf73a",
+          "2017/build.sbt": "d0f066c249a182ebb7e3638ecd173e40ab3c6465340f5fe467bc2f2510d03407",
+          "2017/project/build.properties": "a3b9ff27fef238140095357b541756cbfd22196f8583503e1d2b7ea1ddf9793e",
+          "2017/project/plugins.sbt": "c2fed9f4cecd751a2ceaab0fc3c54c95657e7dc627424452e1dc55403bbe4d05",
+          "2017/src/main/resources/inputs/Day04.txt": "57c2342872693a6d4c368dc3900f32b376c83b6fe8bca16d835e45e86d5b8629",
+          "2017/src/main/resources/inputs/Day04Test.txt": "676cdb3e590570503386dabe6c19892b0d51e98077f6dd4756311ea33c025e2f",
+          "2017/src/main/resources/logback.xml": "95543602f128c0a5c6e037e1b4f98aa27cff290f1310b90d03dc7624b052f6a5",
+          "2017/src/main/scala/aoc2017/day04/Input.scala": "d3254d5bb417c26ac7174b23ce5291f176d579820f26db8ca124b8ceb8db57e1",
+          "2017/src/main/scala/aoc2017/day04/Part1.scala": "1094b7b51caf036588796ceb3911006b3efdfd3840279cafbb3983e2e0fe5c99",
+          "2017/src/main/scala/aoc2017/day04/Part2.scala": "532dd27828b7ed77a84a7181b3cceed4d4a5a2c129dec5a8759f7f3237cf2315",
+          "2017/src/main/scala/aoc2017/day04/Passphrase.scala": "1bfbadd9aeacfa04bf8510a58a1bacdda2b9d006f9051652c20697b08c4e03bd",
+          "2017/src/main/scala/aoc2017/day04/ReadFile.scala": "21ca64d5400ba03b8f564a8f81d4f0896273d188c447d0faa07afb82e7eca8a9",
+          "2017/src/main/scala/aoc2017/package.scala": "62ab99b4e67f55f33c493acb1762cfcc3835ba9665595fa99a74022f355432a4",
+          "2017/src/main/scala/aoc2017/util/AocError.scala": "f9ea1e0438a62e96f9890eb7c26f65d6363486de0043e767d0ead546b1453618",
+          "2017/src/main/scala/aoc2017/util/ReadResource.scala": "eec04850a84ded5755b7843f12dfbbba81a471e741c87a9e6b579ce1b4d59b83",
+          "2017/src/test/resources/logback-test.xml": "95543602f128c0a5c6e037e1b4f98aa27cff290f1310b90d03dc7624b052f6a5",
+          "2017/src/test/resources/tests/GridTest-Large.txt": "62e0cefe3b2a66e1833939eacfcd6ea736d45541527c632aedd8df041a4b840a",
+          "2017/src/test/resources/tests/GridTest-Medium.txt": "2e27b2bc827961a77653f5152cb73ee9b3e0986c56bd149769d64fa5fde35475",
+          "2017/src/test/resources/tests/GridTest-NoBoundaries.txt": "e21a84e37c3f59650ffe6b261953862eca119b910519932f5a1c0f777b0d3786",
+          "2017/src/test/resources/tests/GridTest-NoPath.txt": "76f7bb89a1980b16596f64c8e4785ae72cec1b5dd573dcb44ee91bfef3b9567e",
+          "2017/src/test/resources/tests/GridTest-Simple.txt": "159304462e6947c9f9558cca60bec1a94374358874fab1d0be9df1a44d275d11",
+          "2017/src/test/resources/tests/GridTest-Small.txt": "fe66eddc6bd5b3c1a1fcd9d902adc353616b78ef878cbb343dbcec784b4cb8c8",
+          "2017/src/test/resources/tests/GridTest-SmallMedium.txt": "0de234a357c61b07bf695979a92cc85a9e6100c5085c253eb3c8dee687ea7e32",
+          "2017/src/test/resources/tests/GridTest.txt": "159304462e6947c9f9558cca60bec1a94374358874fab1d0be9df1a44d275d11",
+          "2017/src/test/scala/aoc2017/day04/Day04Test.scala": "97c2988fc50df821d84fd1393be0d6f69402bafd99fa8c845731cc972f19da7c"
+        },
+        "formatting": "passed",
+        "owner": {
+          "company": "61fdfdaf-9385-4c0c-a3df-dbe63e3fef33",
+          "generation": "c38cffb3-d798-495a-8b0f-ce65d4a0121e"
+        },
+        "part": 2,
+        "runner": "passed",
+        "schema": 1,
+        "tests": "passed",
+        "verification": {
+          "tree": "1c5e84d9dc40ab642264c4ebac67092b748b76ce",
+          "yearChecksAt": "2026-11-29T22:37:33.071672+00:00",
+          "yearChecksCommit": "c71902a2f7f0bae34459804d9eeb2adae236ea08"
+        },
+        "verifiedAt": "2026-11-29T22:37:33.891654+00:00",
+        "year": 2017
+      },
+      "site": {
+        "account": "b412c0ed92a2fe625f069cc5c6e27115bc25830227e8b4d96cbfa2b5f5eaa3e1",
+        "answers": [
+          "383",
+          "265"
+        ],
+        "complete": 2,
+        "observedAt": "2026-11-29T22:38:08.211717+00:00"
+      }
     }
   },
   "schema": 1
