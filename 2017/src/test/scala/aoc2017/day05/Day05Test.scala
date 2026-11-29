@@ -23,7 +23,13 @@ object Day05Test extends ZIOSpecDefault:
         .map(obtained => assertTrue(obtained.offsets.take(5).map(_.value) == Seq(0, 1, 0, 0, 1)))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day05.txt").map(input => assertTrue(part1(input) == part1Answer)),
+      readFile("inputs/Day05.txt").map(input => assertTrue(part1(input) == part1Answer))
+    ,
+    test("part2 - example from problem"):
+      assertTrue(part2(Input(Seq(0, 3, 0, 1, -3).map(Offset(_).toOption.get))) == 10)
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day05.txt").map(input => assertTrue(part2(input) == 29629538)),
   )
   end spec
 
