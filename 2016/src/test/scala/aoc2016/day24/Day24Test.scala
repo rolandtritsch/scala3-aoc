@@ -49,8 +49,17 @@ object Day24Test extends ZIOSpecDefault:
     test("part1 - a single landmark needs no steps"):
       assertTrue(parse("sample", "#0#").map(part1) == Right(Some(0)))
     ,
+    test("part2 - official example returns to the start in 20 steps"):
+      assertTrue(parse("sample", officialExample).map(part2) == Right(Some(20)))
+    ,
+    test("part2 - a single landmark needs no steps"):
+      assertTrue(parse("sample", "#0#").map(part2) == Right(Some(0)))
+    ,
     test("readFile and part1 - personal input"):
-      readFile("inputs/Day24.txt").map(input => assertTrue(part1(input) == Some(456))),
+      readFile("inputs/Day24.txt").map(input => assertTrue(part1(input) == Some(456)))
+    ,
+    test("readFile and part2 - personal input"):
+      readFile("inputs/Day24.txt").map(input => assertTrue(part2(input) == Some(704))),
   )
 
   end spec

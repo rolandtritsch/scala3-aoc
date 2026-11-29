@@ -148,6 +148,9 @@ object Main extends ZIOAppDefault:
       answer24 <- ZIO
         .fromEither(day24.part1(input24).toRight(AocError.ValidationError("Day24 has no route")))
       _ <- Console.printLine(s"Day24 - part1: $answer24").orDie
+      answer24Part2 <- ZIO
+        .fromEither(day24.part2(input24).toRight(AocError.ValidationError("Day24 has no route")))
+      _ <- Console.printLine(s"Day24 - part2: $answer24Part2").orDie
     yield ()
 
   def run: ZIO[Any, Any, Unit] = program.tapError(e => ZIO.logError(s"run failed: $e"))
