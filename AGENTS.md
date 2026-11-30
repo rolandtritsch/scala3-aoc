@@ -33,8 +33,9 @@ python3 "$AOC_RUNTIME_DIR/scripts/entry.py" publish --answer ANSWER --files YEAR
 
 Only CTO assigns stages and advances progress. `.aoc/owner.json` binds the
 repository to one company generation. `.aoc/progress.json` records verified
-per-part completion against the authenticated AoC account. `LAST.md` is
-historical and must not control selection. The workspace is a cache, never
+per-part completion against the authenticated AoC account. The retired
+`LAST.md` cursor and its `aoc-last` block are no longer present; selection is
+derived from repository plus site evidence. The workspace is a cache, never
 an authority for acceptance or published state.
 
 The helper verifies formatting, positive executed assigned-day tests,
