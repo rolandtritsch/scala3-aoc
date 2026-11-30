@@ -5,6 +5,7 @@ import zio.test.*
 object Day06Test extends ZIOSpecDefault:
 
   private val part1Answer = 14029
+  private val part2Answer = 2765
 
   def spec: Spec[Any, Any] = suite("Day06")(
     test("parse - rejects empty input"):
@@ -18,7 +19,14 @@ object Day06Test extends ZIOSpecDefault:
       assertTrue(part1(input) == 5)
     ,
     test("part1 - real input"):
-      readFile("inputs/Day06.txt").map(input => assertTrue(part1(input) == part1Answer)),
+      readFile("inputs/Day06.txt").map(input => assertTrue(part1(input) == part1Answer))
+    ,
+    test("part2 - example from problem"):
+      val input = Input(Vector(0, 2, 7, 0))
+      assertTrue(part2(input) == 4)
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day06.txt").map(input => assertTrue(part2(input) == part2Answer)),
   )
   end spec
 
