@@ -5,6 +5,7 @@ import zio.test.*
 object Day10Test extends ZIOSpecDefault:
 
   private val part1Answer = 4114
+  private val part2Answer = "2f8c3d2100fdd57cec130d928b0fd2dd"
 
   def spec: Spec[Any, Any] = suite("Day10")(
     test("parse - rejects empty input"):
@@ -30,7 +31,23 @@ object Day10Test extends ZIOSpecDefault:
         .map(obtained => assertTrue(parse("sample", "3,4,1,5") == Right(obtained)))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day10.txt").map(input => assertTrue(part1(input) == part1Answer)),
+      readFile("inputs/Day10.txt").map(input => assertTrue(part1(input) == part1Answer))
+    ,
+    test("part2 - empty string example"):
+      assertTrue(part2("") == "a2582a3a0e66e6e86e3812dcb672a272")
+    ,
+    test("part2 - AoC 2017 example"):
+      assertTrue(part2("AoC 2017") == "33efeb34ea91902bb2f59c9920caa6cd")
+    ,
+    test("part2 - 1,2,3 example"):
+      assertTrue(part2("1,2,3") == "3efbe78a8d82f29979031a4aa0b16a9d")
+    ,
+    test("part2 - 1,2,4 example"):
+      assertTrue(part2("1,2,4") == "63960835bcdc130f0b66d7ff4f6a5a8e")
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day10.txt")
+        .map(input => assertTrue(part2(input.lengths.map(_.value).mkString(",")) == part2Answer)),
   )
   end spec
 
