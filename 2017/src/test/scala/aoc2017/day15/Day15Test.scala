@@ -17,7 +17,14 @@ object Day15Test extends ZIOSpecDefault:
       assertTrue(part1(input) == 588)
     ,
     test("part1 real input"):
-      for input <- readFile("inputs/Day15.txt") yield assertTrue(part1(input) == 594),
+      for input <- readFile("inputs/Day15.txt") yield assertTrue(part1(input) == 594)
+    ,
+    test("part2 example"):
+      val input = parse("test", exampleInput).toOption.get
+      assertTrue(part2(input) == 309)
+    ,
+    test("part2 real input"):
+      for input <- readFile("inputs/Day15.txt") yield assertTrue(part2(input) == 328),
   )
   end spec
 
