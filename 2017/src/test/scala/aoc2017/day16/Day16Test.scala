@@ -16,7 +16,14 @@ object Day16Test extends ZIOSpecDefault:
       assertTrue(dance(moves, 5) == "baedc")
     ,
     test("part1 real input"):
-      for input <- readFile("inputs/Day16.txt") yield assertTrue(part1(input) == "bijankplfgmeodhc"),
+      for input <- readFile("inputs/Day16.txt") yield assertTrue(part1(input) == "bijankplfgmeodhc")
+    ,
+    test("part2 example (two dances)"):
+      val moves = parse("test", exampleInput).toOption.get
+      assertTrue(danceTimes(moves, 5, 2) == "ceadb")
+    ,
+    test("part2 real input"):
+      for input <- readFile("inputs/Day16.txt") yield assertTrue(part2(input) == "bpjahknliomefdgc"),
   )
   end spec
 
