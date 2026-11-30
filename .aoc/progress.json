@@ -7783,6 +7783,68 @@
         "complete": 2,
         "observedAt": "2026-11-30T03:21:48.731324+00:00"
       }
+    },
+    "2017/09/2": {
+      "kind": "compare_only",
+      "outcome": "accepted",
+      "receipt": {
+        "answer": "4522",
+        "commit": "c1e625c73f8673d64d48e015afebd889de4c63af",
+        "day": 9,
+        "files": {
+          "2017/.scalafix.conf": "d2ab634ad8b7e126aa6c0e8d6553de8d1cc762cc615f85e5c274a32ffb8aab8a",
+          "2017/.scalafix/FunctionEndMarkers.scala": "53d0291feef3fe3c14ba911c96db50858209fd642baa6b1a73ad4804787c4742",
+          "2017/.scalafmt.conf": "b2791fe044d79a5cfceffb0f4f5afabce5a9c7874b56b5dce073e01972117b24",
+          "2017/.tool-versions": "e083b84be3727290ae24bd48449cb66a3d852defdfc47f14c56e9d6e75adf73a",
+          "2017/build.sbt": "d0f066c249a182ebb7e3638ecd173e40ab3c6465340f5fe467bc2f2510d03407",
+          "2017/project/build.properties": "a3b9ff27fef238140095357b541756cbfd22196f8583503e1d2b7ea1ddf9793e",
+          "2017/project/plugins.sbt": "c2fed9f4cecd751a2ceaab0fc3c54c95657e7dc627424452e1dc55403bbe4d05",
+          "2017/src/main/resources/inputs/Day09.txt": "85f419f0aab31b1269b4bd4bc5e563c5ce16297cd78bae65fe2332d3d220f6be",
+          "2017/src/main/resources/logback.xml": "95543602f128c0a5c6e037e1b4f98aa27cff290f1310b90d03dc7624b052f6a5",
+          "2017/src/main/scala/aoc2017/day09/Input.scala": "d5c50d6c2a49e9e5e6a79dd947b8906d5d8328c3226aa543502f4b82dc7c4d0b",
+          "2017/src/main/scala/aoc2017/day09/Part1.scala": "ec0a7ab83fdd90c06a3cf992cb89c8d6dd21df86f3b22f659338738634ba59a7",
+          "2017/src/main/scala/aoc2017/day09/Part2.scala": "43e1c2342c0011dfb4bf06d49ae8f66faba175299c6067e80e884793794bd2e3",
+          "2017/src/main/scala/aoc2017/day09/ReadFile.scala": "98d7b3d1f8030a3dacdfbec35637b0819e79e40e64bbf5b2f4f222d39ca5f05d",
+          "2017/src/main/scala/aoc2017/package.scala": "62ab99b4e67f55f33c493acb1762cfcc3835ba9665595fa99a74022f355432a4",
+          "2017/src/main/scala/aoc2017/util/AocError.scala": "f9ea1e0438a62e96f9890eb7c26f65d6363486de0043e767d0ead546b1453618",
+          "2017/src/main/scala/aoc2017/util/ReadResource.scala": "eec04850a84ded5755b7843f12dfbbba81a471e741c87a9e6b579ce1b4d59b83",
+          "2017/src/test/resources/logback-test.xml": "95543602f128c0a5c6e037e1b4f98aa27cff290f1310b90d03dc7624b052f6a5",
+          "2017/src/test/resources/tests/GridTest-Large.txt": "62e0cefe3b2a66e1833939eacfcd6ea736d45541527c632aedd8df041a4b840a",
+          "2017/src/test/resources/tests/GridTest-Medium.txt": "2e27b2bc827961a77653f5152cb73ee9b3e0986c56bd149769d64fa5fde35475",
+          "2017/src/test/resources/tests/GridTest-NoBoundaries.txt": "e21a84e37c3f59650ffe6b261953862eca119b910519932f5a1c0f777b0d3786",
+          "2017/src/test/resources/tests/GridTest-NoPath.txt": "76f7bb89a1980b16596f64c8e4785ae72cec1b5dd573dcb44ee91bfef3b9567e",
+          "2017/src/test/resources/tests/GridTest-Simple.txt": "159304462e6947c9f9558cca60bec1a94374358874fab1d0be9df1a44d275d11",
+          "2017/src/test/resources/tests/GridTest-Small.txt": "fe66eddc6bd5b3c1a1fcd9d902adc353616b78ef878cbb343dbcec784b4cb8c8",
+          "2017/src/test/resources/tests/GridTest-SmallMedium.txt": "0de234a357c61b07bf695979a92cc85a9e6100c5085c253eb3c8dee687ea7e32",
+          "2017/src/test/resources/tests/GridTest.txt": "159304462e6947c9f9558cca60bec1a94374358874fab1d0be9df1a44d275d11",
+          "2017/src/test/scala/aoc2017/day09/Day09Test.scala": "507fb559c8625ca184ed67cbe81788c611b643c2677277b39f9121d172d00c4b"
+        },
+        "formatting": "passed",
+        "owner": {
+          "company": "61fdfdaf-9385-4c0c-a3df-dbe63e3fef33",
+          "generation": "c38cffb3-d798-495a-8b0f-ce65d4a0121e"
+        },
+        "part": 2,
+        "runner": "passed",
+        "schema": 1,
+        "tests": "passed",
+        "verification": {
+          "tree": "3649654ce76b232b287854a9166cdaa0e3c9feb7",
+          "yearChecksAt": "2026-11-30T03:36:14.148557+00:00",
+          "yearChecksCommit": "c1e625c73f8673d64d48e015afebd889de4c63af"
+        },
+        "verifiedAt": "2026-11-30T03:36:15.028884+00:00",
+        "year": 2017
+      },
+      "site": {
+        "account": "b412c0ed92a2fe625f069cc5c6e27115bc25830227e8b4d96cbfa2b5f5eaa3e1",
+        "answers": [
+          "10800",
+          "4522"
+        ],
+        "complete": 2,
+        "observedAt": "2026-11-30T03:36:53.587544+00:00"
+      }
     }
   },
   "schema": 1
