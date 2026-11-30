@@ -25,6 +25,13 @@ object Day13Test extends ZIOSpecDefault:
     test("part1 real input") {
       for input <- readFile("inputs/Day13.txt") yield assert(part1(input))(equalTo(1632))
     },
+    test("part2 example") {
+      val input = parse("test", exampleInput).toOption.get
+      assert(part2(input))(equalTo(10L))
+    },
+    test("part2 real input") {
+      for input <- readFile("inputs/Day13.txt") yield assert(part2(input))(equalTo(3834136L))
+    },
   )
   end spec
 
