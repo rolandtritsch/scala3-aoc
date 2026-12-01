@@ -9,4 +9,5 @@ project/target/
 .claude/
 .devcontainer
 __pycache__/
+.paperclip-runtime/
 !.tool-versions
