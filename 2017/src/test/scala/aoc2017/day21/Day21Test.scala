@@ -22,10 +22,15 @@ object Day21Test extends ZIOSpecDefault:
         .map(book => assertTrue(onCountAfter(book, startGrid, 2) == 12))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day21.txt").map(book => assertTrue(part1(book) == part1Answer)),
+      readFile("inputs/Day21.txt").map(book => assertTrue(part1(book) == part1Answer))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day21.txt").map(book => assertTrue(part2(book) == part2Answer)),
   )
   end spec
 
   private val part1Answer: Int = 205
+
+  private val part2Answer: Int = 3389823
 
 end Day21Test
