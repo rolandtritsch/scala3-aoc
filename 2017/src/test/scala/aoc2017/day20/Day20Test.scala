@@ -6,8 +6,15 @@ object Day20Test extends ZIOSpecDefault:
 
   private val part1Answer = 243
 
+  private val part2Answer = 648
+
   private val example = """p=<3,0,0>, v=<2,0,0>, a=<-1,0,0>
                           |p=<4,0,0>, v=<0,0,0>, a=<-2,0,0>""".stripMargin
+
+  private val collisionExample = """p=<-6,0,0>, v=<3,0,0>, a=<0,0,0>
+                                   |p=<-4,0,0>, v=<2,0,0>, a=<0,0,0>
+                                   |p=<-2,0,0>, v=<1,0,0>, a=<0,0,0>
+                                   |p=<3,0,0>, v=<-1,0,0>, a=<0,0,0>""".stripMargin
 
   def spec: Spec[Any, Any] = suite("Day20")(
     test("parse - rejects empty input"):
@@ -21,7 +28,14 @@ object Day20Test extends ZIOSpecDefault:
       assertTrue(part1(input) == 0)
     ,
     test("part1 - real input"):
-      readFile("inputs/Day20.txt").map(input => assertTrue(part1(input) == part1Answer)),
+      readFile("inputs/Day20.txt").map(input => assertTrue(part1(input) == part1Answer))
+    ,
+    test("part2 - example leaves one particle"):
+      val input = parse("example", collisionExample).toOption.get
+      assertTrue(part2(input) == 1)
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day20.txt").map(input => assertTrue(part2(input) == part2Answer)),
   )
   end spec
 
