@@ -6,6 +6,8 @@ object Day10Test extends ZIOSpecDefault:
 
   private val part1Answer = "GFNKCGGH"
 
+  private val part2Answer = 10274
+
   private val example = """position=< 9,  1> velocity=< 0,  2>
                           |position=< 7,  0> velocity=<-1,  0>
                           |position=< 3, -2> velocity=<-1,  1>
@@ -64,8 +66,14 @@ object Day10Test extends ZIOSpecDefault:
     test("part1 - example"):
       assertTrue(parse("sample", example).map(part1) == Right("HI"))
     ,
+    test("part2 - example"):
+      assertTrue(parse("sample", example).map(part2) == Right(3))
+    ,
     test("readFile - part1 answer"):
-      readFile("inputs/Day10.txt").map(stars => assertTrue(part1(stars) == part1Answer)),
+      readFile("inputs/Day10.txt").map(stars => assertTrue(part1(stars) == part1Answer))
+    ,
+    test("readFile - part2 answer"):
+      readFile("inputs/Day10.txt").map(stars => assertTrue(part2(stars) == part2Answer)),
   )
   end spec
 
