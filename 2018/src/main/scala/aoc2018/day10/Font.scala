@@ -9,7 +9,7 @@ package aoc2018.day10
   */
 private[day10] val Font: Map[String, Char] = Map(
   // Real-input font (6 columns, 10 rows).
-  letter('R')(""".####.
+  letter('G')(""".####.
               |#....#
               |#.....
               |#.....

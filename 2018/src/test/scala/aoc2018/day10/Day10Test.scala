@@ -4,7 +4,7 @@ import zio.test.*
 
 object Day10Test extends ZIOSpecDefault:
 
-  private val part1Answer = "RFNKCRRH"
+  private val part1Answer = "GFNKCGGH"
 
   private val example = """position=< 9,  1> velocity=< 0,  2>
                           |position=< 7,  0> velocity=<-1,  0>
