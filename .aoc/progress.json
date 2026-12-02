@@ -9041,6 +9041,333 @@
         "complete": 2,
         "observedAt": "2026-11-30T20:21:25.700507+00:00"
       }
+    },
+    "2017/19/2": {
+      "kind": "compare_only",
+      "outcome": "accepted",
+      "receipt": {
+        "answer": "17736",
+        "commit": "1a3d893e2b847c88aea106184dcb729fb81d40e0",
+        "day": 19,
+        "files": {
+          "2017/.scalafix.conf": "d2ab634ad8b7e126aa6c0e8d6553de8d1cc762cc615f85e5c274a32ffb8aab8a",
+          "2017/.scalafix/FunctionEndMarkers.scala": "53d0291feef3fe3c14ba911c96db50858209fd642baa6b1a73ad4804787c4742",
+          "2017/.scalafmt.conf": "b2791fe044d79a5cfceffb0f4f5afabce5a9c7874b56b5dce073e01972117b24",
+          "2017/.tool-versions": "e083b84be3727290ae24bd48449cb66a3d852defdfc47f14c56e9d6e75adf73a",
+          "2017/build.sbt": "d0f066c249a182ebb7e3638ecd173e40ab3c6465340f5fe467bc2f2510d03407",
+          "2017/project/build.properties": "a3b9ff27fef238140095357b541756cbfd22196f8583503e1d2b7ea1ddf9793e",
+          "2017/project/plugins.sbt": "c2fed9f4cecd751a2ceaab0fc3c54c95657e7dc627424452e1dc55403bbe4d05",
+          "2017/src/main/resources/inputs/Day19.txt": "6c85ea8228bef4873eaf88540efdb5f6b0f3740faf8ef84d03fa15de48be9049",
+          "2017/src/main/resources/logback.xml": "95543602f128c0a5c6e037e1b4f98aa27cff290f1310b90d03dc7624b052f6a5",
+          "2017/src/main/scala/aoc2017/day19/Cell.scala": "b31b3ffd22e737bde22e5ce0d3039948ce739dd5241d23da4fa2327a2da6d251",
+          "2017/src/main/scala/aoc2017/day19/Direction.scala": "5027aa002c488fa39a9f6a5a3d03fa5deba1d17563ab325c4b64296ba2698787",
+          "2017/src/main/scala/aoc2017/day19/Input.scala": "8e4f2b6f0a4d15f42a0cf2d3ec68534016e245422fe3e8846168f856c74e7fdd",
+          "2017/src/main/scala/aoc2017/day19/Part1.scala": "0d643a999c65646a1dc261bac76671327e44fc5fed1432d9ae8a607d287bf919",
+          "2017/src/main/scala/aoc2017/day19/Part2.scala": "836cf2407997879493cf1ebfdd19fbb94864ef815e95542cf34fd480af7a4674",
+          "2017/src/main/scala/aoc2017/day19/Position.scala": "a8f80b68a1c0238065eb568367de8b748962bb64aebe03490466dab3d4619f34",
+          "2017/src/main/scala/aoc2017/day19/ReadFile.scala": "833026c79f94d8213af3913feb38d13ce933b075d27d7061fb100f0a9d3d3f4e",
+          "2017/src/main/scala/aoc2017/package.scala": "62ab99b4e67f55f33c493acb1762cfcc3835ba9665595fa99a74022f355432a4",
+          "2017/src/main/scala/aoc2017/util/AocError.scala": "f9ea1e0438a62e96f9890eb7c26f65d6363486de0043e767d0ead546b1453618",
+          "2017/src/main/scala/aoc2017/util/KnotHash.scala": "b39ae8c4653f5482824e128994bf0c95b388547e9de3252608dc9eaeb67e2c58",
+          "2017/src/main/scala/aoc2017/util/ReadResource.scala": "eec04850a84ded5755b7843f12dfbbba81a471e741c87a9e6b579ce1b4d59b83",
+          "2017/src/test/resources/inputs/Day19Example.txt": "9733aa6373684fb77b12a212af59b51ad145e36289e2a1a15f3d248258c5e755",
+          "2017/src/test/resources/logback-test.xml": "95543602f128c0a5c6e037e1b4f98aa27cff290f1310b90d03dc7624b052f6a5",
+          "2017/src/test/resources/tests/GridTest-Large.txt": "62e0cefe3b2a66e1833939eacfcd6ea736d45541527c632aedd8df041a4b840a",
+          "2017/src/test/resources/tests/GridTest-Medium.txt": "2e27b2bc827961a77653f5152cb73ee9b3e0986c56bd149769d64fa5fde35475",
+          "2017/src/test/resources/tests/GridTest-NoBoundaries.txt": "e21a84e37c3f59650ffe6b261953862eca119b910519932f5a1c0f777b0d3786",
+          "2017/src/test/resources/tests/GridTest-NoPath.txt": "76f7bb89a1980b16596f64c8e4785ae72cec1b5dd573dcb44ee91bfef3b9567e",
+          "2017/src/test/resources/tests/GridTest-Simple.txt": "159304462e6947c9f9558cca60bec1a94374358874fab1d0be9df1a44d275d11",
+          "2017/src/test/resources/tests/GridTest-Small.txt": "fe66eddc6bd5b3c1a1fcd9d902adc353616b78ef878cbb343dbcec784b4cb8c8",
+          "2017/src/test/resources/tests/GridTest-SmallMedium.txt": "0de234a357c61b07bf695979a92cc85a9e6100c5085c253eb3c8dee687ea7e32",
+          "2017/src/test/resources/tests/GridTest.txt": "159304462e6947c9f9558cca60bec1a94374358874fab1d0be9df1a44d275d11",
+          "2017/src/test/scala/aoc2017/day19/Day19Test.scala": "a3419bb9fd13b3869f8986f749c9e10c3cb97e37968102887fb0bd4e85b119f2"
+        },
+        "formatting": "passed",
+        "owner": {
+          "company": "356ad4ca-5214-442b-979a-449276dccd13",
+          "generation": "104895c0-64f5-4000-b17b-abd26b8c772e"
+        },
+        "part": 2,
+        "runner": "passed",
+        "schema": 1,
+        "tests": "passed",
+        "verification": {
+          "tree": "863f20c0ae45e4f6047bb9841bdefbd80a9126ba",
+          "yearChecksAt": "2026-12-01T21:54:40.104555+00:00",
+          "yearChecksCommit": "1a3d893e2b847c88aea106184dcb729fb81d40e0"
+        },
+        "verifiedAt": "2026-12-01T21:54:41.653709+00:00",
+        "year": 2017
+      },
+      "site": {
+        "account": "b412c0ed92a2fe625f069cc5c6e27115bc25830227e8b4d96cbfa2b5f5eaa3e1",
+        "answers": [
+          "PVBSCMEQHY",
+          "17736"
+        ],
+        "complete": 2,
+        "observedAt": "2026-12-01T21:56:26.558641+00:00"
+      }
+    },
+    "2017/20/1": {
+      "kind": "compare_only",
+      "outcome": "accepted",
+      "receipt": {
+        "answer": "243",
+        "commit": "62a29326cb89007b90eddbdf3c0dec40c1f9fa64",
+        "day": 20,
+        "files": {
+          "2017/.scalafix.conf": "d2ab634ad8b7e126aa6c0e8d6553de8d1cc762cc615f85e5c274a32ffb8aab8a",
+          "2017/.scalafix/FunctionEndMarkers.scala": "53d0291feef3fe3c14ba911c96db50858209fd642baa6b1a73ad4804787c4742",
+          "2017/.scalafmt.conf": "b2791fe044d79a5cfceffb0f4f5afabce5a9c7874b56b5dce073e01972117b24",
+          "2017/.tool-versions": "e083b84be3727290ae24bd48449cb66a3d852defdfc47f14c56e9d6e75adf73a",
+          "2017/build.sbt": "d0f066c249a182ebb7e3638ecd173e40ab3c6465340f5fe467bc2f2510d03407",
+          "2017/project/build.properties": "a3b9ff27fef238140095357b541756cbfd22196f8583503e1d2b7ea1ddf9793e",
+          "2017/project/plugins.sbt": "c2fed9f4cecd751a2ceaab0fc3c54c95657e7dc627424452e1dc55403bbe4d05",
+          "2017/src/main/resources/inputs/Day20.txt": "e95fdc3f1f299ec17dd8b45529e48009106f4b820a0b057092cd69d1bc26c4d1",
+          "2017/src/main/resources/logback.xml": "95543602f128c0a5c6e037e1b4f98aa27cff290f1310b90d03dc7624b052f6a5",
+          "2017/src/main/scala/aoc2017/day20/Input.scala": "f7474ff496870145e66c384d6fe80f7235d4cfe814c6e5511dd76b32d4296e02",
+          "2017/src/main/scala/aoc2017/day20/Part1.scala": "9642671d39f71567e9bba747c02ce32914303829058a56cb075d5ae4e0f7b615",
+          "2017/src/main/scala/aoc2017/day20/Particle.scala": "674aad252013cc7ee57a63b40e2e84f90c0765f9058257528165e4bb435ba379",
+          "2017/src/main/scala/aoc2017/day20/ReadFile.scala": "f61e58955908e901a5cd6a4f85b63afd23a3ae258146fba56bed7985f16957e4",
+          "2017/src/main/scala/aoc2017/day20/Vector3.scala": "da66e15a75eba2bfc4e4e1e9b4d31edc14be0cacfac907315647e7c649ccb605",
+          "2017/src/main/scala/aoc2017/package.scala": "62ab99b4e67f55f33c493acb1762cfcc3835ba9665595fa99a74022f355432a4",
+          "2017/src/main/scala/aoc2017/util/AocError.scala": "f9ea1e0438a62e96f9890eb7c26f65d6363486de0043e767d0ead546b1453618",
+          "2017/src/main/scala/aoc2017/util/KnotHash.scala": "b39ae8c4653f5482824e128994bf0c95b388547e9de3252608dc9eaeb67e2c58",
+          "2017/src/main/scala/aoc2017/util/ReadResource.scala": "eec04850a84ded5755b7843f12dfbbba81a471e741c87a9e6b579ce1b4d59b83",
+          "2017/src/test/resources/logback-test.xml": "95543602f128c0a5c6e037e1b4f98aa27cff290f1310b90d03dc7624b052f6a5",
+          "2017/src/test/resources/tests/GridTest-Large.txt": "62e0cefe3b2a66e1833939eacfcd6ea736d45541527c632aedd8df041a4b840a",
+          "2017/src/test/resources/tests/GridTest-Medium.txt": "2e27b2bc827961a77653f5152cb73ee9b3e0986c56bd149769d64fa5fde35475",
+          "2017/src/test/resources/tests/GridTest-NoBoundaries.txt": "e21a84e37c3f59650ffe6b261953862eca119b910519932f5a1c0f777b0d3786",
+          "2017/src/test/resources/tests/GridTest-NoPath.txt": "76f7bb89a1980b16596f64c8e4785ae72cec1b5dd573dcb44ee91bfef3b9567e",
+          "2017/src/test/resources/tests/GridTest-Simple.txt": "159304462e6947c9f9558cca60bec1a94374358874fab1d0be9df1a44d275d11",
+          "2017/src/test/resources/tests/GridTest-Small.txt": "fe66eddc6bd5b3c1a1fcd9d902adc353616b78ef878cbb343dbcec784b4cb8c8",
+          "2017/src/test/resources/tests/GridTest-SmallMedium.txt": "0de234a357c61b07bf695979a92cc85a9e6100c5085c253eb3c8dee687ea7e32",
+          "2017/src/test/resources/tests/GridTest.txt": "159304462e6947c9f9558cca60bec1a94374358874fab1d0be9df1a44d275d11",
+          "2017/src/test/scala/aoc2017/day20/Day20Test.scala": "1d8406eab7b230dd3efe7e06f6dcb0db6217248a9370c0f57981a6fa5225fab5"
+        },
+        "formatting": "passed",
+        "owner": {
+          "company": "356ad4ca-5214-442b-979a-449276dccd13",
+          "generation": "104895c0-64f5-4000-b17b-abd26b8c772e"
+        },
+        "part": 1,
+        "runner": "passed",
+        "schema": 1,
+        "tests": "passed",
+        "verification": {
+          "tree": "586a41506a34630cb87ccd48466df354b475c4b4",
+          "yearChecksAt": "2026-12-01T22:06:13.806424+00:00",
+          "yearChecksCommit": "62a29326cb89007b90eddbdf3c0dec40c1f9fa64"
+        },
+        "verifiedAt": "2026-12-01T22:06:15.116366+00:00",
+        "year": 2017
+      },
+      "site": {
+        "account": "b412c0ed92a2fe625f069cc5c6e27115bc25830227e8b4d96cbfa2b5f5eaa3e1",
+        "answers": [
+          "243",
+          "648"
+        ],
+        "complete": 2,
+        "observedAt": "2026-12-01T22:08:55.067539+00:00"
+      }
+    },
+    "2017/20/2": {
+      "kind": "compare_only",
+      "outcome": "accepted",
+      "receipt": {
+        "answer": "648",
+        "commit": "79638f82c8613afefaa64039513e4e25915c23cf",
+        "day": 20,
+        "files": {
+          "2017/.scalafix.conf": "d2ab634ad8b7e126aa6c0e8d6553de8d1cc762cc615f85e5c274a32ffb8aab8a",
+          "2017/.scalafix/FunctionEndMarkers.scala": "53d0291feef3fe3c14ba911c96db50858209fd642baa6b1a73ad4804787c4742",
+          "2017/.scalafmt.conf": "b2791fe044d79a5cfceffb0f4f5afabce5a9c7874b56b5dce073e01972117b24",
+          "2017/.tool-versions": "e083b84be3727290ae24bd48449cb66a3d852defdfc47f14c56e9d6e75adf73a",
+          "2017/build.sbt": "d0f066c249a182ebb7e3638ecd173e40ab3c6465340f5fe467bc2f2510d03407",
+          "2017/project/build.properties": "a3b9ff27fef238140095357b541756cbfd22196f8583503e1d2b7ea1ddf9793e",
+          "2017/project/plugins.sbt": "c2fed9f4cecd751a2ceaab0fc3c54c95657e7dc627424452e1dc55403bbe4d05",
+          "2017/src/main/resources/inputs/Day20.txt": "e95fdc3f1f299ec17dd8b45529e48009106f4b820a0b057092cd69d1bc26c4d1",
+          "2017/src/main/resources/logback.xml": "95543602f128c0a5c6e037e1b4f98aa27cff290f1310b90d03dc7624b052f6a5",
+          "2017/src/main/scala/aoc2017/day20/Input.scala": "f7474ff496870145e66c384d6fe80f7235d4cfe814c6e5511dd76b32d4296e02",
+          "2017/src/main/scala/aoc2017/day20/Part1.scala": "9642671d39f71567e9bba747c02ce32914303829058a56cb075d5ae4e0f7b615",
+          "2017/src/main/scala/aoc2017/day20/Part2.scala": "33290549c98758d8f38438233ffec19dc43742ad57c9f7bd4d554132fcaefa14",
+          "2017/src/main/scala/aoc2017/day20/Particle.scala": "674aad252013cc7ee57a63b40e2e84f90c0765f9058257528165e4bb435ba379",
+          "2017/src/main/scala/aoc2017/day20/ReadFile.scala": "f61e58955908e901a5cd6a4f85b63afd23a3ae258146fba56bed7985f16957e4",
+          "2017/src/main/scala/aoc2017/day20/Vector3.scala": "c9c30cdcbd0e1b5a67be0131a3e51a8375ad103ec2ac71fa8be14cb1b3e77db6",
+          "2017/src/main/scala/aoc2017/package.scala": "62ab99b4e67f55f33c493acb1762cfcc3835ba9665595fa99a74022f355432a4",
+          "2017/src/main/scala/aoc2017/util/AocError.scala": "f9ea1e0438a62e96f9890eb7c26f65d6363486de0043e767d0ead546b1453618",
+          "2017/src/main/scala/aoc2017/util/KnotHash.scala": "b39ae8c4653f5482824e128994bf0c95b388547e9de3252608dc9eaeb67e2c58",
+          "2017/src/main/scala/aoc2017/util/ReadResource.scala": "eec04850a84ded5755b7843f12dfbbba81a471e741c87a9e6b579ce1b4d59b83",
+          "2017/src/test/resources/logback-test.xml": "95543602f128c0a5c6e037e1b4f98aa27cff290f1310b90d03dc7624b052f6a5",
+          "2017/src/test/resources/tests/GridTest-Large.txt": "62e0cefe3b2a66e1833939eacfcd6ea736d45541527c632aedd8df041a4b840a",
+          "2017/src/test/resources/tests/GridTest-Medium.txt": "2e27b2bc827961a77653f5152cb73ee9b3e0986c56bd149769d64fa5fde35475",
+          "2017/src/test/resources/tests/GridTest-NoBoundaries.txt": "e21a84e37c3f59650ffe6b261953862eca119b910519932f5a1c0f777b0d3786",
+          "2017/src/test/resources/tests/GridTest-NoPath.txt": "76f7bb89a1980b16596f64c8e4785ae72cec1b5dd573dcb44ee91bfef3b9567e",
+          "2017/src/test/resources/tests/GridTest-Simple.txt": "159304462e6947c9f9558cca60bec1a94374358874fab1d0be9df1a44d275d11",
+          "2017/src/test/resources/tests/GridTest-Small.txt": "fe66eddc6bd5b3c1a1fcd9d902adc353616b78ef878cbb343dbcec784b4cb8c8",
+          "2017/src/test/resources/tests/GridTest-SmallMedium.txt": "0de234a357c61b07bf695979a92cc85a9e6100c5085c253eb3c8dee687ea7e32",
+          "2017/src/test/resources/tests/GridTest.txt": "159304462e6947c9f9558cca60bec1a94374358874fab1d0be9df1a44d275d11",
+          "2017/src/test/scala/aoc2017/day20/Day20Test.scala": "9f4211e13b0b49739283472cfc1d95cd72c9ecca26c5e2927574c54ea1403893"
+        },
+        "formatting": "passed",
+        "owner": {
+          "company": "356ad4ca-5214-442b-979a-449276dccd13",
+          "generation": "104895c0-64f5-4000-b17b-abd26b8c772e"
+        },
+        "part": 2,
+        "runner": "passed",
+        "schema": 1,
+        "tests": "passed",
+        "verification": {
+          "tree": "0b05214ed559d922521fc1cd8c41a9bf0abbc5cb",
+          "yearChecksAt": "2026-12-01T23:06:58.196032+00:00",
+          "yearChecksCommit": "79638f82c8613afefaa64039513e4e25915c23cf"
+        },
+        "verifiedAt": "2026-12-01T23:06:58.824764+00:00",
+        "year": 2017
+      },
+      "site": {
+        "account": "b412c0ed92a2fe625f069cc5c6e27115bc25830227e8b4d96cbfa2b5f5eaa3e1",
+        "answers": [
+          "243",
+          "648"
+        ],
+        "complete": 2,
+        "observedAt": "2026-12-01T23:19:41.288253+00:00"
+      }
+    },
+    "2017/21/1": {
+      "kind": "compare_only",
+      "outcome": "accepted",
+      "receipt": {
+        "answer": "205",
+        "commit": "3564dca6495c0552168fb7a8ebe0f1b3df1d9323",
+        "day": 21,
+        "files": {
+          "2017/.scalafix.conf": "d2ab634ad8b7e126aa6c0e8d6553de8d1cc762cc615f85e5c274a32ffb8aab8a",
+          "2017/.scalafix/FunctionEndMarkers.scala": "53d0291feef3fe3c14ba911c96db50858209fd642baa6b1a73ad4804787c4742",
+          "2017/.scalafmt.conf": "b2791fe044d79a5cfceffb0f4f5afabce5a9c7874b56b5dce073e01972117b24",
+          "2017/.tool-versions": "e083b84be3727290ae24bd48449cb66a3d852defdfc47f14c56e9d6e75adf73a",
+          "2017/build.sbt": "d0f066c249a182ebb7e3638ecd173e40ab3c6465340f5fe467bc2f2510d03407",
+          "2017/project/build.properties": "a3b9ff27fef238140095357b541756cbfd22196f8583503e1d2b7ea1ddf9793e",
+          "2017/project/plugins.sbt": "c2fed9f4cecd751a2ceaab0fc3c54c95657e7dc627424452e1dc55403bbe4d05",
+          "2017/src/main/resources/inputs/Day21.txt": "5ece3711fa01fa33deca07d49b149b9c0222138d225039b055adc7e391a8cdb3",
+          "2017/src/main/resources/logback.xml": "95543602f128c0a5c6e037e1b4f98aa27cff290f1310b90d03dc7624b052f6a5",
+          "2017/src/main/scala/aoc2017/day21/Grid.scala": "dc5a8224fc96a907cc6d8760e697c80906f17453c55d95e81924ff6fa7d6deaf",
+          "2017/src/main/scala/aoc2017/day21/Part1.scala": "b8eb8f0742d8fc60017c32a3c45708f92fab5f297c747b01140dbc72862b9255",
+          "2017/src/main/scala/aoc2017/day21/ReadFile.scala": "59f86140ff46d29b3b9add385e99576768f2165ec7dfdbb928e81ece598f51f8",
+          "2017/src/main/scala/aoc2017/day21/Rule.scala": "0167629af5ee13e0a7f4d4122db982f4e425035cc1658d8b1b790f345076cb22",
+          "2017/src/main/scala/aoc2017/day21/RuleBook.scala": "f7dc889a24d897e2b49be2b9949155b478c03eb83a77448982193e7960e385c3",
+          "2017/src/main/scala/aoc2017/package.scala": "62ab99b4e67f55f33c493acb1762cfcc3835ba9665595fa99a74022f355432a4",
+          "2017/src/main/scala/aoc2017/util/AocError.scala": "f9ea1e0438a62e96f9890eb7c26f65d6363486de0043e767d0ead546b1453618",
+          "2017/src/main/scala/aoc2017/util/KnotHash.scala": "b39ae8c4653f5482824e128994bf0c95b388547e9de3252608dc9eaeb67e2c58",
+          "2017/src/main/scala/aoc2017/util/ReadResource.scala": "eec04850a84ded5755b7843f12dfbbba81a471e741c87a9e6b579ce1b4d59b83",
+          "2017/src/test/resources/inputs/Day21Example.txt": "4d05055e0e38edb312ce71905bce9c2a6dc035cce345134c84125858e3912fec",
+          "2017/src/test/resources/logback-test.xml": "95543602f128c0a5c6e037e1b4f98aa27cff290f1310b90d03dc7624b052f6a5",
+          "2017/src/test/resources/tests/GridTest-Large.txt": "62e0cefe3b2a66e1833939eacfcd6ea736d45541527c632aedd8df041a4b840a",
+          "2017/src/test/resources/tests/GridTest-Medium.txt": "2e27b2bc827961a77653f5152cb73ee9b3e0986c56bd149769d64fa5fde35475",
+          "2017/src/test/resources/tests/GridTest-NoBoundaries.txt": "e21a84e37c3f59650ffe6b261953862eca119b910519932f5a1c0f777b0d3786",
+          "2017/src/test/resources/tests/GridTest-NoPath.txt": "76f7bb89a1980b16596f64c8e4785ae72cec1b5dd573dcb44ee91bfef3b9567e",
+          "2017/src/test/resources/tests/GridTest-Simple.txt": "159304462e6947c9f9558cca60bec1a94374358874fab1d0be9df1a44d275d11",
+          "2017/src/test/resources/tests/GridTest-Small.txt": "fe66eddc6bd5b3c1a1fcd9d902adc353616b78ef878cbb343dbcec784b4cb8c8",
+          "2017/src/test/resources/tests/GridTest-SmallMedium.txt": "0de234a357c61b07bf695979a92cc85a9e6100c5085c253eb3c8dee687ea7e32",
+          "2017/src/test/resources/tests/GridTest.txt": "159304462e6947c9f9558cca60bec1a94374358874fab1d0be9df1a44d275d11",
+          "2017/src/test/scala/aoc2017/day21/Day21Test.scala": "d5be1368a6be4799d2737f1bdcb7d1899b1706cd5d264d8a377778e2946fe872"
+        },
+        "formatting": "passed",
+        "owner": {
+          "company": "356ad4ca-5214-442b-979a-449276dccd13",
+          "generation": "104895c0-64f5-4000-b17b-abd26b8c772e"
+        },
+        "part": 1,
+        "runner": "passed",
+        "schema": 1,
+        "tests": "passed",
+        "verification": {
+          "tree": "912b48f3fcfdc50a049d1d9831c3b87abf70fc7e",
+          "yearChecksAt": "2026-12-01T22:14:11.377294+00:00",
+          "yearChecksCommit": "3564dca6495c0552168fb7a8ebe0f1b3df1d9323"
+        },
+        "verifiedAt": "2026-12-01T22:14:12.739253+00:00",
+        "year": 2017
+      },
+      "site": {
+        "account": "b412c0ed92a2fe625f069cc5c6e27115bc25830227e8b4d96cbfa2b5f5eaa3e1",
+        "answers": [
+          "205",
+          "3389823"
+        ],
+        "complete": 2,
+        "observedAt": "2026-12-01T22:16:45.088048+00:00"
+      }
+    },
+    "2017/21/2": {
+      "kind": "compare_only",
+      "outcome": "accepted",
+      "receipt": {
+        "answer": "3389823",
+        "commit": "f732824b9262cb4e7b4239898d4c15f5c045afed",
+        "day": 21,
+        "files": {
+          "2017/.scalafix.conf": "d2ab634ad8b7e126aa6c0e8d6553de8d1cc762cc615f85e5c274a32ffb8aab8a",
+          "2017/.scalafix/FunctionEndMarkers.scala": "53d0291feef3fe3c14ba911c96db50858209fd642baa6b1a73ad4804787c4742",
+          "2017/.scalafmt.conf": "b2791fe044d79a5cfceffb0f4f5afabce5a9c7874b56b5dce073e01972117b24",
+          "2017/.tool-versions": "e083b84be3727290ae24bd48449cb66a3d852defdfc47f14c56e9d6e75adf73a",
+          "2017/build.sbt": "d0f066c249a182ebb7e3638ecd173e40ab3c6465340f5fe467bc2f2510d03407",
+          "2017/project/build.properties": "a3b9ff27fef238140095357b541756cbfd22196f8583503e1d2b7ea1ddf9793e",
+          "2017/project/plugins.sbt": "c2fed9f4cecd751a2ceaab0fc3c54c95657e7dc627424452e1dc55403bbe4d05",
+          "2017/src/main/resources/inputs/Day21.txt": "5ece3711fa01fa33deca07d49b149b9c0222138d225039b055adc7e391a8cdb3",
+          "2017/src/main/resources/logback.xml": "95543602f128c0a5c6e037e1b4f98aa27cff290f1310b90d03dc7624b052f6a5",
+          "2017/src/main/scala/aoc2017/day21/Grid.scala": "dc5a8224fc96a907cc6d8760e697c80906f17453c55d95e81924ff6fa7d6deaf",
+          "2017/src/main/scala/aoc2017/day21/Part1.scala": "b8eb8f0742d8fc60017c32a3c45708f92fab5f297c747b01140dbc72862b9255",
+          "2017/src/main/scala/aoc2017/day21/Part2.scala": "6abfcb22295e9928d27ee067d9d1971e0077f4922a1e36fe03ea45b20fe26b11",
+          "2017/src/main/scala/aoc2017/day21/ReadFile.scala": "59f86140ff46d29b3b9add385e99576768f2165ec7dfdbb928e81ece598f51f8",
+          "2017/src/main/scala/aoc2017/day21/Rule.scala": "0167629af5ee13e0a7f4d4122db982f4e425035cc1658d8b1b790f345076cb22",
+          "2017/src/main/scala/aoc2017/day21/RuleBook.scala": "f7dc889a24d897e2b49be2b9949155b478c03eb83a77448982193e7960e385c3",
+          "2017/src/main/scala/aoc2017/package.scala": "62ab99b4e67f55f33c493acb1762cfcc3835ba9665595fa99a74022f355432a4",
+          "2017/src/main/scala/aoc2017/util/AocError.scala": "f9ea1e0438a62e96f9890eb7c26f65d6363486de0043e767d0ead546b1453618",
+          "2017/src/main/scala/aoc2017/util/KnotHash.scala": "b39ae8c4653f5482824e128994bf0c95b388547e9de3252608dc9eaeb67e2c58",
+          "2017/src/main/scala/aoc2017/util/ReadResource.scala": "eec04850a84ded5755b7843f12dfbbba81a471e741c87a9e6b579ce1b4d59b83",
+          "2017/src/test/resources/inputs/Day21Example.txt": "4d05055e0e38edb312ce71905bce9c2a6dc035cce345134c84125858e3912fec",
+          "2017/src/test/resources/logback-test.xml": "95543602f128c0a5c6e037e1b4f98aa27cff290f1310b90d03dc7624b052f6a5",
+          "2017/src/test/resources/tests/GridTest-Large.txt": "62e0cefe3b2a66e1833939eacfcd6ea736d45541527c632aedd8df041a4b840a",
+          "2017/src/test/resources/tests/GridTest-Medium.txt": "2e27b2bc827961a77653f5152cb73ee9b3e0986c56bd149769d64fa5fde35475",
+          "2017/src/test/resources/tests/GridTest-NoBoundaries.txt": "e21a84e37c3f59650ffe6b261953862eca119b910519932f5a1c0f777b0d3786",
+          "2017/src/test/resources/tests/GridTest-NoPath.txt": "76f7bb89a1980b16596f64c8e4785ae72cec1b5dd573dcb44ee91bfef3b9567e",
+          "2017/src/test/resources/tests/GridTest-Simple.txt": "159304462e6947c9f9558cca60bec1a94374358874fab1d0be9df1a44d275d11",
+          "2017/src/test/resources/tests/GridTest-Small.txt": "fe66eddc6bd5b3c1a1fcd9d902adc353616b78ef878cbb343dbcec784b4cb8c8",
+          "2017/src/test/resources/tests/GridTest-SmallMedium.txt": "0de234a357c61b07bf695979a92cc85a9e6100c5085c253eb3c8dee687ea7e32",
+          "2017/src/test/resources/tests/GridTest.txt": "159304462e6947c9f9558cca60bec1a94374358874fab1d0be9df1a44d275d11",
+          "2017/src/test/scala/aoc2017/day21/Day21Test.scala": "9c29ada9695bae3191751e763af39b52022e45256a7c813b61162077ce06275a"
+        },
+        "formatting": "passed",
+        "owner": {
+          "company": "356ad4ca-5214-442b-979a-449276dccd13",
+          "generation": "104895c0-64f5-4000-b17b-abd26b8c772e"
+        },
+        "part": 2,
+        "runner": "passed",
+        "schema": 1,
+        "tests": "passed",
+        "verification": {
+          "tree": "ecfaa1fa0664c24c2ac717451186d092a35aada9",
+          "yearChecksAt": "2026-12-01T22:58:41.186645+00:00",
+          "yearChecksCommit": "f732824b9262cb4e7b4239898d4c15f5c045afed"
+        },
+        "verifiedAt": "2026-12-01T22:58:43.019378+00:00",
+        "year": 2017
+      },
+      "site": {
+        "account": "b412c0ed92a2fe625f069cc5c6e27115bc25830227e8b4d96cbfa2b5f5eaa3e1",
+        "answers": [
+          "205",
+          "3389823"
+        ],
+        "complete": 2,
+        "observedAt": "2026-12-01T23:00:46.676106+00:00"
+      }
     }
   },
   "schema": 1
