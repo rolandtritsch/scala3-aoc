@@ -5,6 +5,7 @@ import zio.test.*
 object Day17Test extends ZIOSpecDefault:
 
   private val part1Answer = 38364
+  private val part2Answer = 30551
 
   private val example = """x=495, y=2..7
                           |y=7, x=495..501
@@ -19,6 +20,9 @@ object Day17Test extends ZIOSpecDefault:
   def spec: Spec[Any, Any] = suite("Day17")(
     test("part1 - official example"):
       assertTrue(parse("sample", example).map(part1) == Right(57))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(29))
     ,
     test("parse - accepts a vertical vein"):
       assertTrue(
@@ -45,7 +49,10 @@ object Day17Test extends ZIOSpecDefault:
       )
     ,
     test("readFile - part1 answer"):
-      readFile("inputs/Day17.txt").map(input => assertTrue(part1(input) == part1Answer)),
+      readFile("inputs/Day17.txt").map(input => assertTrue(part1(input) == part1Answer))
+    ,
+    test("readFile - part2 answer"):
+      readFile("inputs/Day17.txt").map(input => assertTrue(part2(input) == part2Answer)),
   )
   end spec
 
