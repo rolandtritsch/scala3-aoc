@@ -2,32 +2,44 @@ package aoc2018.day16
 
 import aoc2018.util.AocError
 
-/** The parsed puzzle input: every captured sample in the first section of the file. */
-final case class Input(samples: Seq[Sample])
+/** The parsed puzzle input: every captured sample in the first section and the test program in the
+  * second section.
+  */
+final case class Input(samples: Seq[Sample], program: Seq[Instruction])
 
-/** Parse the samples section of the input. Each sample is a `Before:` line, an instruction line,
-  * and an `After:` line; the trailing test program is ignored for this part.
+/** Parse the full input: the samples section (`Before:` line, instruction, `After:` line, each
+  * group separated by blank lines) followed by the test program of plain instruction lines.
   */
 def parse(filename: String, input: String): Either[AocError, Input] =
-  val lines = input.linesIterator.map(_.trim).filter(_.nonEmpty).toList
-  samples(filename, lines, Vector.empty)
+  val lines = input.linesIterator.map(_.trim).filter(_.nonEmpty).toVector
+  parseLines(filename, lines, 0, Vector.empty, Vector.empty)
 
-private def samples(
+private def parseLines(
     filename: String,
-    lines: List[String],
-    acc: Vector[Sample],
-): Either[AocError, Input] = lines match
-  case beforeLine :: rest if beforeLine.startsWith("Before:") =>
-    rest match
-      case instructionLine :: afterLine :: tail if afterLine.startsWith("After:") =>
-        for
-          sample <- parseSample(filename, beforeLine, instructionLine, afterLine)
-          result <- samples(filename, tail, acc :+ sample)
-        yield result
-      case _ => Left(AocError.ParseError(filename, s"sample missing trailing lines: $beforeLine"))
-  case _ :: rest => samples(filename, rest, acc)
-  case Nil       => Right(Input(acc))
-end samples
+    lines: Vector[String],
+    index: Int,
+    samples: Vector[Sample],
+    program: Vector[Instruction],
+): Either[AocError, Input] =
+  if index >= lines.length then Right(Input(samples, program))
+  else if lines(index).startsWith("Before:") then
+    if index + 2 >= lines.length then
+      Left(AocError.ParseError(filename, s"sample missing trailing lines: ${lines(index)}"))
+    else if !lines(index + 2).startsWith("After:") then
+      Left(AocError.ParseError(filename, s"sample missing After: line: ${lines(index)}"))
+    else
+      for
+        sample <- parseSample(filename, lines(index), lines(index + 1), lines(index + 2))
+        result <- parseLines(filename, lines, index + 3, samples :+ sample, program)
+      yield result
+    end if
+  else
+    for
+      instruction <- parseInstruction(filename, lines(index))
+      result <- parseLines(filename, lines, index + 1, samples, program :+ instruction)
+    yield result
+  end if
+end parseLines
 
 private def parseSample(
     filename: String,
@@ -64,12 +76,17 @@ private def parseInstruction(filename: String, line: String): Either[AocError, I
   case op :: a :: b :: c :: Nil =>
     for
       opcode <- intValue(filename, op)
+      _ <- opcodeInRange(filename, opcode)
       v1 <- intValue(filename, a)
       v2 <- intValue(filename, b)
       v3 <- intValue(filename, c)
     yield Instruction(opcode, v1, v2, v3)
   case _ => Left(AocError.ParseError(filename, s"expected four instruction values: $line"))
 end parseInstruction
+
+private def opcodeInRange(filename: String, opcode: Int): Either[AocError, Unit] =
+  if opcode >= 0 && opcode < Opcode.values.length then Right(())
+  else Left(AocError.ParseError(filename, s"opcode out of range: $opcode"))
 
 private def intValue(filename: String, raw: String): Either[AocError, Int] = raw.toIntOption
   .toRight(AocError.ParseError(filename, s"invalid integer: $raw"))

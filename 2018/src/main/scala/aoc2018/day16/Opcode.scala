@@ -50,3 +50,13 @@ def execute(opcode: Opcode, registers: Registers, a: Int, b: Int, c: Int): Regis
     case Opcode.Eqrr => if read(a) == read(b) then 1 else 0
   registers.copy(values = values.updated(c, result))
 end execute
+
+/** The opcodes that, applied to a sample's instruction on its `Before:` state, reproduce the
+  * observed `After:` state. Part 1 counts these per sample; part 2 intersects them across samples
+  * to deduce each numeric opcode's meaning.
+  */
+def matchingOpcodes(sample: Sample): Set[Opcode] =
+  val instruction = sample.instruction
+  Opcode.values.filter(opcode =>
+    execute(opcode, sample.before, instruction.a, instruction.b, instruction.c) == sample.after
+  ).toSet
