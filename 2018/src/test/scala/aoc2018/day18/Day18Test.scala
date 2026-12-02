@@ -6,6 +6,8 @@ object Day18Test extends ZIOSpecDefault:
 
   private val part1Answer = 466312
 
+  private val part2Answer = 176782
+
   private val example = List(
     ".#.#...|#.",
     ".....#|##|",
@@ -31,7 +33,10 @@ object Day18Test extends ZIOSpecDefault:
       assertTrue(parse("sample", example).map(part1) == Right(1147))
     ,
     test("readFile - part1 answer"):
-      readFile("inputs/Day18.txt").map(area => assertTrue(part1(area) == part1Answer)),
+      readFile("inputs/Day18.txt").map(area => assertTrue(part1(area) == part1Answer))
+    ,
+    test("readFile - part2 answer"):
+      readFile("inputs/Day18.txt").map(area => assertTrue(part2(area) == part2Answer)),
   )
   end spec
 
