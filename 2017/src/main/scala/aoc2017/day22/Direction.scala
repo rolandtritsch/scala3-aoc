@@ -18,6 +18,13 @@ enum Direction:
     case Down  => Left
     case Left  => Up
 
+  /** The opposite direction, reached by reversing course in place. */
+  def reverse: Direction = this match
+    case Up    => Down
+    case Down  => Up
+    case Left  => Right
+    case Right => Left
+
   def dRow: Int = this match
     case Up   => -1
     case Down => 1

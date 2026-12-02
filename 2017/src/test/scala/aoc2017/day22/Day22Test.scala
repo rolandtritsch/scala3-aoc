@@ -25,10 +25,22 @@ object Day22Test extends ZIOSpecDefault:
       readFile("inputs/Day22Example.txt").map(graph => assertTrue(part1(graph) == 5587))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day22.txt").map(graph => assertTrue(part1(graph) == part1Answer)),
+      readFile("inputs/Day22.txt").map(graph => assertTrue(part1(graph) == part1Answer))
+    ,
+    test("part2 - example infects 26 of the first 100 bursts"):
+      readFile("inputs/Day22Example.txt")
+        .map(graph => assertTrue(simulateEvolved(evolvedStart(graph), 100) == 26))
+    ,
+    test("part2 - example reaches 2511944 infections after 10000000 bursts"):
+      readFile("inputs/Day22Example.txt").map(graph => assertTrue(part2(graph) == 2511944))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day22.txt").map(graph => assertTrue(part2(graph) == part2Answer)),
   )
   end spec
 
   private val part1Answer: Int = 5305
+
+  private val part2Answer: Int = 2511424
 
 end Day22Test
