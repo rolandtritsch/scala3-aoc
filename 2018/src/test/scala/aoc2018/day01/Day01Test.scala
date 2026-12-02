@@ -6,6 +6,7 @@ import zio.test.*
 object Day01Test extends ZIOSpecDefault:
 
   private val part1Answer = 590
+  private val part2Answer = 83445
 
   def spec: Spec[Any, Any] = suite("Day01")(
     test("parse - signed changes and whitespace"):
@@ -50,7 +51,22 @@ object Day01Test extends ZIOSpecDefault:
       readFile("inputs/Day01Test.txt").map(input => assertTrue(part1(input) == 3))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day01.txt").map(input => assertTrue(part1(input) == part1Answer)),
+      readFile("inputs/Day01.txt").map(input => assertTrue(part1(input) == part1Answer))
+    ,
+    test("part2 - official samples"):
+      assertTrue(
+        parse("sample", "+1\n-1").map(part2) == Right(0),
+        parse("sample", "+3\n+3\n+4\n-2\n-4").map(part2) == Right(10),
+        parse("sample", "-6\n+3\n+8\n+5\n-6").map(part2) == Right(5),
+        parse("sample", "+7\n+7\n-2\n-7\n-4").map(part2) == Right(14),
+        parse("sample", "+1\n-2\n+3\n+1").map(part2) == Right(2),
+      )
+    ,
+    test("part2 - test input"):
+      readFile("inputs/Day01Test.txt").map(input => assertTrue(part2(input) == 2))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day01.txt").map(input => assertTrue(part2(input) == part2Answer)),
   )
   end spec
 
