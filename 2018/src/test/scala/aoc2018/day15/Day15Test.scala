@@ -16,6 +16,9 @@ object Day15Test extends ZIOSpecDefault:
   private def outcome(input: String): Either[aoc2018.util.AocError, Int] = parse("sample", input)
     .map(part1)
 
+  private def cleanOutcome(input: String): Either[aoc2018.util.AocError, Int] =
+    parse("sample", input).map(part2)
+
   def spec: Spec[Any, Any] = suite("Day15")(
     test("parse - rejects empty input"):
       assertTrue(parse("sample", "").isLeft)
@@ -110,8 +113,56 @@ object Day15Test extends ZIOSpecDefault:
                            |#########
                            |""".stripMargin) == Right(18740))
     ,
+    test("part2 - full sample: elf power 15, 29 rounds, 172 hp, 4988"):
+      assertTrue(cleanOutcome(fullSample) == Right(4988))
+    ,
+    test("part2 - example: elf power 4, 33 rounds, 948 hp, 31284"):
+      assertTrue(cleanOutcome("""#######
+                                |#E..EG#
+                                |#.#G.E#
+                                |#E.##E#
+                                |#G..#.#
+                                |#..E#.#
+                                |#######
+                                |""".stripMargin) == Right(31284))
+    ,
+    test("part2 - example: elf power 15, 37 rounds, 94 hp, 3478"):
+      assertTrue(cleanOutcome("""#######
+                                |#E.G#.#
+                                |#.#G..#
+                                |#G.#.G#
+                                |#G..#.#
+                                |#...E.#
+                                |#######
+                                |""".stripMargin) == Right(3478))
+    ,
+    test("part2 - example: elf power 12, 39 rounds, 166 hp, 6474"):
+      assertTrue(cleanOutcome("""#######
+                                |#.E...#
+                                |#.#..G#
+                                |#.###.#
+                                |#E#G#G#
+                                |#...#G#
+                                |#######
+                                |""".stripMargin) == Right(6474))
+    ,
+    test("part2 - example: elf power 34, 30 rounds, 38 hp, 1140"):
+      assertTrue(cleanOutcome("""#########
+                                |#G......#
+                                |#.E.#...#
+                                |#..##..G#
+                                |#...##..#
+                                |#...#...#
+                                |#.G...G.#
+                                |#.....G.#
+                                |#########
+                                |""".stripMargin) == Right(1140))
+    ,
     test("readFile - part1 answer"):
-      readFile("inputs/Day15.txt").map(cave => assertTrue(part1(cave) == 243390)),
+      readFile("inputs/Day15.txt").map(cave => assertTrue(part1(cave) == 243390))
+    ,
+    test("readFile - part2 answer"):
+      readFile("inputs/Day15.txt").map(cave => assertTrue(part2(cave) == 59886)),
   )
   end spec
 
