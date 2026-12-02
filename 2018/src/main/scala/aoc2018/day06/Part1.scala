@@ -34,6 +34,3 @@ private def closestIndex(x: Int, y: Int, points: Seq[Point]): Option[Int] = poin
     else (best, bestDistance)
   }._1
 end closestIndex
-
-private def manhattan(x: Int, y: Int, point: Point): Int = math.abs(x - point.x) +
-  math.abs(y - point.y)

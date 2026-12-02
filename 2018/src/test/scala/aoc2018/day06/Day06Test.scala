@@ -26,7 +26,13 @@ object Day06Test extends ZIOSpecDefault:
       assertTrue(parse("sample", example).map(part1) == Right(17))
     ,
     test("readFile - part1 answer"):
-      readFile("inputs/Day06.txt").map(points => assertTrue(part1(points) == 4829)),
+      readFile("inputs/Day06.txt").map(points => assertTrue(part1(points) == 4829))
+    ,
+    test("part2 - example"):
+      assertTrue(parse("sample", example).map(points => regionSize(points, 32)) == Right(16))
+    ,
+    test("readFile - part2 answer"):
+      readFile("inputs/Day06.txt").map(points => assertTrue(part2(points) == 46966)),
   )
   end spec
 

@@ -5,6 +5,10 @@ import aoc2018.util.AocError
 /** A named coordinate `x, y` — a candidate "safe" location for the Chronal Coordinates device. */
 final case class Point(x: Int, y: Int)
 
+/** Manhattan distance between an integer grid point `(x, y)` and a coordinate. */
+private[day06] def manhattan(x: Int, y: Int, point: Point): Int = math.abs(x - point.x) +
+  math.abs(y - point.y)
+
 /** Parse a list of `x, y` coordinates, preserving line order, and reject a file with none. */
 def parse(filename: String, input: String): Either[AocError, Seq[Point]] =
   val points = input.linesIterator.zipWithIndex.toSeq
