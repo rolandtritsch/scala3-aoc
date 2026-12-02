@@ -6,6 +6,8 @@ object Day23Test extends ZIOSpecDefault:
 
   private val part1Answer = 6724L
 
+  private val part2Answer = 903L
+
   private val noJumpExample = """set a 5
                                 |sub a 5
                                 |jnz a 2
@@ -36,7 +38,10 @@ object Day23Test extends ZIOSpecDefault:
       assertTrue(part1(input) == 1L)
     ,
     test("part1 - real input"):
-      readFile("inputs/Day23.txt").map(input => assertTrue(part1(input) == part1Answer)),
+      readFile("inputs/Day23.txt").map(input => assertTrue(part1(input) == part1Answer))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day23.txt").map(input => assertTrue(part2(input) == part2Answer)),
   )
   end spec
 
