@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        year: ['0000', '2015', '2016', '2017']
+        year: ['0000', '2015', '2016', '2017', '2018']
     defaults:
       run:
         working-directory: ${{ matrix.year }}
