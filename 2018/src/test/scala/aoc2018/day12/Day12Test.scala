@@ -38,7 +38,10 @@ object Day12Test extends ZIOSpecDefault:
       assertTrue(parse("sample", example).map(part1) == Right(325))
     ,
     test("readFile - part1 answer"):
-      readFile("inputs/Day12.txt").map(garden => assertTrue(part1(garden) == 2930)),
+      readFile("inputs/Day12.txt").map(garden => assertTrue(part1(garden) == 2930))
+    ,
+    test("readFile - part2 answer"):
+      readFile("inputs/Day12.txt").map(garden => assertTrue(part2(garden) == 3099999999491L)),
   )
   end spec
 
