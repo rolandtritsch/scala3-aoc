@@ -34,7 +34,10 @@ object Day09Test extends ZIOSpecDefault:
       )
     ,
     test("readFile - part1 answer"):
-      readFile("inputs/Day09.txt").map(g => assertTrue(part1(g) == 404611L)),
+      readFile("inputs/Day09.txt").map(g => assertTrue(part1(g) == 404611L))
+    ,
+    test("readFile - part2 answer"):
+      readFile("inputs/Day09.txt").map(g => assertTrue(part2(g) == 3350093681L)),
   )
   end spec
 
