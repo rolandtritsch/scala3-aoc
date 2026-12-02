@@ -6,6 +6,8 @@ object Day05Test extends ZIOSpecDefault:
 
   private val part1Answer = 11546
 
+  private val part2Answer = 5124
+
   private def polymer(value: String): Input =
     Input(value.zipWithIndex.flatMap((c, index) => parseUnit("sample", c, index + 1).toOption))
 
@@ -31,8 +33,12 @@ object Day05Test extends ZIOSpecDefault:
           part1(polymer("aabAAB")) == 6 && part1(polymer("dabAcCaCBAcCcaDA")) == 10
       )
     ,
+    test("part2 - example"):
+      assertTrue(part2(polymer("dabAcCaCBAcCcaDA")) == 4)
+    ,
     test("readFile - real input"):
-      readFile("inputs/Day05.txt").map(input => assertTrue(part1(input) == part1Answer)),
+      readFile("inputs/Day05.txt")
+        .map(input => assertTrue(part1(input) == part1Answer && part2(input) == part2Answer)),
   )
   end spec
 
