@@ -10,4 +10,7 @@ project/target/
 .devcontainer
 __pycache__/
 .paperclip-runtime/
+.scalafix.bg.log
+.scalafix.check*.log
+.aoc.scalafix.check.conf
 !.tool-versions
