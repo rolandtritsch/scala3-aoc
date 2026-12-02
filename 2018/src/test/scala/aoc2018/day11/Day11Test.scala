@@ -31,7 +31,16 @@ object Day11Test extends ZIOSpecDefault:
       assertTrue(parse("sample", "42").map(part1).contains(Coordinate(21, 61)))
     ,
     test("readFile - part1 answer"):
-      readFile("inputs/Day11.txt").map(serial => assertTrue(part1(serial) == Coordinate(21, 77))),
+      readFile("inputs/Day11.txt").map(serial => assertTrue(part1(serial) == Coordinate(21, 77)))
+    ,
+    test("part2 - example serial 18"):
+      assertTrue(parse("sample", "18").map(part2).contains(Square(90, 269, 16)))
+    ,
+    test("part2 - example serial 42"):
+      assertTrue(parse("sample", "42").map(part2).contains(Square(232, 251, 12)))
+    ,
+    test("readFile - part2 answer"):
+      readFile("inputs/Day11.txt").map(serial => assertTrue(part2(serial) == Square(224, 222, 27))),
   )
   end spec
 
