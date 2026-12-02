@@ -29,8 +29,14 @@ object Day03Test extends ZIOSpecDefault:
     test("part1 - example"):
       assertTrue(parse("sample", example).map(part1) == Right(4))
     ,
+    test("part2 - example"):
+      assertTrue(parse("sample", example).map(part2) == Right(3))
+    ,
     test("readFile - part1 answer"):
       readFile("inputs/Day03.txt").map(claims => assertTrue(part1(claims) == 103806))
+    ,
+    test("readFile - part2 answer"):
+      readFile("inputs/Day03.txt").map(claims => assertTrue(part2(claims) == 625))
     ,
     test("readFile - rejects malformed line with location"):
       readFile("inputs/Day03Invalid.txt").either.map(result =>
