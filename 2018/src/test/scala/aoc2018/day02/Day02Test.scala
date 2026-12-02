@@ -6,7 +6,11 @@ object Day02Test extends ZIOSpecDefault:
 
   private val part1Answer = 5976
 
+  private val part2Answer = "xretqmmonskvzupalfiwhcfdb"
+
   private val exampleIds = Seq("abcdef", "bababc", "abbcde", "abcccd", "aabcdd", "abcdee", "ababab")
+
+  private val exampleIdsPart2 = Seq("abcde", "fghij", "klmno", "pqrst", "fguij", "axcye", "wvxyz")
 
   private def boxIds(values: Seq[String]): Seq[BoxId] = values
     .flatMap(BoxId.parse("sample", _, 1).toOption)
@@ -31,8 +35,15 @@ object Day02Test extends ZIOSpecDefault:
     test("part1 - no letter repeats"):
       assertTrue(part1(Input(boxIds(Seq("abcdef")))) == 0)
     ,
+    test("part2 - example"):
+      assertTrue(part2(Input(boxIds(exampleIdsPart2))) == "fgij")
+    ,
+    test("part2 - no close pair"):
+      assertTrue(part2(Input(boxIds(Seq("abc", "def")))) == "")
+    ,
     test("readFile - real input"):
-      readFile("inputs/Day02.txt").map(input => assertTrue(part1(input) == part1Answer)),
+      readFile("inputs/Day02.txt")
+        .map(input => assertTrue(part1(input) == part1Answer && part2(input) == part2Answer)),
   )
   end spec
 
