@@ -6,6 +6,8 @@ object Day13Test extends ZIOSpecDefault:
 
   private val part1Answer = "136,36"
 
+  private val part2Answer = "53,111"
+
   private val exampleLines = Seq(
     "/->-\\",
     "|   |  /----\\",
@@ -14,6 +16,9 @@ object Day13Test extends ZIOSpecDefault:
     "\\-+-/  \\-+--/",
     "  \\------/",
   )
+
+  private val part2ExampleLines =
+    Seq("/>-<\\", "|   |", "| /<+-\\", "| | | v", "\\>+</ |", "  |   ^", "  \\<->/")
 
   def spec: Spec[Any, Any] = suite("Day13")(
     test("parse - rejects empty input"):
@@ -48,8 +53,14 @@ object Day13Test extends ZIOSpecDefault:
     test("part1 - example"):
       assertTrue(parse("sample", exampleLines.mkString("\n")).map(part1) == Right("7,3"))
     ,
+    test("part2 - example"):
+      assertTrue(parse("sample", part2ExampleLines.mkString("\n")).map(part2) == Right("6,4"))
+    ,
     test("readFile - part1 answer"):
-      readFile("inputs/Day13.txt").map(mine => assertTrue(part1(mine) == part1Answer)),
+      readFile("inputs/Day13.txt").map(mine => assertTrue(part1(mine) == part1Answer))
+    ,
+    test("readFile - part2 answer"):
+      readFile("inputs/Day13.txt").map(mine => assertTrue(part2(mine) == part2Answer)),
   )
   end spec
 
