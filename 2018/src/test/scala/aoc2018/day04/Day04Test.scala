@@ -6,6 +6,7 @@ import zio.test.*
 object Day04Test extends ZIOSpecDefault:
 
   private val part1Answer = 131469
+  private val part2Answer = 96951
 
   private val example: String = """[1518-11-01 00:00] Guard #10 begins shift
                                   |[1518-11-01 00:05] falls asleep
@@ -63,7 +64,13 @@ object Day04Test extends ZIOSpecDefault:
       )
     ,
     test("part1 - real input"):
-      readFile("inputs/Day04.txt").map(input => assertTrue(part1(input) == part1Answer)),
+      readFile("inputs/Day04.txt").map(input => assertTrue(part1(input) == part1Answer))
+    ,
+    test("part2 - official sample"):
+      assertTrue(parse("sample", example).map(part2) == Right(4455))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day04.txt").map(input => assertTrue(part2(input) == part2Answer)),
   )
   end spec
 
