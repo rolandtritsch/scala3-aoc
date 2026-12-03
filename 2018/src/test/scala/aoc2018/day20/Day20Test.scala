@@ -28,7 +28,10 @@ object Day20Test extends ZIOSpecDefault:
       })
     ,
     test("readFile - part1 answer"):
-      readFile("inputs/Day20.txt").map(input => assertTrue(part1(input) == 3469)),
+      readFile("inputs/Day20.txt").map(input => assertTrue(part1(input) == 3469))
+    ,
+    test("readFile - part2 answer"):
+      readFile("inputs/Day20.txt").map(input => assertTrue(part2(input) == 8780)),
   )
   end spec
 
