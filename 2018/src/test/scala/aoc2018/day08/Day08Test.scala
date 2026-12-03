@@ -5,6 +5,7 @@ import zio.test.*
 object Day08Test extends ZIOSpecDefault:
 
   private val part1Answer = 36566
+  private val part2Answer = 30548
 
   private val example = "2 3 0 3 10 11 12 1 1 0 1 99 2 1 1 2"
 
@@ -24,8 +25,14 @@ object Day08Test extends ZIOSpecDefault:
     test("part1 - example"):
       assertTrue(parse("sample", example).map(part1) == Right(138))
     ,
+    test("part2 - example"):
+      assertTrue(parse("sample", example).map(part2) == Right(66))
+    ,
     test("readFile - part1 answer"):
-      readFile("inputs/Day08.txt").map(node => assertTrue(part1(node) == part1Answer)),
+      readFile("inputs/Day08.txt").map(node => assertTrue(part1(node) == part1Answer))
+    ,
+    test("readFile - part2 answer"):
+      readFile("inputs/Day08.txt").map(node => assertTrue(part2(node) == part2Answer)),
   )
   end spec
 
