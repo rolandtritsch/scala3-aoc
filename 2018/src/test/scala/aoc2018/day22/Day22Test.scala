@@ -31,7 +31,8 @@ object Day22Test extends ZIOSpecDefault:
       assertTrue(parse("sample", example).map(part2) == Right(part2ExampleAnswer))
     ,
     test("readFile - part1 answer"):
-      readFile("inputs/Day22.txt").map(input => assertTrue(part1(input) == part1Answer)),
+      readFile("inputs/Day22.txt").map(input => assertTrue(part1(input) == part1Answer))
+    ,
     test("readFile - part2 answer"):
       readFile("inputs/Day22.txt").map(input => assertTrue(part2(input) == part2Answer)),
   )
