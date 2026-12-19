@@ -1,41 +1,5 @@
 {
   "parts": {
-    "2019/02/1": {
-      "answer": "5290681",
-      "source": "submitted",
-      "status": "accepted",
-      "verified_at": "2026-12-19T17:43:00+00:00"
-    },
-    "2019/02/2": {
-      "answer": "5741",
-      "source": "submitted",
-      "status": "accepted",
-      "verified_at": "2026-12-19T18:05:00+00:00"
-    },
-    "2019/03/1": {
-      "answer": "1195",
-      "source": "submitted",
-      "status": "accepted",
-      "verified_at": "2026-12-19T18:35:00+00:00"
-    },
-    "2019/03/2": {
-      "answer": "91518",
-      "source": "submitted",
-      "status": "accepted",
-      "verified_at": "2026-12-19T19:09:05+00:00"
-    },
-    "2019/04/1": {
-      "answer": "2050",
-      "source": "submitted",
-      "status": "accepted",
-      "verified_at": "2026-12-19T19:35:00+00:00"
-    },
-    "2019/04/2": {
-      "answer": "1390",
-      "source": "submitted",
-      "status": "accepted",
-      "verified_at": "2026-12-19T20:11:53+00:00"
-    },
     "2015/01/1": {
       "answer": "138",
       "source": "compared",
@@ -1248,6 +1212,42 @@
       "status": "accepted",
       "verified_at": "2026-12-19T17:05:30+00:00"
     },
+    "2019/02/1": {
+      "answer": "5290681",
+      "source": "submitted",
+      "status": "accepted",
+      "verified_at": "2026-12-19T17:43:00+00:00"
+    },
+    "2019/02/2": {
+      "answer": "5741",
+      "source": "submitted",
+      "status": "accepted",
+      "verified_at": "2026-12-19T18:05:00+00:00"
+    },
+    "2019/03/1": {
+      "answer": "1195",
+      "source": "submitted",
+      "status": "accepted",
+      "verified_at": "2026-12-19T18:35:00+00:00"
+    },
+    "2019/03/2": {
+      "answer": "91518",
+      "source": "submitted",
+      "status": "accepted",
+      "verified_at": "2026-12-19T19:09:05+00:00"
+    },
+    "2019/04/1": {
+      "answer": "2050",
+      "source": "submitted",
+      "status": "accepted",
+      "verified_at": "2026-12-19T19:35:00+00:00"
+    },
+    "2019/04/2": {
+      "answer": "1390",
+      "source": "submitted",
+      "status": "accepted",
+      "verified_at": "2026-12-19T20:11:53+00:00"
+    },
     "2019/05/1": {
       "answer": "13294380",
       "source": "submitted",
@@ -1259,8 +1259,14 @@
       "source": "submitted",
       "status": "accepted",
       "verified_at": "2026-12-19T21:05:00+00:00"
+    },
+    "2019/06/1": {
+      "answer": "314247",
+      "source": "submitted",
+      "status": "accepted",
+      "verified_at": "2026-12-19T21:50:07.440638+00:00"
     }
   },
   "schema": 1,
-  "updated_at": "2026-12-19T21:05:00+00:00"
+  "updated_at": "2026-12-19T21:50:07.440727+00:00"
 }
