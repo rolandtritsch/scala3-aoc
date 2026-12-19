@@ -16,3 +16,4 @@ def part2(input: Input): Int =
     yield 100 * noun + verb
 
   results.next()
+end part2
