@@ -1,7 +1,7 @@
 package aoc2019.day03
 
 /** A point on the grid. */
-private type Point = (Int, Int)
+type Point = (Int, Int)
 
 /** Generate all points a wire visits (including the path between moves), starting from the origin
   * (0,0), but excluding the origin itself.
