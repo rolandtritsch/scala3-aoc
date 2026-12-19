@@ -7,15 +7,10 @@ def part2(groups: Seq[Group]): Int =
   val immuneBase = groups.filter(_.army == ArmyType.ImmuneSystem)
   val infection = groups.filter(_.army == ArmyType.Infection)
 
-  Iterator
-    .from(1)
-    .map { boost =>
-      val boosted = immuneBase.map(g => g.copy(attackDamage = g.attackDamage + boost))
-      val survivors = simulate(boosted ++ infection)
-      val immuneWins = survivors.nonEmpty && survivors.forall(_.army == ArmyType.ImmuneSystem)
-      (boost, immuneWins, survivors.filter(_.army == ArmyType.ImmuneSystem).map(_.units).sum)
-    }
-    .find { case (_, wins, _) => wins }
-    .map { case (_, _, count) => count }
-    .getOrElse(0)
+  Iterator.from(1).map { boost =>
+    val boosted = immuneBase.map(g => g.copy(attackDamage = g.attackDamage + boost))
+    val survivors = simulate(boosted ++ infection)
+    val immuneWins = survivors.nonEmpty && survivors.forall(_.army == ArmyType.ImmuneSystem)
+    (boost, immuneWins, survivors.filter(_.army == ArmyType.ImmuneSystem).map(_.units).sum)
+  }.find { case (_, wins, _) => wins }.map { case (_, _, count) => count }.getOrElse(0)
 end part2

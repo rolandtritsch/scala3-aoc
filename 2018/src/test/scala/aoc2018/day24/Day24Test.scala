@@ -34,9 +34,11 @@ object Day24Test extends ZIOSpecDefault:
       assertTrue(parse("example", example).map(part1) == Right(5216))
     ,
     test("part2 - official example"):
-      assertTrue(parse("example", example).map(part2) == Right(51)),
+      assertTrue(parse("example", example).map(part2) == Right(51))
+    ,
     test("readFile - part1 answer"):
-      readFile("inputs/Day24.txt").map(groups => assertTrue(part1(groups) == 18346)),
+      readFile("inputs/Day24.txt").map(groups => assertTrue(part1(groups) == 18346))
+    ,
     test("readFile - part2 answer"):
       readFile("inputs/Day24.txt").map(groups => assertTrue(part2(groups) == 8698)),
   )
