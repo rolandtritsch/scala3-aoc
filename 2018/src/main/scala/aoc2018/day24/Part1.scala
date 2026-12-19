@@ -10,13 +10,13 @@ def part1(groups: Seq[Group]): Int =
   winner.map(_.units).sum
 
 /** Calculate the damage an attacking group would deal to a defending group. */
-private def damageTo(attacker: Group, defender: Group): Int =
+def damageTo(attacker: Group, defender: Group): Int =
   if defender.immunities.contains(attacker.attackType) then 0
   else if defender.weaknesses.contains(attacker.attackType) then attacker.effectivePower * 2
   else attacker.effectivePower
 
 /** Run the full combat simulation and return the surviving groups. */
-private def simulate(groups: Seq[Group]): Seq[Group] =
+def simulate(groups: Seq[Group]): Seq[Group] =
   // Assign stable indices so we can track groups across mutations.
   val indexed = groups.zipWithIndex
 
