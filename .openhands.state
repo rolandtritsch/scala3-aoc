@@ -1,12 +1,1152 @@
 {
   "parts": {
     "2015/01/1": {
-      "status": "accepted",
       "answer": "138",
       "source": "compared",
-      "verified_at": "2026-12-19T11:07:24.979018+00:00"
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/01/2": {
+      "answer": "1771",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/02/1": {
+      "answer": "1606483",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/02/2": {
+      "answer": "3842356",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/03/1": {
+      "answer": "2592",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/03/2": {
+      "answer": "2360",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/04/1": {
+      "answer": "254575",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/04/2": {
+      "answer": "1038736",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/05/1": {
+      "answer": "238",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/05/2": {
+      "answer": "69",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/06/1": {
+      "answer": "400410",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/06/2": {
+      "answer": "15343601",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/07/1": {
+      "answer": "16076",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/07/2": {
+      "answer": "2797",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/08/1": {
+      "answer": "1350",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/08/2": {
+      "answer": "2085",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/09/1": {
+      "answer": "141",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/09/2": {
+      "answer": "736",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/10/1": {
+      "answer": "492982",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/10/2": {
+      "answer": "6989950",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/11/1": {
+      "answer": "cqjxxyzz",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/11/2": {
+      "answer": "cqkaabcc",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/12/1": {
+      "answer": "191164",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/12/2": {
+      "answer": "87842",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/13/1": {
+      "answer": "709",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/13/2": {
+      "answer": "668",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/14/1": {
+      "answer": "2655",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/14/2": {
+      "answer": "1059",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/15/1": {
+      "answer": "21367368",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/15/2": {
+      "answer": "1766400",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/16/1": {
+      "answer": "373",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/16/2": {
+      "answer": "260",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/17/1": {
+      "answer": "1638",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/17/2": {
+      "answer": "17",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/18/1": {
+      "answer": "821",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/18/2": {
+      "answer": "886",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/19/1": {
+      "answer": "509",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/19/2": {
+      "answer": "195",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/20/1": {
+      "answer": "831600",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/20/2": {
+      "answer": "884520",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/21/1": {
+      "answer": "78",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/21/2": {
+      "answer": "148",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/22/1": {
+      "answer": "900",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/22/2": {
+      "answer": "1216",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/23/1": {
+      "answer": "307",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/23/2": {
+      "answer": "160",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/24/1": {
+      "answer": "11266889531",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/24/2": {
+      "answer": "77387711",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2015/25/1": {
+      "answer": "9132360",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/01/1": {
+      "answer": "241",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/01/2": {
+      "answer": "116",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/02/1": {
+      "answer": "65556",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/02/2": {
+      "answer": "CB779",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/03/1": {
+      "answer": "869",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/03/2": {
+      "answer": "1544",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/04/1": {
+      "answer": "137896",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/04/2": {
+      "answer": "501",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/05/1": {
+      "answer": "c6697b55",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/05/2": {
+      "answer": "8c35d1ab",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/06/1": {
+      "answer": "ursvoerv",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/06/2": {
+      "answer": "vomaypnn",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/07/1": {
+      "answer": "105",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/07/2": {
+      "answer": "258",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/08/1": {
+      "answer": "106",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/08/2": {
+      "answer": "CFLELOYFCS",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/09/1": {
+      "answer": "97714",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/09/2": {
+      "answer": "10762972461",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/10/1": {
+      "answer": "47",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/10/2": {
+      "answer": "2666",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/11/1": {
+      "answer": "37",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/11/2": {
+      "answer": "61",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/12/1": {
+      "answer": "317993",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/12/2": {
+      "answer": "9227647",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/13/1": {
+      "answer": "82",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/13/2": {
+      "answer": "138",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/14/1": {
+      "answer": "15168",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/14/2": {
+      "answer": "20864",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/15/1": {
+      "answer": "121834",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/15/2": {
+      "answer": "3208099",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/16/1": {
+      "answer": "10100011010101011",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/16/2": {
+      "answer": "01010001101011001",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/17/1": {
+      "answer": "RDRLDRDURD",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/17/2": {
+      "answer": "596",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/18/1": {
+      "answer": "1978",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/18/2": {
+      "answer": "20003246",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/19/1": {
+      "answer": "1834903",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/19/2": {
+      "answer": "1420280",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/20/1": {
+      "answer": "4793564",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/20/2": {
+      "answer": "146",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/21/1": {
+      "answer": "bfheacgd",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/21/2": {
+      "answer": "gcehdbfa",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/22/1": {
+      "answer": "924",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/22/2": {
+      "answer": "213",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/23/1": {
+      "answer": "12560",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/23/2": {
+      "answer": "479009120",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/24/1": {
+      "answer": "456",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/24/2": {
+      "answer": "704",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2016/25/1": {
+      "answer": "192",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/01/1": {
+      "answer": "1223",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/01/2": {
+      "answer": "1284",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/02/1": {
+      "answer": "34925",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/02/2": {
+      "answer": "221",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/03/1": {
+      "answer": "371",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/03/2": {
+      "answer": "369601",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/04/1": {
+      "answer": "383",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/04/2": {
+      "answer": "265",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/05/1": {
+      "answer": "372139",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/05/2": {
+      "answer": "29629538",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/06/1": {
+      "answer": "14029",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/06/2": {
+      "answer": "2765",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/07/1": {
+      "answer": "uownj",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/07/2": {
+      "answer": "596",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/08/1": {
+      "answer": "4163",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/08/2": {
+      "answer": "5347",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/09/1": {
+      "answer": "10800",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/09/2": {
+      "answer": "4522",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/10/1": {
+      "answer": "4114",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/10/2": {
+      "answer": "2f8c3d2100fdd57cec130d928b0fd2dd",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/11/1": {
+      "answer": "810",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/11/2": {
+      "answer": "1567",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/12/1": {
+      "answer": "152",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/12/2": {
+      "answer": "186",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/13/1": {
+      "answer": "1632",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/13/2": {
+      "answer": "3834136",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/14/1": {
+      "answer": "8292",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/14/2": {
+      "answer": "1069",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/15/1": {
+      "answer": "594",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/15/2": {
+      "answer": "328",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/16/1": {
+      "answer": "bijankplfgmeodhc",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/16/2": {
+      "answer": "bpjahknliomefdgc",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/17/1": {
+      "answer": "1311",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/17/2": {
+      "answer": "39170601",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/18/1": {
+      "answer": "3188",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/18/2": {
+      "answer": "7112",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/19/1": {
+      "answer": "PVBSCMEQHY",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/19/2": {
+      "answer": "17736",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/20/1": {
+      "answer": "243",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/20/2": {
+      "answer": "648",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/21/1": {
+      "answer": "205",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/21/2": {
+      "answer": "3389823",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/22/1": {
+      "answer": "5305",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/22/2": {
+      "answer": "2511424",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/23/1": {
+      "answer": "6724",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/23/2": {
+      "answer": "903",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/24/1": {
+      "answer": "1695",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/24/2": {
+      "answer": "1673",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2017/25/1": {
+      "answer": "4769",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/01/1": {
+      "answer": "590",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/01/2": {
+      "answer": "83445",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/02/1": {
+      "answer": "5976",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/02/2": {
+      "answer": "xretqmmonskvzupalfiwhcfdb",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/03/1": {
+      "answer": "103806",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/03/2": {
+      "answer": "625",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/04/1": {
+      "answer": "131469",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/04/2": {
+      "answer": "96951",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/05/1": {
+      "answer": "11546",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/05/2": {
+      "answer": "5124",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/06/1": {
+      "answer": "4829",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/06/2": {
+      "answer": "46966",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/07/1": {
+      "answer": "JDEKPFABTUHOQSXVYMLZCNIGRW",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/07/2": {
+      "answer": "1048",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/08/1": {
+      "answer": "36566",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/08/2": {
+      "answer": "30548",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/09/1": {
+      "answer": "404611",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/09/2": {
+      "answer": "3350093681",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/10/1": {
+      "answer": "GFNKCGGH",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/10/2": {
+      "answer": "10274",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/11/1": {
+      "answer": "21,77",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/11/2": {
+      "answer": "224,222,27",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/12/1": {
+      "answer": "2930",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/12/2": {
+      "answer": "3099999999491",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/13/1": {
+      "answer": "136,36",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/13/2": {
+      "answer": "53,111",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/14/1": {
+      "answer": "8610321414",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/14/2": {
+      "answer": "20258123",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/15/1": {
+      "answer": "243390",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/15/2": {
+      "answer": "59886",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/16/1": {
+      "answer": "642",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/16/2": {
+      "answer": "481",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/17/1": {
+      "answer": "38364",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/17/2": {
+      "answer": "30551",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/18/1": {
+      "answer": "466312",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/18/2": {
+      "answer": "176782",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/19/1": {
+      "answer": "1848",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/19/2": {
+      "answer": "22157688",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/20/1": {
+      "answer": "3469",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/20/2": {
+      "answer": "8780",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/21/1": {
+      "answer": "9107763",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/21/2": {
+      "answer": "7877093",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/22/1": {
+      "answer": "11843",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
+    },
+    "2018/23/1": {
+      "answer": "232",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-19T11:14:10.696209+00:00"
     }
   },
   "schema": 1,
-  "updated_at": "2026-12-19T11:09:00+00:00"
+  "updated_at": "2026-12-19T11:14:10.696209+00:00"
 }
