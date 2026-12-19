@@ -50,6 +50,29 @@ object Day06Test extends ZIOSpecDefault:
       val parsed = parse("test", input).toOption.get
       assertTrue(part1(parsed) == 3) // A=1, B=2
     },
+    test("part2 example: K to I needs 4 transfers") {
+      val input = """COM)B
+                    |B)C
+                    |C)D
+                    |D)E
+                    |E)F
+                    |B)G
+                    |G)H
+                    |D)I
+                    |E)J
+                    |J)K
+                    |K)L
+                    |K)YOU
+                    |I)SAN""".stripMargin
+      val parsed = parse("test", input).toOption.get
+      assertTrue(part2(parsed) == 4)
+    },
+    test("part2: both orbit COM directly — 0 transfers needed") {
+      val input = """COM)YOU
+                    |COM)SAN""".stripMargin
+      val parsed = parse("test", input).toOption.get
+      assertTrue(part2(parsed) == 0) // same object, already there
+    },
   )
   end spec
 
