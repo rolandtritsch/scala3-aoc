@@ -2,8 +2,8 @@ package aoc2020.day13
 
 import aoc2020.util.AocError
 
-/** The earliest departure timestamp and the in-service buses read from the shuttle notes. */
-final case class Input(earliestDeparture: Long, buses: Seq[BusId])
+/** The earliest departure timestamp and the scheduled in-service buses from the shuttle notes. */
+final case class Input(earliestDeparture: Long, buses: Seq[ScheduledBus])
 
 /** Parse the two-line notes: an earliest timestamp followed by comma-separated bus IDs or `x`. */
 def parse(filename: String, input: String): Either[AocError, Input] =
@@ -30,21 +30,22 @@ private def parseTimestamp(filename: String, line: String): Either[AocError, Lon
       .toRight(AocError.ParseError(filename, s"line 1: timestamp is out of range: \"$trimmed\""))
 end parseTimestamp
 
-private def parseBuses(filename: String, line: String): Either[AocError, Seq[BusId]] =
+private def parseBuses(filename: String, line: String): Either[AocError, Seq[ScheduledBus]] =
   val trimmed = line.trim
   if trimmed.isEmpty then Left(AocError.ParseError(filename, "line 2: expected a bus list"))
   else
-    trimmed.split(",", -1).zipWithIndex.foldLeft[Either[AocError, Seq[BusId]]](Right(Seq.empty)) {
-      case (result, (token, index)) =>
-        for
-          buses <- result
-          parsed <- parseBus(filename, token.trim, index + 1)
-        yield parsed.fold(buses)(buses :+ _)
-    }.flatMap { buses =>
-      if buses.isEmpty then
-        Left(AocError.ParseError(filename, "line 2: expected at least one bus in service"))
-      else Right(buses)
-    }
+    trimmed.split(",", -1).zipWithIndex
+      .foldLeft[Either[AocError, Seq[ScheduledBus]]](Right(Seq.empty)) {
+        case (result, (token, index)) =>
+          for
+            buses <- result
+            parsed <- parseBus(filename, token.trim, index + 1)
+          yield parsed.fold(buses)(bus => buses :+ ScheduledBus(bus, index))
+      }.flatMap { buses =>
+        if buses.isEmpty then
+          Left(AocError.ParseError(filename, "line 2: expected at least one bus in service"))
+        else Right(buses)
+      }
 end parseBuses
 
 private def parseBus(
