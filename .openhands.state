@@ -1404,6 +1404,12 @@
       "status": "accepted",
       "verified_at": "2026-12-20T08:25:19Z"
     },
+    "2019/22/1": {
+      "answer": "6831",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-20T10:47:02Z"
+    },
     "2019/23/1": {
       "answer": "15662",
       "source": "submitted",
@@ -1418,5 +1424,5 @@
     }
   },
   "schema": 1,
-  "updated_at": "2026-12-20T10:44:33Z"
+  "updated_at": "2026-12-20T10:47:02Z"
 }
