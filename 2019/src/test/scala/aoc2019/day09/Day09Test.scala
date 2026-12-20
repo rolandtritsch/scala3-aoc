@@ -1,6 +1,7 @@
 package aoc2019.day09
 
 import aoc2019.util.AocError
+import zio.*
 import zio.test.*
 
 object Day09Test extends ZIOSpecDefault:
@@ -57,6 +58,13 @@ object Day09Test extends ZIOSpecDefault:
       val program = Memory(109L, 10L, 204L, -3L, 99L, 0L, 0L, 42L, 0L, 0L, 0L, 0L, 0L, 0L)
       val result = execute(program, Seq.empty)
       assertTrue(result.outputs == Seq(42L))
+    },
+    test("part2: sensor boost produces the distress signal coordinates") {
+      // The BOOST program in sensor boost mode (input 2) produces the distress signal coordinates
+      for
+        input <- readFile("inputs/Day09.txt")
+        result = execute(input.program, Seq(2L))
+      yield assertTrue(result.outputs.length == 1) && assertTrue(result.outputs.last == 78869L)
     },
   )
   end spec
