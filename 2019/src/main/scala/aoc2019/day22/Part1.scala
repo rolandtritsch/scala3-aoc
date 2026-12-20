@@ -1,6 +1,6 @@
 package aoc2019.day22
 
-import Technique.*
+import aoc2019.day22.Technique.*
 
 private val DeckSize = 10007
 

@@ -50,7 +50,7 @@ def part1(input: Input): Long =
           if output.isDefined then
             // Collect output
             pendingOutputs(i).enqueue(output.get)
-            if pendingOutputs(i).size >= 3 then
+            if pendingOutputs(i).length >= 3 then
               val dest = pendingOutputs(i).dequeue()
               val x = pendingOutputs(i).dequeue()
               val y = pendingOutputs(i).dequeue()
