@@ -1408,7 +1408,7 @@
       "answer": "6831",
       "source": "compared",
       "status": "accepted",
-      "verified_at": "2026-12-20T10:47:02Z"
+      "verified_at": "2026-12-20T10:51:08Z"
     },
     "2019/23/1": {
       "answer": "15662",
@@ -1424,5 +1424,5 @@
     }
   },
   "schema": 1,
-  "updated_at": "2026-12-20T10:47:02Z"
+  "updated_at": "2026-12-20T10:51:08Z"
 }
