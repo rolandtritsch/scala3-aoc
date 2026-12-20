@@ -17,6 +17,7 @@ private def turn(current: Direction, turnCode: Long): Direction = (current, turn
   case (Direction.Left, 0L)  => Direction.Down
   case (Direction.Left, 1L)  => Direction.Up
   case _                     => current // keep facing same direction for unexpected codes
+end turn
 
 /** Move one panel forward in the facing direction. */
 private def move(pos: (Int, Int), dir: Direction): (Int, Int) =
@@ -26,6 +27,7 @@ private def move(pos: (Int, Int), dir: Direction): (Int, Int) =
     case Direction.Down  => (x, y + 1)
     case Direction.Left  => (x - 1, y)
     case Direction.Right => (x + 1, y)
+end move
 
 /** Run the painting robot and return the set of panels that were painted at least once. */
 def runRobot(program: Memory): Set[(Int, Int)] =
@@ -63,6 +65,7 @@ def runRobot(program: Memory): Set[(Int, Int)] =
           val newDir = turn(dir, turnCode)
           val newPos = move(pos, newDir)
           loop(newState, newPos, newDir, painted, false, 0L)
+  end loop
 
   loop(VMState.initial(program), (0, 0), Direction.Up, Map.empty, false, 0L)
 end runRobot
