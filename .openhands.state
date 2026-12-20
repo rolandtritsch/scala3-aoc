@@ -1331,8 +1331,14 @@
       "answer": "APUGURFH",
       "source": "submitted",
       "verified_at": "2026-12-20T04:14:56.665451+00:00"
+    },
+    "2019/12/1": {
+      "status": "accepted",
+      "answer": "11384",
+      "source": "submitted",
+      "verified_at": "2026-12-20T05:01:32.551744+00:00"
     }
   },
   "schema": 1,
-  "updated_at": "2026-12-20T04:14:56.665451+00:00"
+  "updated_at": "2026-12-20T05:01:32.551785+00:00"
 }
