@@ -16,6 +16,11 @@ object Day11Test extends ZIOSpecDefault:
       val parsed = parse("test", "99")
       assertTrue(parsed.isRight)
     },
+    test("part2 produces expected registration identifier") {
+      // Load the actual input and verify part2 returns the expected answer
+      readFile("inputs/Day11.txt").map(part2).map: result =>
+        assertTrue(result == "APUGURFH")
+    },
   )
   end spec
 
