@@ -37,7 +37,7 @@ def part1(data: MapData): Int =
     queue.addLast(startIdx)
 
     @tailrec
-    def loop(): Unit = if !queue.isEmpty then
+    def loop(): Unit = if queue.nonEmpty then
       val idx = queue.pollFirst()
       val x = idx % width
       val y = idx / width
