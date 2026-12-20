@@ -1,4 +1,4 @@
-package aoc2019.day15
+package aoc2019.day23
 
 import aoc2019.util.AocError
 import aoc2019.util.readResource
