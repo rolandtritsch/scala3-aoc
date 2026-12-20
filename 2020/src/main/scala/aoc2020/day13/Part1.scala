@@ -3,7 +3,7 @@ package aoc2020.day13
 /** Compute the earliest bus's ID multiplied by the minutes waited until it departs. */
 def part1(input: Input): Long =
   val (bus, wait) = input.buses
-    .map(candidate => (candidate, waitFor(input.earliestDeparture, candidate)))
+    .map(scheduled => (scheduled.bus, waitFor(input.earliestDeparture, scheduled.bus)))
     .minBy { case (_, minutes) => minutes }
   bus.interval.toLong * wait
 
