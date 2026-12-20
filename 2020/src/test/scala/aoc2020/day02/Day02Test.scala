@@ -49,11 +49,30 @@ object Day02Test extends ZIOSpecDefault:
       val result = parse("test", "2-2 a: aa\n2-2 a: aaa\n2-2 a: a").toOption.map(part1)
       assertTrue(result == Some(1))
     },
+    test("part2 matches the official example") {
+      val result = parse("test", example).toOption.map(part2)
+      assertTrue(result == Some(1))
+    },
+    test("part2 requires exactly one position to match") {
+      val input = "1-3 a: aab\n1-3 a: baa\n1-3 a: aaa\n1-3 a: bbb"
+      val result = parse("test", input).toOption.map(part2)
+      assertTrue(result == Some(2))
+    },
+    test("part2 treats positions beyond the password as absent") {
+      val result = parse("test", "1-9 a: a\n2-9 a: a").toOption.map(part2)
+      assertTrue(result == Some(1))
+    },
     test("real input: part1") {
       for
         input <- readFile("inputs/Day02.txt")
         result = part1(input)
       yield assertTrue(result == 666)
+    },
+    test("real input: part2") {
+      for
+        input <- readFile("inputs/Day02.txt")
+        result = part2(input)
+      yield assertTrue(result == 670)
     },
   )
   end spec
