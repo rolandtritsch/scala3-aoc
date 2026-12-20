@@ -17,7 +17,3 @@ private def playCombat(player1: Seq[Card], player2: Seq[Card]): (Seq[Card], Seq[
       else playCombat(rest1, rest2 :+ card2 :+ card1)
     case _ => (player1, player2)
 end playCombat
-
-private def score(deck: Seq[Card]): Long = deck.reverse.zipWithIndex.map { case (value, index) =>
-  cardValue(value).toLong * (index + 1)
-}.sum
