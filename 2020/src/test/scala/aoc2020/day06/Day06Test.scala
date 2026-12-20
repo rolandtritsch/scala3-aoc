@@ -56,11 +56,33 @@ object Day06Test extends ZIOSpecDefault:
       val result = parse("test", "a\na\na").toOption.map(part1)
       assertTrue(result == Some(1))
     },
+    test("part2 matches the official example") {
+      val result = parse("test", example).toOption.map(part2)
+      assertTrue(result == Some(6))
+    },
+    test("part2 counts only questions every person answered") {
+      val result = parse("test", "ab\nac\nad").toOption.map(part2)
+      assertTrue(result == Some(1))
+    },
+    test("part2 counts a group with no shared question as zero") {
+      val result = parse("test", "a\nb").toOption.map(part2)
+      assertTrue(result == Some(0))
+    },
+    test("part2 counts a single person's answers") {
+      val result = parse("test", "abc").toOption.map(part2)
+      assertTrue(result == Some(3))
+    },
     test("real input: part1") {
       for
         input <- readFile("inputs/Day06.txt")
         result = part1(input)
       yield assertTrue(result == 6583)
+    },
+    test("real input: part2") {
+      for
+        input <- readFile("inputs/Day06.txt")
+        result = part2(input)
+      yield assertTrue(result == 3290)
     },
   )
   end spec
