@@ -84,11 +84,36 @@ object Day07Test extends ZIOSpecDefault:
         .map(part1)
       assertTrue(result == Some(3))
     },
+    test("part2 matches the official example") {
+      val result = parse("test", example).flatMap(input => validate("test", input)).toOption
+        .map(part2)
+      assertTrue(result == Some(32L))
+    },
+    test("part2 matches the deeper-chain example") {
+      val rules = Seq(
+        "shiny gold bags contain 2 dark red bags.",
+        "dark red bags contain 2 dark orange bags.",
+        "dark orange bags contain 2 dark yellow bags.",
+        "dark yellow bags contain 2 dark green bags.",
+        "dark green bags contain 2 dark blue bags.",
+        "dark blue bags contain 2 dark violet bags.",
+        "dark violet bags contain no other bags.",
+      ).mkString("\n")
+      val result = parse("test", rules).flatMap(input => validate("test", input)).toOption
+        .map(part2)
+      assertTrue(result == Some(126L))
+    },
     test("real input: part1") {
       for
         input <- readFile("inputs/Day07.txt")
         result = part1(input)
       yield assertTrue(result == 278)
+    },
+    test("real input: part2") {
+      for
+        input <- readFile("inputs/Day07.txt")
+        result = part2(input)
+      yield assertTrue(result == 45157L)
     },
   )
   end spec
