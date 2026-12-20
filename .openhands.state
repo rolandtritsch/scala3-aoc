@@ -1368,6 +1368,12 @@
       "status": "accepted",
       "verified_at": "2026-12-20T08:18:41Z"
     },
+    "2019/20/1": {
+      "answer": "690",
+      "source": "submitted",
+      "status": "accepted",
+      "verified_at": "2026-12-20T08:23:36Z"
+    },
     "2019/24/1": {
       "answer": "32526865",
       "source": "submitted",
@@ -1376,5 +1382,5 @@
     }
   },
   "schema": 1,
-  "updated_at": "2026-12-20T08:18:41Z"
+  "updated_at": "2026-12-20T08:23:36Z"
 }
