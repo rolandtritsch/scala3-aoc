@@ -62,6 +62,12 @@ object Day18Test extends ZIOSpecDefault:
       val data = parse("test", input).toOption.get
       assertTrue(part1(data) == 81)
     },
+    test("real input: solve") {
+      for
+        data <- readFile("inputs/Day18.txt")
+        result = part1(data)
+      yield assertTrue(result > 0)
+    },
   )
   end spec
 
