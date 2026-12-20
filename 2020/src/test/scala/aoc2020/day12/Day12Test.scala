@@ -40,6 +40,13 @@ object Day12Test extends ZIOSpecDefault:
         result = part1(input)
       yield assertTrue(result == 2297)
     },
+    test("part2 matches the official example")(assertTrue(part2(exampleInput) == 286)),
+    test("real input: part2") {
+      for
+        input <- readFile("inputs/Day12.txt")
+        result = part2(input)
+      yield assertTrue(result == 89984)
+    },
   )
   end spec
 
