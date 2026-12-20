@@ -14,6 +14,12 @@ object Day23Test extends ZIOSpecDefault:
       val result = parse("test", "1,abc,3")
       assertTrue(result.isLeft)
     },
+    test("part2 computes correct answer for real input") {
+      for
+        input <- readFile("inputs/Day23.txt")
+        result = part2(input)
+      yield assertTrue(result == 10854L)
+    },
   )
   end spec
 
