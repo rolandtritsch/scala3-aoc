@@ -14,6 +14,8 @@ object Day18Test extends ZIOSpecDefault:
 
   private def evaluated(line: String): Option[Long] = parse("test", line).toOption.map(part1)
 
+  private def evaluatedPart2(line: String): Option[Long] = parse("test", line).toOption.map(part2)
+
   def spec: Spec[Any, AocError] = suite("Day18")(
     test("parse reads every official example line") {
       val parsed = parse("test", example)
@@ -68,11 +70,32 @@ object Day18Test extends ZIOSpecDefault:
       val parsed = parse("test", example)
       assertTrue(parsed.toOption.exists(input => part1(input) == 26457L))
     },
+    test("part2 matches every official example expression") {
+      val results = Seq(
+        "1 + 2 * 3 + 4 * 5 + 6" -> 231L,
+        "1 + (2 * 3) + (4 * (5 + 6))" -> 51L,
+        "2 * 3 + (4 * 5)" -> 46L,
+        "5 + (8 * 3 + 9 + 3 * 4 * 3)" -> 1445L,
+        "5 * 9 * (7 * 3 * 3 + 9 * 3 + (8 + 6 * 4))" -> 669060L,
+        "((2 + 4 * 9) * (6 + 9 * 8 + 6) + 6) + 2 + 4 * 2" -> 23340L,
+      )
+      assertTrue(results.forall { case (line, value) => evaluatedPart2(line) == Some(value) })
+    },
+    test("part2 matches the official example sum") {
+      val parsed = parse("test", example)
+      assertTrue(parsed.toOption.exists(input => part2(input) == 694173L))
+    },
     test("real input: part1") {
       for
         input <- readFile("inputs/Day18.txt")
         result = part1(input)
       yield assertTrue(result == 209335026987L)
+    },
+    test("real input: part2") {
+      for
+        input <- readFile("inputs/Day18.txt")
+        result = part2(input)
+      yield assertTrue(result == 33331817392479L)
     },
   )
   end spec
