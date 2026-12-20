@@ -45,11 +45,21 @@ object Day11Test extends ZIOSpecDefault:
       val parsed = parse("test", example)
       assertTrue(parsed.toOption.exists(input => part1(input) == 37))
     },
+    test("part2 matches the official example") {
+      val parsed = parse("test", example)
+      assertTrue(parsed.toOption.exists(input => part2(input) == 26))
+    },
     test("real input: part1") {
       for
         input <- readFile("inputs/Day11.txt")
         result = part1(input)
       yield assertTrue(result == 2289)
+    },
+    test("real input: part2") {
+      for
+        input <- readFile("inputs/Day11.txt")
+        result = part2(input)
+      yield assertTrue(result == 2059)
     },
   )
   end spec
