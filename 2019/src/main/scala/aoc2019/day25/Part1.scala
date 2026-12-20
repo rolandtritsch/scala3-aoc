@@ -18,7 +18,7 @@ private def drain(state: VMState, acc: Seq[Long]): (VMState, String) =
   val (newState, maybeOutput) = resume(state, Seq.empty)
   maybeOutput match
     case Some(value) => drain(newState, acc :+ value)
-    case None =>
+    case None        =>
       val text = acc.map(c => c.toInt.toChar).mkString
       (newState, text)
 end drain
@@ -42,26 +42,22 @@ private def command(state: VMState, cmd: String): (VMState, String) =
   (afterNL, text)
 end command
 
-private def roomName(text: String): Option[String] =
-  text.linesIterator.find(_.startsWith("== "))
-    .map(_.stripPrefix("== ").stripSuffix(" =="))
+private def roomName(text: String): Option[String] = text.linesIterator.find(_.startsWith("== "))
+  .map(_.stripPrefix("== ").stripSuffix(" =="))
 
-private def doorList(text: String): Seq[String] =
-  text.linesIterator
-    .dropWhile(!_.contains("Doors here lead")).drop(1).takeWhile(_.startsWith("- "))
-    .map(_.stripPrefix("- ").trim).toSeq
+private def doorList(text: String): Seq[String] = text.linesIterator
+  .dropWhile(!_.contains("Doors here lead")).drop(1).takeWhile(_.startsWith("- "))
+  .map(_.stripPrefix("- ").trim).toSeq
 
-private def itemList(text: String): Seq[String] =
-  text.linesIterator
-    .dropWhile(!_.contains("Items here")).drop(1).takeWhile(_.startsWith("- "))
-    .map(_.stripPrefix("- ").trim).toSeq
+private def itemList(text: String): Seq[String] = text.linesIterator
+  .dropWhile(!_.contains("Items here")).drop(1).takeWhile(_.startsWith("- "))
+  .map(_.stripPrefix("- ").trim).toSeq
 
-private def passwordIn(text: String): Option[Long] =
-  """\b(\d{4,})\b""".r.findFirstMatchIn(text).map(_.group(1).toLong)
+private def passwordIn(text: String): Option[Long] = """\b(\d{4,})\b""".r.findFirstMatchIn(text)
+  .map(_.group(1).toLong)
 
-private def isAlert(text: String): Boolean =
-  text.contains("Alert!") || text.contains("ejected") ||
-    text.contains("lighter") || text.contains("heavier")
+private def isAlert(text: String): Boolean = text.contains("Alert!") || text.contains("ejected") ||
+  text.contains("lighter") || text.contains("heavier")
 
 /** Part 1: Explore the ship, collect items, and find the airlock password. */
 def part1(input: Input): Long =
@@ -111,9 +107,15 @@ private def explore(
   if unseen.nonEmpty then
     val dir = unseen.head
     val (stNext, resp) = command(stPickup, dir)
-    explore(stNext, resp, updatedVisited, newInv,
+    explore(
+      stNext,
+      resp,
+      updatedVisited,
+      newInv,
       (rname, unseen.tail) :: stack,
-      finalCheckpointRoom, finalCheckpointState)
+      finalCheckpointRoom,
+      finalCheckpointState,
+    )
   else if stack.nonEmpty then
     val (backRoom, remaining) = stack.head
     // Backtrack to parent room if needed
@@ -131,31 +133,55 @@ private def explore(
           if remaining.nonEmpty then
             val nextDir = remaining.head
             val (stNext, respNext) = command(stBack, nextDir)
-            explore(stNext, respNext, updatedVisited, newInv,
+            explore(
+              stNext,
+              respNext,
+              updatedVisited,
+              newInv,
               (backRoom, remaining.tail) :: stack.tail,
-              finalCheckpointRoom, finalCheckpointState)
+              finalCheckpointRoom,
+              finalCheckpointState,
+            )
           else
-            explore(stBack, respBack, updatedVisited, newInv,
-              stack.tail, finalCheckpointRoom, finalCheckpointState)
+            explore(
+              stBack,
+              respBack,
+              updatedVisited,
+              newInv,
+              stack.tail,
+              finalCheckpointRoom,
+              finalCheckpointState,
+            )
         case None =>
           val cpSt = finalCheckpointState.getOrElse(stPickup)
           solveAtCheckpoint(cpSt, newInv)
+    else if remaining.nonEmpty then
+      val nextDir = remaining.head
+      val (stNext, respNext) = command(stPickup, nextDir)
+      explore(
+        stNext,
+        respNext,
+        updatedVisited,
+        newInv,
+        (backRoom, remaining.tail) :: stack.tail,
+        finalCheckpointRoom,
+        finalCheckpointState,
+      )
     else
-      if remaining.nonEmpty then
-        val nextDir = remaining.head
-        val (stNext, respNext) = command(stPickup, nextDir)
-        explore(stNext, respNext, updatedVisited, newInv,
-          (backRoom, remaining.tail) :: stack.tail,
-          finalCheckpointRoom, finalCheckpointState)
-      else
-        explore(stPickup, text, updatedVisited, newInv,
-          stack.tail, finalCheckpointRoom, finalCheckpointState)
-  else if isCheckpoint then
-    solveAtCheckpoint(stPickup, newInv)
+      explore(
+        stPickup,
+        text,
+        updatedVisited,
+        newInv,
+        stack.tail,
+        finalCheckpointRoom,
+        finalCheckpointState,
+      )
+  else if isCheckpoint then solveAtCheckpoint(stPickup, newInv)
   else
     finalCheckpointState match
       case Some(cpSt) => solveAtCheckpoint(cpSt, newInv)
-      case None => 0L
+      case None       => 0L
 end explore
 
 /** Solve the checkpoint puzzle by trying item combinations. */
@@ -188,8 +214,7 @@ private def tryCombinations(
 ): Long =
   if mask >= (1 << inventory.length) then 0L
   else
-    val itemsToTake =
-      (0 until inventory.length).filter(i => (mask & (1 << i)) != 0).map(inventory)
+    val itemsToTake = (0 until inventory.length).filter(i => (mask & (1 << i)) != 0).map(inventory)
     val takeState = itemsToTake.foldLeft(baseState) { (st, item) =>
       val (st2, _) = command(st, s"take $item")
       st2
@@ -197,7 +222,7 @@ private def tryCombinations(
     val (st2, resp) = command(takeState, dir)
     passwordIn(resp) match
       case Some(pwd) => pwd
-      case None =>
+      case None      =>
         val dropState = itemsToTake.foldLeft(st2) { (st, item) =>
           val (st3, _) = command(st, s"drop $item")
           st3
