@@ -36,6 +36,22 @@ object Day12Test extends ZIOSpecDefault:
       val result = (1 to 100).foldLeft(system)((sys, _) => step(sys))
       assertTrue(result.totalEnergy == 1940)
     },
+    test("first example: period is 2772 steps") {
+      val input = """<x=-1, y=0, z=2>
+<x=2, y=-10, z=-7>
+<x=4, y=-8, z=8>
+<x=3, y=5, z=-1>"""
+      val system = parse("test", input).toOption.get
+      assertTrue(part2(system) == 2772L)
+    },
+    test("second example: period is 4686774924 steps") {
+      val input = """<x=-8, y=-10, z=0>
+<x=5, y=5, z=10>
+<x=2, y=-7, z=3>
+<x=9, y=-8, z=-3>"""
+      val system = parse("test", input).toOption.get
+      assertTrue(part2(system) == 4686774924L)
+    },
   )
   end spec
 

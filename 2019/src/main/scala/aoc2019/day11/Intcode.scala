@@ -67,8 +67,8 @@ private def writePos(
     case _ => value.toInt
 end writePos
 
-/** Resume an Intcode program from a saved state, running until it produces an output or halts.
-  * If the program needs input, it takes from the front of `inputs`.
+/** Resume an Intcode program from a saved state, running until it produces an output or halts. If
+  * the program needs input, it takes from the front of `inputs`.
   * @return
   *   (new state, Some(output) if output was produced, None if halted)
   */
@@ -84,19 +84,13 @@ def resume(state: VMState, inputs: Seq[Long]): (VMState, Option[Long]) =
         val p1 = readParam(state.memory, state.pc, instruction, 0, state.relativeBase)
         val p2 = readParam(state.memory, state.pc, instruction, 1, state.relativeBase)
         val p3 = writePos(state.memory, state.pc, instruction, 2, state.relativeBase)
-        resume(
-          state.copy(memory = state.memory.updated(p3, p1 + p2), pc = state.pc + 4),
-          inputs,
-        )
+        resume(state.copy(memory = state.memory.updated(p3, p1 + p2), pc = state.pc + 4), inputs)
 
       case 2 => // multiply
         val p1 = readParam(state.memory, state.pc, instruction, 0, state.relativeBase)
         val p2 = readParam(state.memory, state.pc, instruction, 1, state.relativeBase)
         val p3 = writePos(state.memory, state.pc, instruction, 2, state.relativeBase)
-        resume(
-          state.copy(memory = state.memory.updated(p3, p1 * p2), pc = state.pc + 4),
-          inputs,
-        )
+        resume(state.copy(memory = state.memory.updated(p3, p1 * p2), pc = state.pc + 4), inputs)
 
       case 3 => // input
         if inputs.isEmpty then
@@ -131,10 +125,8 @@ def resume(state: VMState, inputs: Seq[Long]): (VMState, Option[Long]) =
         val p2 = readParam(state.memory, state.pc, instruction, 1, state.relativeBase)
         val p3 = writePos(state.memory, state.pc, instruction, 2, state.relativeBase)
         resume(
-          state.copy(
-            memory = state.memory.updated(p3, if p1 < p2 then 1L else 0L),
-            pc = state.pc + 4,
-          ),
+          state
+            .copy(memory = state.memory.updated(p3, if p1 < p2 then 1L else 0L), pc = state.pc + 4),
           inputs,
         )
 
@@ -152,10 +144,7 @@ def resume(state: VMState, inputs: Seq[Long]): (VMState, Option[Long]) =
 
       case 9 => // adjust relative base
         val p1 = readParam(state.memory, state.pc, instruction, 0, state.relativeBase)
-        resume(
-          state.copy(pc = state.pc + 2, relativeBase = state.relativeBase + p1.toInt),
-          inputs,
-        )
+        resume(state.copy(pc = state.pc + 2, relativeBase = state.relativeBase + p1.toInt), inputs)
 
       case 99 => (state.copy(halted = true), None)
       case _  => (state.copy(halted = true), None)

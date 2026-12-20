@@ -2,8 +2,8 @@ package aoc2019.day10
 
 import scala.annotation.tailrec
 
-/** Find the 200th asteroid vaporized from the best monitoring station.
-  * Returns x*100 + y of that asteroid.
+/** Find the 200th asteroid vaporized from the best monitoring station. Returns x*100 + y of that
+  * asteroid.
   */
 def part2(map: AsteroidMap): Int =
   val station = findBestStation(map.asteroids)
@@ -11,10 +11,8 @@ def part2(map: AsteroidMap): Int =
 
   // Group asteroids by their reduced direction vector; sort by distance within each group
   val byDirection: Map[(Int, Int), List[Position]] = targets
-    .groupBy(t => reduce(t.x - station.x, t.y - station.y))
-    .view
-    .mapValues(_.sortBy(t => distSq(station, t)).toList)
-    .toMap
+    .groupBy(t => reduce(t.x - station.x, t.y - station.y)).view
+    .mapValues(_.sortBy(t => distSq(station, t)).toList).toMap
 
   // Sort directions clockwise starting from up (negative y)
   val sortedDirections: Seq[(Int, Int)] = byDirection.keys.toSeq.sortBy(directionAngle)
@@ -24,8 +22,8 @@ def part2(map: AsteroidMap): Int =
 end part2
 
 /** Find the asteroid that can detect the most other asteroids. */
-private def findBestStation(asteroids: Seq[Position]): Position =
-  asteroids.maxBy(source => countVisible(source, asteroids))
+private def findBestStation(asteroids: Seq[Position]): Position = asteroids
+  .maxBy(source => countVisible(source, asteroids))
 
 /** Squared Euclidean distance between two positions. */
 private def distSq(a: Position, b: Position): Int =
@@ -45,11 +43,10 @@ private def vaporize(
     dirs: List[(Int, Int)],
     allDirections: List[(Int, Int)],
     remaining: Map[(Int, Int), List[Position]],
-    count: Int
+    count: Int,
 ): Position = dirs match
-  case Nil => vaporize(allDirections, allDirections, remaining, count)
-  case dir :: rest =>
-    remaining.get(dir) match
+  case Nil         => vaporize(allDirections, allDirections, remaining, count)
+  case dir :: rest => remaining.get(dir) match
       case Some(pos :: tail) =>
         if count == 200 then pos
         else vaporize(rest, allDirections, remaining.updated(dir, tail), count + 1)

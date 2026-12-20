@@ -14,23 +14,22 @@ def runRobotPart2(program: Memory): Map[(Int, Int), Long] =
       paintColor: Long,
   ): Map[(Int, Int), Long] =
     if state.halted then painted
+    else if !awaitingSecondOutput then
+      val panelColor = painted.getOrElse(pos, 0L)
+      val (newState, maybeOutput) = resume(state, Seq(panelColor))
+      maybeOutput match
+        case None        => painted
+        case Some(color) =>
+          val newPainted = painted.updated(pos, color)
+          loop(newState, pos, dir, newPainted, true, color)
     else
-      if !awaitingSecondOutput then
-        val panelColor = painted.getOrElse(pos, 0L)
-        val (newState, maybeOutput) = resume(state, Seq(panelColor))
-        maybeOutput match
-          case None        => painted
-          case Some(color) =>
-            val newPainted = painted.updated(pos, color)
-            loop(newState, pos, dir, newPainted, true, color)
-      else
-        val (newState, maybeOutput) = resume(state, Seq.empty)
-        maybeOutput match
-          case None             => painted
-          case Some(turnCode)   =>
-            val newDir = turn(dir, turnCode)
-            val newPos = move(pos, newDir)
-            loop(newState, newPos, newDir, painted, false, 0L)
+      val (newState, maybeOutput) = resume(state, Seq.empty)
+      maybeOutput match
+        case None           => painted
+        case Some(turnCode) =>
+          val newDir = turn(dir, turnCode)
+          val newPos = move(pos, newDir)
+          loop(newState, newPos, newDir, painted, false, 0L)
 
   // Start on a white panel
   loop(VMState.initial(program), (0, 0), Direction.Up, Map((0, 0) -> 1L), false, 0L)
@@ -44,15 +43,13 @@ def renderPainted(painted: Map[(Int, Int), Long]): String =
     val maxX = painted.keys.map(_._1).max
     val minY = painted.keys.map(_._2).min
     val maxY = painted.keys.map(_._2).max
-    (minY to maxY)
-      .map: y =>
-        (minX to maxX)
-          .map: x =>
-            painted.getOrElse((x, y), 0L) match
-              case 1L => '#'
-              case _  => ' '
-          .mkString
-      .mkString("\n")
+    (minY to maxY).map: y =>
+      (minX to maxX).map: x =>
+        painted.getOrElse((x, y), 0L) match
+          case 1L => '#'
+          case _  => ' '
+      .mkString
+    .mkString("\n")
 end renderPainted
 
 /** Recognize a single 4x6 letter glyph as a 24-char string (6 rows of 4 chars). */
