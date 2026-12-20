@@ -37,28 +37,31 @@ def part1(data: MapData): Int =
     queue.addLast(startIdx)
 
     @tailrec
-    def loop(): Unit = if !queue.isEmpty then
-      val idx = queue.pollFirst()
-      val x = idx % width
-      val y = idx / width
-      val curDist = dist(idx)
-      val curMask = doorsMask(idx)
+    def loop(): Unit =
+      if queue.isEmpty then ()
+      else
+        val idx = queue.pollFirst()
+        val x = idx % width
+        val y = idx / width
+        val curDist = dist(idx)
+        val curMask = doorsMask(idx)
 
-      dirs.foreach { (dx, dy) =>
-        val nx = x + dx
-        val ny = y + dy
-        if nx >= 0 && nx < width && ny >= 0 && ny < height then
-          val ch = gridArr(ny)(nx)
-          if ch != '#' then
-            val nIdx = ny * width + nx
-            if dist(nIdx) > curDist + 1 then
-              dist(nIdx) = curDist + 1
-              val newMask =
-                if ch >= 'A' && ch <= 'Z' then curMask | (1 << doorToBit(ch)) else curMask
-              doorsMask(nIdx) = newMask
-              queue.addLast(nIdx)
-      }
-      loop()
+        dirs.foreach { (dx, dy) =>
+          val nx = x + dx
+          val ny = y + dy
+          if nx >= 0 && nx < width && ny >= 0 && ny < height then
+            val ch = gridArr(ny)(nx)
+            if ch != '#' then
+              val nIdx = ny * width + nx
+              if dist(nIdx) > curDist + 1 then
+                dist(nIdx) = curDist + 1
+                val newMask =
+                  if ch >= 'A' && ch <= 'Z' then curMask | (1 << doorToBit(ch)) else curMask
+                doorsMask(nIdx) = newMask
+                queue.addLast(nIdx)
+        }
+        loop()
+    end loop
 
     loop()
     (dist, doorsMask)
