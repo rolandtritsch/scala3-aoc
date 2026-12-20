@@ -53,8 +53,8 @@ private def readParam(
     case 2 => memory(relativeBase + value.toInt)
 end readParam
 
-/** Get the write position, applying position or relative mode (immediate mode is not valid for write
-  * targets).
+/** Get the write position, applying position or relative mode (immediate mode is not valid for
+  * write targets).
   */
 private def writePos(
     memory: Memory,

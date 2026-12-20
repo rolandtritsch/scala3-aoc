@@ -18,8 +18,7 @@ def parse(filename: String, input: String): Either[AocError, Input] =
   val techniques = lines.zipWithIndex.map { (line, idx) =>
     if line == "deal into new stack" then Right(Technique.DealIntoNewStack)
     else if line.startsWith("cut ") then
-      line.drop(4).toIntOption
-        .map(n => Right(Technique.Cut(n)))
+      line.drop(4).toIntOption.map(n => Right(Technique.Cut(n)))
         .getOrElse(Left(AocError.ParseError(filename, s"line $idx: invalid cut: $line")))
     else if line.startsWith("deal with increment ") then
       line.drop("deal with increment ".length).toIntOption
