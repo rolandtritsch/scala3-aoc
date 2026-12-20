@@ -4,6 +4,5 @@ package aoc2019.day08
   * '2' digits.
   */
 def part1(image: Image): Int =
-  val targetLayer = image.layers.minBy(layer => layer.count(_ == '0'))
+  val targetLayer = image.layers.minBy(_.count(_ == '0'))
   targetLayer.count(_ == '1') * targetLayer.count(_ == '2')
-end part1
