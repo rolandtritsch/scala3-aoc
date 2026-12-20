@@ -81,6 +81,7 @@ object Main extends ZIOAppDefault:
         .tapError(e => ZIO.logError(s"Day15 input failed: $e"))
       _ <- ZIO.logDebug(s"Day15 input: $input15")
       _ <- Console.printLine(s"Day15 - part1: ${day15.part1(input15)}").orDie
+      _ <- Console.printLine(s"Day15 - part2: ${day15.part2(input15)}").orDie
       input16 <- day16.readFile("inputs/Day16.txt")
         .tapError(e => ZIO.logError(s"Day16 input failed: $e"))
       _ <- ZIO.logDebug(s"Day16 input: $input16")
