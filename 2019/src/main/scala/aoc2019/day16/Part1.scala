@@ -13,13 +13,12 @@ private def patternValue(pos: Int, idx: Int): Int =
 end patternValue
 
 /** Apply a single FFT phase to the input signal. */
-private def phase(input: Input): Input =
-  input.indices.map: i =>
-    val sum = input.iterator.zipWithIndex.foldLeft(0): (acc, pair) =>
-      val (digit, j) = pair
-      acc + digit * patternValue(i, j)
-    math.abs(sum) % 10
-  .toVector
+private def phase(input: Input): Input = input.indices.map: i =>
+  val sum = input.iterator.zipWithIndex.foldLeft(0): (acc, pair) =>
+    val (digit, j) = pair
+    acc + digit * patternValue(i, j)
+  math.abs(sum) % 10
+.toVector
 end phase
 
 /** Apply 100 FFT phases and return the first 8 digits as a concatenated integer. */

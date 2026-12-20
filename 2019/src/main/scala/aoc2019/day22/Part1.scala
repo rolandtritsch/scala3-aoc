@@ -12,11 +12,11 @@ private def simulate(techniques: Vector[Technique], deckSize: Int): Vector[Int] 
   var deck = (0 until deckSize).toVector
   for technique <- techniques do
     deck = technique match
-      case DealIntoNewStack            => deck.reverse
-      case Cut(n)                      =>
+      case DealIntoNewStack => deck.reverse
+      case Cut(n)           =>
         val actualN = ((n % deckSize) + deckSize) % deckSize
         deck.drop(actualN) ++ deck.take(actualN)
-      case DealWithIncrement(n)        =>
+      case DealWithIncrement(n) =>
         val result = new Array[Int](deckSize)
         var pos = 0
         for card <- deck do

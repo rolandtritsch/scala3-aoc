@@ -11,7 +11,7 @@ object Day22Test extends ZIOSpecDefault:
         input <- readFile("inputs/Day22.txt")
         result = part1(input)
       yield assertTrue(result >= 0 && result < 10007)
-    },
+    }
   )
   end spec
 
