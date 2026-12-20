@@ -22,11 +22,18 @@ object Day17Test extends ZIOSpecDefault:
     test("parse rejects rows of different widths")(assertTrue(parse("test", ".#.\n##").isLeft)),
     test("parse rejects an unknown cell symbol")(assertTrue(parse("test", ".#.\n..x\n###").isLeft)),
     test("part1 matches the official example")(assertTrue(part1(exampleInput) == 112)),
+    test("part2 matches the official example")(assertTrue(part2(exampleInput) == 848)),
     test("real input: part1") {
       for
         input <- readFile("inputs/Day17.txt")
         result = part1(input)
       yield assertTrue(result == 333)
+    },
+    test("real input: part2") {
+      for
+        input <- readFile("inputs/Day17.txt")
+        result = part2(input)
+      yield assertTrue(result == 2676)
     },
   )
   end spec
