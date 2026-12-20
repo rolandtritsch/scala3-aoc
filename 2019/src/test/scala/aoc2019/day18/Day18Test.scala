@@ -66,7 +66,9 @@ object Day18Test extends ZIOSpecDefault:
       for
         data <- readFile("inputs/Day18.txt")
         result = part1(data)
-      yield assertTrue(result > 0)
+      yield
+        println(s"Day18 part1 answer: $result")
+        assertTrue(result > 0)
     },
   )
   end spec

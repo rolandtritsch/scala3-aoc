@@ -5,8 +5,8 @@ import scala.annotation.tailrec
 /** Minimum steps to collect all keys.
   *
   * Uses BFS to compute distances between all pairs of points of interest (entrance + keys),
-  * tracking which doors are on each path. Then uses DP over key bitmasks to find the
-  * shortest path that visits all keys.
+  * tracking which doors are on each path. Then uses DP over key bitmasks to find the shortest path
+  * that visits all keys.
   */
 def part1(data: MapData): Int =
 
@@ -19,9 +19,7 @@ def part1(data: MapData): Int =
   val sortedKeys = keys.keys.toSeq.sorted
   val keyCount = sortedKeys.size
   val keyToBit: Map[Char, Int] = sortedKeys.zipWithIndex.toMap
-  val doorToBit: Map[Char, Int] = doors.keys.map { d =>
-    d -> keyToBit(d.toLower)
-  }.toMap
+  val doorToBit: Map[Char, Int] = doors.keys.map(d => d -> keyToBit(d.toLower)).toMap
 
   // All points of interest: entrance (index 0) + keys (indices 1..keyCount)
   val points: Seq[Pos] = entrance +: sortedKeys.map(keys(_))
@@ -39,31 +37,28 @@ def part1(data: MapData): Int =
     queue.addLast(startIdx)
 
     @tailrec
-    def loop(): Unit =
-      if !queue.isEmpty then
-        val idx = queue.pollFirst()
-        val x = idx % width
-        val y = idx / width
-        val curDist = dist(idx)
-        val curMask = doorsMask(idx)
+    def loop(): Unit = if !queue.isEmpty then
+      val idx = queue.pollFirst()
+      val x = idx % width
+      val y = idx / width
+      val curDist = dist(idx)
+      val curMask = doorsMask(idx)
 
-        dirs.foreach { (dx, dy) =>
-          val nx = x + dx
-          val ny = y + dy
-          if nx >= 0 && nx < width && ny >= 0 && ny < height then
-            val ch = gridArr(ny)(nx)
-            if ch != '#' then
-              val nIdx = ny * width + nx
-              if dist(nIdx) > curDist + 1 then
-                dist(nIdx) = curDist + 1
-                val newMask =
-                  if ch >= 'A' && ch <= 'Z' then
-                    curMask | (1 << doorToBit(ch))
-                  else curMask
-                doorsMask(nIdx) = newMask
-                queue.addLast(nIdx)
-        }
-        loop()
+      dirs.foreach { (dx, dy) =>
+        val nx = x + dx
+        val ny = y + dy
+        if nx >= 0 && nx < width && ny >= 0 && ny < height then
+          val ch = gridArr(ny)(nx)
+          if ch != '#' then
+            val nIdx = ny * width + nx
+            if dist(nIdx) > curDist + 1 then
+              dist(nIdx) = curDist + 1
+              val newMask =
+                if ch >= 'A' && ch <= 'Z' then curMask | (1 << doorToBit(ch)) else curMask
+              doorsMask(nIdx) = newMask
+              queue.addLast(nIdx)
+      }
+      loop()
 
     loop()
     (dist, doorsMask)
@@ -84,28 +79,31 @@ def part1(data: MapData): Int =
   // DP over bitmasks
   val maxMask = 1 << keyCount
   val INF = Int.MaxValue / 2
-  val dp = Array.fill(maxMask, keyCount)(INF)
+  val dp = scala.collection.mutable.HashMap[Int, scala.collection.mutable.HashMap[Int, Int]]()
 
   // Initialize: from entrance (index 0) to each key
   for i <- 0 until keyCount do
     val dist = pairDist(0)(i + 1)
     if dist < INF then
-      dp(1 << i)(i) = dist
+      val inner = scala.collection.mutable.HashMap[Int, Int]()
+      inner(i) = dist
+      dp(1 << i) = inner
 
-  // Fill DP
+  // Fill DP - iterate over masks in increasing order
   for mask <- 1 until maxMask do
-    for last <- 0 until keyCount if (mask & (1 << last)) != 0 do
-      val cur = dp(mask)(last)
-      if cur < INF then
+    dp.get(mask).foreach { lastMap =>
+      for (last, cur) <- lastMap do
         for next <- 0 until keyCount if (mask & (1 << next)) == 0 do
           val dist = pairDist(last + 1)(next + 1)
           val needed = pairDoors(last + 1)(next + 1)
           if dist < INF && (mask & needed) == needed then
             val newMask = mask | (1 << next)
             val candidate = cur + dist
-            if candidate < dp(newMask)(next) then
-              dp(newMask)(next) = candidate
+            val newMap = dp.getOrElseUpdate(newMask, scala.collection.mutable.HashMap.empty[Int, Int])
+            if !newMap.contains(next) || candidate < newMap(next) then
+              newMap(next) = candidate
+    }
 
   val allMask = maxMask - 1
-  (0 until keyCount).map(dp(allMask)(_)).min
+  dp.get(allMask).map(_.values.min).getOrElse(INF)
 end part1
