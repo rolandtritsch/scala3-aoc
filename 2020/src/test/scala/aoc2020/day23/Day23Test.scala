@@ -33,6 +33,16 @@ object Day23Test extends ZIOSpecDefault:
         result = part1(input)
       yield assertTrue(result == 39564287L)
     },
+    test("part2 matches the official example after ten million moves") {
+      val parsed = parse("test", example)
+      assertTrue(parsed.toOption.exists(input => part2(input) == 149245887792L))
+    },
+    test("real input: part2") {
+      for
+        input <- readFile("inputs/Day23.txt")
+        result = part2(input)
+      yield assertTrue(result == 404431096944L)
+    },
   )
   end spec
 
