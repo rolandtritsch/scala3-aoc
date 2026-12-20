@@ -16,6 +16,14 @@
 - Build configuration and tool versions belong to each year's directory.
 - `scripts/` holds reusable workflow helpers. `skills/` holds distilled
   workflow skills with their own `SKILL.md`.
+- **Bootstrapping a new `YYYY/` project** (copying `0000/`'s structure —
+  `build.sbt`, `project/`, `.scalafmt.conf`, `.scalafix.conf`, `.scalafix/`
+  rule sources, an empty `aocYYYY.util`, and a `Main.scala` with no days
+  wired yet) **must also add `'YYYY'` to `.github/workflows/ci.yml`'s
+  `matrix.year` list** in the same change — a year with code but no CI
+  coverage is a silent gap (this happened once already: `2019/` existed for
+  a while with an accepted day before anyone noticed it was missing from
+  the matrix). Keep the matrix in ascending year order.
 
 ## Company execution
 
