@@ -12,6 +12,7 @@ end Cell
 
 /** A 5x5 grid layout of bugs and empty spaces, stored row-major as a single vector of 25 cells. */
 final case class Grid(cells: Vector[Cell]):
+
   /** The number of adjacent bugs for a tile at (row, col). Tiles on the edges have fewer than four
     * adjacent tiles; missing tiles count as empty space.
     */
@@ -36,12 +37,12 @@ final case class Grid(cells: Vector[Cell]):
   end next
 
   /** Compute the biodiversity rating: sum of 2^tile_index for tiles with bugs. */
-  def biodiversityRating: Long =
-    cells.zipWithIndex.foldLeft(0L) { case (acc, (cell, idx)) =>
-      cell match
-        case Cell.Bug    => acc + (1L << idx)
-        case Cell.Empty  => acc
-    }
+  def biodiversityRating: Long = cells.zipWithIndex.foldLeft(0L) { case (acc, (cell, idx)) =>
+    cell match
+      case Cell.Bug   => acc + (1L << idx)
+      case Cell.Empty => acc
+  }
+
 end Grid
 
 /** Load and validate Day24 input. */
@@ -55,13 +56,16 @@ def parse(filename: String, input: String): Either[AocError, Grid] =
   else
     val cells: Seq[Either[AocError, Cell]] = lines.zipWithIndex.flatMap: (line, row) =>
       if line.length != 5 then
-        Seq(Left(AocError.ParseError(filename, s"line $row: expected 5 characters, got ${line.length}")))
+        Seq(Left(
+          AocError.ParseError(filename, s"line $row: expected 5 characters, got ${line.length}")
+        ))
       else
         line.zipWithIndex.map: (ch, col) =>
           ch match
             case '#' => Right(Cell.Bug)
             case '.' => Right(Cell.Empty)
-            case _   => Left(AocError.ParseError(filename, s"unexpected character '$ch' at ($row, $col)"))
+            case _   =>
+              Left(AocError.ParseError(filename, s"unexpected character '$ch' at ($row, $col)"))
     val (errors, goodCells) = cells.partitionMap(identity)
     if errors.nonEmpty then Left(errors.head) else Right(Grid(goodCells.toVector))
 end parse
