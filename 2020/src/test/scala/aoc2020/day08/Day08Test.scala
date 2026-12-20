@@ -45,6 +45,20 @@ object Day08Test extends ZIOSpecDefault:
         result = part1(input)
       yield assertTrue(result == 1563)
     },
+    test("part2 matches the official example") {
+      val result = parse("test", example).toOption.flatMap(part2)
+      assertTrue(result == Some(8))
+    },
+    test("part2 returns None when the only repair still loops") {
+      val result = parse("test", "nop +0").toOption.flatMap(part2)
+      assertTrue(result.isEmpty)
+    },
+    test("real input: part2") {
+      for
+        input <- readFile("inputs/Day08.txt")
+        result = part2(input)
+      yield assertTrue(result == Some(767))
+    },
   )
   end spec
 
