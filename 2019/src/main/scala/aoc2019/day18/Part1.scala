@@ -99,9 +99,9 @@ def part1(data: MapData): Int =
           if dist < INF && (mask & needed) == needed then
             val newMask = mask | (1 << next)
             val candidate = cur + dist
-            val newMap = dp.getOrElseUpdate(newMask, scala.collection.mutable.HashMap.empty[Int, Int])
-            if !newMap.contains(next) || candidate < newMap(next) then
-              newMap(next) = candidate
+            val newMap = dp
+              .getOrElseUpdate(newMask, scala.collection.mutable.HashMap.empty[Int, Int])
+            if !newMap.contains(next) || candidate < newMap(next) then newMap(next) = candidate
     }
 
   val allMask = maxMask - 1
