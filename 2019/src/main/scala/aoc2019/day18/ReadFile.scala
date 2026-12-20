@@ -37,7 +37,10 @@ def parse(filename: String, input: String): Either[AocError, MapData] =
         line.zipWithIndex.collect { case (c, x) if c >= 'A' && c <= 'Z' => (c, Pos(x, y)) }
       }.toMap
 
-      entranceOpt match
-        case None           => Left(AocError.ParseError(filename, "no entrance found"))
-        case Some(entrance) => Right(MapData(grid, entrance, keys, doors))
+      val missingDoorKey = doors.keys.find(d => !keys.contains(d.toLower))
+      missingDoorKey match
+        case Some(door) => Left(AocError.ParseError(filename, s"door $door has no matching key"))
+        case None       => entranceOpt match
+            case None           => Left(AocError.ParseError(filename, "no entrance found"))
+            case Some(entrance) => Right(MapData(grid, entrance, keys, doors))
 end parse
