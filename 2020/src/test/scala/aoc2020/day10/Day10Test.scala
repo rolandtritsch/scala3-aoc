@@ -79,11 +79,27 @@ object Day10Test extends ZIOSpecDefault:
         .map(part1)
       assertTrue(result == Some(220))
     },
+    test("part2 matches the small official example") {
+      val result = parse("test", exampleSmall).flatMap(input => validate("test", input)).toOption
+        .map(part2)
+      assertTrue(result == Some(BigInt(8)))
+    },
+    test("part2 matches the large official example") {
+      val result = parse("test", exampleLarge).flatMap(input => validate("test", input)).toOption
+        .map(part2)
+      assertTrue(result == Some(BigInt(19208)))
+    },
     test("real input: part1") {
       for
         input <- readFile("inputs/Day10.txt")
         result = part1(input)
       yield assertTrue(result == 2664)
+    },
+    test("real input: part2") {
+      for
+        input <- readFile("inputs/Day10.txt")
+        result = part2(input)
+      yield assertTrue(result == BigInt(148098383347712L))
     },
   )
   end spec
