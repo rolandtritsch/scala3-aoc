@@ -1554,6 +1554,12 @@
       "status": "accepted",
       "verified_at": "2026-12-20T17:24:50Z"
     },
+    "2020/07/2": {
+      "answer": "45157",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-20T21:36:32Z"
+    },
     "2020/08/1": {
       "answer": "1563",
       "source": "compared",
@@ -1670,5 +1676,5 @@
     }
   },
   "schema": 1,
-  "updated_at": "2026-12-20T21:25:40Z"
+  "updated_at": "2026-12-20T21:36:32Z"
 }
