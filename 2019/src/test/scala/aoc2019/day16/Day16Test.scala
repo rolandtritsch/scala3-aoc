@@ -22,6 +22,22 @@ object Day16Test extends ZIOSpecDefault:
         )) == 52432133L,
       )
     },
+    test("part2 examples from problem statement") {
+      assertTrue(
+        part2(Vector(
+          0, 3, 0, 3, 6, 7, 3, 2, 5, 7, 7, 2, 1, 2, 9, 4, 4, 0, 6, 3, 4, 9, 1, 5, 6, 5, 4, 7, 4, 6,
+          6, 4,
+        )) == 84462026L,
+        part2(Vector(
+          0, 2, 9, 3, 5, 1, 0, 9, 6, 9, 9, 9, 4, 0, 8, 0, 7, 4, 0, 7, 5, 8, 5, 4, 4, 7, 0, 3, 4, 3,
+          2, 3,
+        )) == 78725270L,
+        part2(Vector(
+          0, 3, 0, 8, 1, 7, 7, 0, 8, 8, 4, 9, 2, 1, 9, 5, 9, 7, 3, 1, 1, 6, 5, 4, 4, 6, 8, 5, 0, 5,
+          1, 7,
+        )) == 53553731L,
+      )
+    },
     test("parse valid input") {
       assertTrue(parse("test", "12345678") == Right(Vector(1, 2, 3, 4, 5, 6, 7, 8)))
     },
