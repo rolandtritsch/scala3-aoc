@@ -16,6 +16,14 @@
 - Build configuration and tool versions belong to each year's directory.
 - `scripts/` holds reusable workflow helpers. `skills/` holds distilled
   workflow skills with their own `SKILL.md`.
+- **Bootstrapping a new `YYYY/` project** (copying `0000/`'s structure —
+  `build.sbt`, `project/`, `.scalafmt.conf`, `.scalafix.conf`, `.scalafix/`
+  rule sources, an empty `aocYYYY.util`, and a `Main.scala` with no days
+  wired yet) **must also add `'YYYY'` to `.github/workflows/ci.yml`'s
+  `matrix.year` list** in the same change — a year with code but no CI
+  coverage is a silent gap (this happened once already: `2019/` existed for
+  a while with an accepted day before anyone noticed it was missing from
+  the matrix). Keep the matrix in ascending year order.
 
 ## Company execution
 
@@ -75,6 +83,18 @@ These rules apply to all new and changed solution code (day packages, `util`,
 - Keep the ZIO application entrypoint in the year's `Main.scala`. Read and
   validate each day's input once, then pass that value to both pure parts;
   the part functions do not load their own files.
+- When adding a day's block to `Main.scala`, **insert it in ascending
+  day-number order** — immediately after the highest already-present
+  lower-numbered day's block, never by blindly appending at the end of the
+  file. Multiple days can be solved and merged concurrently (in any
+  completion order) by an automated solver; a stable, deterministic anchor
+  per day (the preceding day's last line) keeps those merges conflict-free,
+  whereas a shared "end of file" anchor becomes contended as more days land
+  around the same time. A day's `part2` line is added to its *own* block
+  immediately after that day's `part1` line — only once `part1`'s block for
+  that day is already present in the branch you're building from, since
+  `part2` can't safely be positioned relative to a `part1` line it hasn't
+  seen yet.
 - Move implementation used across day boundaries into `aocYYYY.util`. Days
   must not import implementation from other day packages. Keep implementation
   used by only one day in that day's package; extract actual shared code rather
