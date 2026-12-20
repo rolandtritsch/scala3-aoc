@@ -48,6 +48,29 @@ object Day15Test extends ZIOSpecDefault:
       assertTrue(p.north == Pos(0, -1)) && assertTrue(p.south == Pos(0, 1)) &&
       assertTrue(p.west == Pos(-1, 0)) && assertTrue(p.east == Pos(1, 0))
     },
+    test("fill minutes on the example map") {
+      val rows = Seq(" ##", "#..##", "#.#..#", "#.O.#", " ###")
+      val tiles = rows.zipWithIndex.flatMap { case (row, y) =>
+        row.zipWithIndex.collect {
+          case ('#', x) => Pos(x, y) -> Tile.Wall
+          case ('.', x) => Pos(x, y) -> Tile.Open
+          case ('O', x) => Pos(x, y) -> Tile.Oxygen
+        }
+      }.toMap
+      assertTrue(fillMinutes(AreaMap(tiles), Pos(2, 3)).contains(4))
+    },
+    test("real input: part1 is 210") {
+      for
+        input <- readFile("inputs/Day15.txt")
+        result = part1(input)
+      yield assertTrue(result == 210L)
+    },
+    test("real input: part2 is 290") {
+      for
+        input <- readFile("inputs/Day15.txt")
+        result = part2(input)
+      yield assertTrue(result == 290L)
+    },
   )
   end spec
 
