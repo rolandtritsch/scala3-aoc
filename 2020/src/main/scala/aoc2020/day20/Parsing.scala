@@ -80,5 +80,15 @@ private def validateTiles(filename: String, tiles: Seq[Tile]): Either[AocError, 
       Left(AocError.ParseError(filename, "duplicate tile id"))
     else if tiles.distinctBy(_.rows.length).length > 1 then
       Left(AocError.ParseError(filename, "all tiles must have the same size"))
+    else if !isSquareNumber(tiles.length) then
+      Left(
+        AocError.ParseError(filename, s"tile count ${tiles.length} does not form a square image")
+      )
     else Right(Input(tiles))
 end validateTiles
+
+private def isSquareNumber(count: Int): Boolean =
+  @scala.annotation.tailrec
+  def loop(root: Int): Boolean =
+    if root * root >= count then root * root == count else loop(root + 1)
+  loop(1)
