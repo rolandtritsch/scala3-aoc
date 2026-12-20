@@ -1,24 +1,38 @@
 package aoc2019.day17
 
+/** Run the ASCII camera program and find all scaffold intersections. For each intersection, the
+  * alignment parameter is (col * row) where (row, col) is 1-indexed position. Return the sum of all
+  * alignment parameters.
+  */
 def part1(input: Input): Int =
   val (_, outputs) = runToCompletion(VMState.initial(input.program), Seq.empty)
-  val grid = parseGrid(outputs)
-  sumAlignmentParams(grid)
+  val grid = parseCameraOutput(outputs)
+  findIntersections(grid).map: (r, c) =>
+    r * c
+  .sum
+end part1
 
-private def parseGrid(outputs: Seq[Long]): Vector[Vector[Char]] =
-  outputs.map(_.toInt.toChar).mkString.split('\n').toVector.map(_.toVector)
-end parseGrid
+/** Convert ASCII codes from the camera into a grid of characters. */
+private def parseCameraOutput(outputs: Seq[Long]): Array[Array[Char]] =
+  val (rows, lastRow) = outputs.foldLeft((Vector.empty[Array[Char]], Vector.empty[Char])):
+    case ((done, current), 10L) =>
+      if current.isEmpty then (done, current) // skip consecutive newlines
+      else (done :+ current.toArray, Vector.empty[Char])
+    case ((done, current), code) => (done, current :+ code.toInt.toChar)
+  (if lastRow.isEmpty then rows else rows :+ lastRow.toArray).toArray
+end parseCameraOutput
 
-private def sumAlignmentParams(grid: Vector[Vector[Char]]): Int =
-  val height = grid.length
-  val width = grid.headOption.map(_.length).getOrElse(0)
+/** Find all scaffold intersections — tiles that are '#', with '#' above, below, left, and right. */
+private def findIntersections(grid: Array[Array[Char]]): Seq[(Int, Int)] =
+  val rows = grid.length
+  val cols = if rows == 0 then 0 else grid(0).length
+
   (for
-    y <- 0 until height
-    x <- 0 until width
-    if grid(y)(x) == '#'
-    if y > 0 && grid(y - 1)(x) == '#'
-    if y < height - 1 && grid(y + 1)(x) == '#'
-    if x > 0 && grid(y)(x - 1) == '#'
-    if x < width - 1 && grid(y)(x + 1) == '#'
-  yield x * y).sum
-end sumAlignmentParams
+    r <- 1 until rows - 1
+    c <- 1 until cols - 1 if grid(r)(c) == '#'
+    if grid(r - 1)(c) == '#'
+    if grid(r + 1)(c) == '#'
+    if grid(r)(c - 1) == '#'
+    if grid(r)(c + 1) == '#'
+  yield (r, c)).toIndexedSeq
+end findIntersections
