@@ -75,6 +75,18 @@ These rules apply to all new and changed solution code (day packages, `util`,
 - Keep the ZIO application entrypoint in the year's `Main.scala`. Read and
   validate each day's input once, then pass that value to both pure parts;
   the part functions do not load their own files.
+- When adding a day's block to `Main.scala`, **insert it in ascending
+  day-number order** — immediately after the highest already-present
+  lower-numbered day's block, never by blindly appending at the end of the
+  file. Multiple days can be solved and merged concurrently (in any
+  completion order) by an automated solver; a stable, deterministic anchor
+  per day (the preceding day's last line) keeps those merges conflict-free,
+  whereas a shared "end of file" anchor becomes contended as more days land
+  around the same time. A day's `part2` line is added to its *own* block
+  immediately after that day's `part1` line — only once `part1`'s block for
+  that day is already present in the branch you're building from, since
+  `part2` can't safely be positioned relative to a `part1` line it hasn't
+  seen yet.
 - Move implementation used across day boundaries into `aocYYYY.util`. Days
   must not import implementation from other day packages. Keep implementation
   used by only one day in that day's package; extract actual shared code rather
