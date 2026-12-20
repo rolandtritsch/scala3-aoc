@@ -26,4 +26,3 @@ def part1(input: Input): Long =
   val result = (1 to 100).foldLeft(input): (signal, _) =>
     phase(signal)
   result.take(8).mkString.toLong
-end part1

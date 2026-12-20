@@ -1,90 +1,147 @@
 package aoc2019.day23
 
-import scala.collection.mutable
+import scala.annotation.tailrec
 
 /** Day 23: Category Six — Intcode network with 50 computers.
   *
   * Part 2: find the first Y value delivered by the NAT to computer 0 twice in a row.
   */
+
+private final case class NetworkComputer(
+    state: VMState,
+    queue: Vector[(Long, Long)],
+    pendingInputs: Vector[Long],
+    outputs: Vector[Long],
+    idle: Boolean,
+)
+
+private final case class Network(
+    computers: Vector[NetworkComputer],
+    natPacket: Option[(Long, Long)],
+    lastDeliveredY: Option[Long],
+)
+
+private def nextInput(computer: NetworkComputer): (Option[Long], NetworkComputer) =
+  if computer.pendingInputs.nonEmpty then
+    (Some(computer.pendingInputs.head), computer.copy(pendingInputs = computer.pendingInputs.tail))
+  else if computer.queue.nonEmpty then
+    val (x, y) = computer.queue.head
+    (Some(x), computer.copy(queue = computer.queue.tail, pendingInputs = Vector(y)))
+  else (None, computer)
+end nextInput
+
+private def processOutput(network: Network, index: Int, value: Long): Network =
+  val computer = network.computers(index)
+  val outputs = computer.outputs :+ value
+  if outputs.length >= 3 then
+    val dest = outputs(0)
+    val x = outputs(1)
+    val y = outputs(2)
+    val remaining = outputs.drop(3)
+    val withOutputs = network.computers.updated(index, computer.copy(outputs = remaining))
+    val network1 = network.copy(computers = withOutputs)
+    if dest == 255L then network1.copy(natPacket = Some((x, y)))
+    else if dest >= 0L && dest < withOutputs.length.toLong then
+      val target = dest.toInt
+      val targetComputer = withOutputs(target)
+      network1.copy(computers =
+        withOutputs.updated(target, targetComputer.copy(queue = targetComputer.queue :+ (x, y)))
+      )
+    else network1
+  else network.copy(computers = network.computers.updated(index, computer.copy(outputs = outputs)))
+end processOutput
+
+private def runNetworkComputer(network: Network, index: Int, numComputers: Int): Network =
+  val cleared = network.computers.updated(index, network.computers(index).copy(idle = false))
+  runComputerLoop(
+    network.copy(computers = cleared),
+    index,
+    waitingForInput = true,
+    blocked = false,
+    numComputers,
+  )
+end runNetworkComputer
+
+@tailrec
+private def runComputerLoop(
+    network: Network,
+    index: Int,
+    waitingForInput: Boolean,
+    blocked: Boolean,
+    numComputers: Int,
+): Network =
+  val computer = network.computers(index)
+  if blocked || computer.state.halted then network
+  else if waitingForInput then
+    val (input, withInput) = nextInput(computer)
+    val withInputNet = network.copy(computers = network.computers.updated(index, withInput))
+    val (newState, output, needsInput) = input match
+      case Some(value) => step(withInput.state, Seq(value))
+      case None        => step(withInput.state, Seq(-1L))
+    val stepped = withInputNet.computers
+      .updated(index, withInputNet.computers(index).copy(state = newState))
+    val netAfterStep = withInputNet.copy(computers = stepped)
+    output match
+      case Some(value) =>
+        val netAfterOutput = processOutput(netAfterStep, index, value)
+        runComputerLoop(netAfterOutput, index, false, false, numComputers)
+      case None =>
+        if needsInput then
+          if input.isEmpty then
+            val idleComputer = netAfterStep.computers(index).copy(idle = true)
+            val netAfterIdle = netAfterStep
+              .copy(computers = netAfterStep.computers.updated(index, idleComputer))
+            runComputerLoop(netAfterIdle, index, true, true, numComputers)
+          else runComputerLoop(netAfterStep, index, true, false, numComputers)
+        else runComputerLoop(netAfterStep, index, true, true, numComputers)
+  else
+    val (newState, output, needsInput) = step(computer.state, Seq.empty)
+    val stepped = network.computers.updated(index, computer.copy(state = newState))
+    val netAfterStep = network.copy(computers = stepped)
+    output match
+      case Some(value) =>
+        val netAfterOutput = processOutput(netAfterStep, index, value)
+        runComputerLoop(netAfterOutput, index, false, false, numComputers)
+      case None =>
+        if needsInput then runComputerLoop(netAfterStep, index, true, false, numComputers)
+        else runComputerLoop(netAfterStep, index, false, true, numComputers)
+end runComputerLoop
+
+private def runRound(network: Network, numComputers: Int): Network = network.computers.indices
+  .foldLeft(network): (net, index) =>
+    runNetworkComputer(net, index, numComputers)
+
+@tailrec
+private def simulatePart2(network: Network, numComputers: Int): Long =
+  val afterRound = runRound(network, numComputers)
+  val allIdle = afterRound.computers
+    .forall(c => c.idle && c.queue.isEmpty && c.pendingInputs.isEmpty)
+  if !allIdle then simulatePart2(afterRound, numComputers)
+  else
+    afterRound.natPacket match
+      case Some((x, y)) => afterRound.lastDeliveredY match
+          case Some(previous) if previous == y => y
+          case _                               =>
+            val nextNetwork = afterRound.copy(
+              lastDeliveredY = Some(y),
+              computers = afterRound.computers.updated(
+                0,
+                afterRound.computers(0).copy(queue = afterRound.computers(0).queue :+ (x, y)),
+              ),
+            )
+            simulatePart2(nextNetwork, numComputers)
+      case None => -1L
+end simulatePart2
+
 def part2(input: Input): Long =
   val numComputers = 50
-  val program = input.program
-
-  final class Computer(val address: Int):
-    var state: VMState = VMState.initial(program)
-    val queue: mutable.Queue[(Long, Long)] = mutable.Queue.empty
-    val pendingInputs: mutable.Queue[Long] = mutable.Queue(address.toLong)
-    val outputs: mutable.Queue[Long] = mutable.Queue.empty
-    var idle: Boolean = false
-
-  val computers = Array.tabulate(numComputers)(new Computer(_))
-
-  var natPacket: Option[(Long, Long)] = None
-  var lastDeliveredY: Option[Long] = None
-  var answer: Option[Long] = None
-
-  def processOutput(computer: Computer, value: Long): Unit =
-    computer.outputs.enqueue(value)
-    if computer.outputs.length >= 3 then
-      val dest = computer.outputs.dequeue()
-      val x = computer.outputs.dequeue()
-      val y = computer.outputs.dequeue()
-      if dest == 255L then natPacket = Some((x, y))
-      else if dest >= 0L && dest < numComputers.toLong then
-        computers(dest.toInt).queue.enqueue((x, y))
-  end processOutput
-
-  def nextInput(computer: Computer): Option[Long] =
-    if computer.pendingInputs.nonEmpty then Some(computer.pendingInputs.dequeue())
-    else if computer.queue.nonEmpty then
-      val (x, y) = computer.queue.dequeue()
-      computer.pendingInputs.enqueue(x)
-      computer.pendingInputs.enqueue(y)
-      Some(computer.pendingInputs.dequeue())
-    else None
-  end nextInput
-
-  def runComputer(computer: Computer): Unit =
-    computer.idle = false
-    var blocked = false
-    var waitingForInput = true
-    while !blocked && !computer.state.halted do
-      if waitingForInput then
-        val input = nextInput(computer)
-        val (newState, output, needsInput) = input match
-          case Some(value) => step(computer.state, Seq(value))
-          case None        => step(computer.state, Seq(-1L))
-        computer.state = newState
-        output match
-          case Some(value) =>
-            waitingForInput = false
-            processOutput(computer, value)
-          case None =>
-            if needsInput then
-              if input.isEmpty then
-                blocked = true
-                computer.idle = true
-            else blocked = true
-      else
-        val (newState, output, needsInput) = step(computer.state, Seq.empty)
-        computer.state = newState
-        output match
-          case Some(value) => processOutput(computer, value)
-          case None        => if needsInput then waitingForInput = true else blocked = true
-    end while
-  end runComputer
-
-  while answer.isEmpty do
-    computers.foreach(runComputer)
-    val allIdle = computers.forall(c => c.idle && c.queue.isEmpty && c.pendingInputs.isEmpty)
-    if allIdle then
-      natPacket match
-        case Some((x, y)) => lastDeliveredY match
-            case Some(previous) if previous == y => answer = Some(y)
-            case _                               =>
-              lastDeliveredY = Some(y)
-              computers(0).queue.enqueue((x, y))
-        case None => answer = Some(-1L)
-
-  answer.getOrElse(-1L)
+  val computers = Vector.tabulate(numComputers): addr =>
+    NetworkComputer(
+      VMState.initial(input.program),
+      Vector.empty,
+      Vector(addr.toLong),
+      Vector.empty,
+      idle = false,
+    )
+  simulatePart2(Network(computers, None, None), numComputers)
 end part2
