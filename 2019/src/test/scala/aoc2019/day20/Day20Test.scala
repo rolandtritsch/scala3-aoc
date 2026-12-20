@@ -12,6 +12,12 @@ object Day20Test extends ZIOSpecDefault:
         result = part1(maze)
       yield assertTrue(result == 690)
     },
+    test("real input: recursive maze from AA to ZZ") {
+      for
+        maze <- readFile("inputs/Day20.txt")
+        result = part2(maze)
+      yield assertTrue(result == 7976)
+    },
     test("small example: 23 steps") {
       val input = """         A           
          A           
