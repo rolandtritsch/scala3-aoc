@@ -53,11 +53,33 @@ object Day22Test extends ZIOSpecDefault:
       val parsed = parse("test", example)
       assertTrue(parsed.toOption.exists(input => part1(input) == 306L))
     },
+    test("part2 matches the official example") {
+      val parsed = parse("test", example)
+      assertTrue(parsed.toOption.exists(input => part2(input) == 291L))
+    },
+    test("part2 ends a looping game as a win for player one") {
+      val looping = """Player 1:
+                      |43
+                      |19
+                      |
+                      |Player 2:
+                      |2
+                      |29
+                      |14""".stripMargin
+      val parsed = parse("test", looping)
+      assertTrue(parsed.toOption.exists(input => part2(input) == 105L))
+    },
     test("real input: part1") {
       for
         input <- readFile("inputs/Day22.txt")
         result = part1(input)
       yield assertTrue(result == 32489L)
+    },
+    test("real input: part2") {
+      for
+        input <- readFile("inputs/Day22.txt")
+        result = part2(input)
+      yield assertTrue(result == 35676L)
     },
   )
   end spec
