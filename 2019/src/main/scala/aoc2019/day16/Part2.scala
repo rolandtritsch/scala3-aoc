@@ -2,11 +2,10 @@ package aoc2019.day16
 
 /** The real signal is the puzzle input repeated 10000 times.
   *
-  * The first 7 digits of the initial input are the message offset.
-  * Since the offset always falls in the second half of the repeated signal,
-  * the pattern for every output position from the offset onward is simply
-  * all 1s (all earlier positions get pattern 0), so each output digit is
-  * the cumulative sum of the suffix starting at that position, mod 10.
+  * The first 7 digits of the initial input are the message offset. Since the offset always falls in
+  * the second half of the repeated signal, the pattern for every output position from the offset
+  * onward is simply all 1s (all earlier positions get pattern 0), so each output digit is the
+  * cumulative sum of the suffix starting at that position, mod 10.
   */
 def part2(input: Input): Long =
   val offset = input.take(7).foldLeft(0): (acc, d) =>
