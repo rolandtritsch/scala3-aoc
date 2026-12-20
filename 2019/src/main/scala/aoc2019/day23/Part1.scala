@@ -1,70 +1,98 @@
 package aoc2019.day23
 
-import scala.collection.mutable
+import scala.annotation.tailrec
 
 /** Day 23: Category Six — Intcode network with 50 computers.
   *
   * Part 1: find the Y value of the first packet sent to address 255.
   */
-def part1(input: Input): Long =
-  val numComputers = 50
-  val program = input.program
 
-  // Each computer has a VM state and a packet queue (X, Y pairs)
-  case class Computer(var state: VMState, val queue: mutable.Queue[(Long, Long)])
+private final case class ComputerState(
+    state: VMState,
+    queue: Vector[(Long, Long)],
+    pendingOutputs: Vector[Long],
+)
 
-  val computers = (0 until numComputers).toArray.map { addr =>
-    val initialState = VMState.initial(program)
-    // First input is the network address
-    val (s1, _, _) = step(initialState, Seq(addr.toLong))
-    Computer(s1, mutable.Queue.empty)
-  }
+private def initialComputers(program: Memory, numComputers: Int): Vector[ComputerState] = Vector
+  .tabulate(numComputers): addr =>
+    val (state, _, _) = step(VMState.initial(program), Seq(addr.toLong))
+    ComputerState(state, Vector.empty, Vector.empty)
 
-  // Collect outputs into packets: we accumulate output values per computer
-  // When we have 3 values (dest, x, y), we send the packet
-  val pendingOutputs = Array.fill(numComputers)(mutable.Queue.empty[Long])
+private def deliverOutput(
+    computers: Vector[ComputerState],
+    index: Int,
+    output: Long,
+    numComputers: Int,
+): (Vector[ComputerState], Option[Long]) =
+  val pending = computers(index).pendingOutputs :+ output
+  if pending.length >= 3 then
+    val dest = pending(0)
+    val x = pending(1)
+    val y = pending(2)
+    val remaining = pending.drop(3)
+    val withPending = computers.updated(index, computers(index).copy(pendingOutputs = remaining))
+    if dest == 255L then (withPending, Some(y))
+    else if dest >= 0L && dest < numComputers.toLong then
+      val target = dest.toInt
+      val targetComputer = withPending(target)
+      val updated = withPending
+        .updated(target, targetComputer.copy(queue = targetComputer.queue :+ (x, y)))
+      (updated, None)
+    else (withPending, None)
+  else
+    val updated = computers.updated(index, computers(index).copy(pendingOutputs = pending))
+    (updated, None)
+end deliverOutput
 
-  var answer: Option[Long] = None
+@tailrec
+private def runComputer(
+    computers: Vector[ComputerState],
+    index: Int,
+    inputs: Seq[Long],
+    numComputers: Int,
+): (Vector[ComputerState], Option[Long]) =
+  val (newState, output, _) = step(computers(index).state, inputs)
+  val updated = computers.updated(index, computers(index).copy(state = newState))
+  output match
+    case Some(value) =>
+      val (delivered, answer) = deliverOutput(updated, index, value, numComputers)
+      answer match
+        case Some(y) => (delivered, Some(y))
+        case None    => runComputer(delivered, index, inputs, numComputers)
+    case None => (updated, None)
+end runComputer
 
-  // Network simulation loop
-  while answer.isEmpty do
-    for i <- 0 until numComputers do
-      if !computers(i).state.halted then
-        val comp = computers(i)
+private enum NetworkOutcome:
+  case Found(value: Long)
+  case Running(computers: Vector[ComputerState])
 
-        // Prepare inputs: if queue has packets, take the next one
-        // Otherwise provide -1
-        val inputs: Seq[Long] =
-          if comp.queue.nonEmpty then
-            val (x, y) = comp.queue.dequeue()
-            Seq(x, y)
-          else Seq(-1L)
+@tailrec
+private def processComputers(
+    computers: Vector[ComputerState],
+    index: Int,
+    numComputers: Int,
+): NetworkOutcome =
+  if index >= numComputers then NetworkOutcome.Running(computers)
+  else if computers(index).state.halted then processComputers(computers, index + 1, numComputers)
+  else
+    val computer = computers(index)
+    val (inputs, queue) =
+      if computer.queue.nonEmpty then
+        val (x, y) = computer.queue.head
+        (Seq(x, y), computer.queue.tail)
+      else (Seq(-1L), computer.queue)
+    val withQueue = computers.updated(index, computer.copy(queue = queue))
+    val (updated, answer) = runComputer(withQueue, index, inputs, numComputers)
+    answer match
+      case Some(y) => NetworkOutcome.Found(y)
+      case None    => processComputers(updated, index + 1, numComputers)
+end processComputers
 
-        // Run until we get an output or need input
-        var curState = comp.state
-        var done = false
-        while !done && answer.isEmpty do
-          val (newState, output, needsInput) = step(curState, inputs)
-          curState = newState
+@tailrec
+private def simulateNetwork(computers: Vector[ComputerState], numComputers: Int): Long =
+  processComputers(computers, 0, numComputers) match
+    case NetworkOutcome.Found(y)         => y
+    case NetworkOutcome.Running(updated) =>
+      if updated.forall(_.state.halted) then -1L else simulateNetwork(updated, numComputers)
 
-          if output.isDefined then
-            // Collect output
-            pendingOutputs(i).enqueue(output.get)
-            if pendingOutputs(i).length >= 3 then
-              val dest = pendingOutputs(i).dequeue()
-              val x = pendingOutputs(i).dequeue()
-              val y = pendingOutputs(i).dequeue()
-              if dest == 255L then answer = Some(y)
-              else if dest >= 0 && dest < numComputers then
-                computers(dest.toInt).queue.enqueue((x, y))
-          else if needsInput then done = true
-          else done = true // halted
-        end while
-
-        comp.state = curState
-
-    // Safety check: if all computers are halted or idle (no packets flowing), stop
-    if computers.forall(_.state.halted) && answer.isEmpty then answer = Some(-1L)
-
-  answer.getOrElse(-1L)
-end part1
+def part1(input: Input): Long = simulateNetwork(initialComputers(input.program, 50), 50)

@@ -39,6 +39,7 @@ private def readParam(
     case 0 => memory(value.toInt)
     case 1 => value
     case 2 => memory(relativeBase + value.toInt)
+end readParam
 
 private def writePos(
     memory: Memory,
@@ -53,6 +54,7 @@ private def writePos(
     case 0 => value.toInt
     case 2 => relativeBase + value.toInt
     case _ => value.toInt
+end writePos
 
 /** Run the VM until it produces an output or needs input. Returns (newState, Option[output],
   * needsInput). needsInput is true when the VM is blocked on input instruction with no inputs

@@ -214,18 +214,19 @@ private def tryCombinations(
 ): Long =
   if mask >= (1 << inventory.length) then 0L
   else
-    val itemsToTake = (0 until inventory.length).filter(i => (mask & (1 << i)) != 0).map(inventory)
+    val itemsToTake = (0 until inventory.length).withFilter(i => (mask & (1 << i)) != 0)
+      .map(inventory)
     val takeState = itemsToTake.foldLeft(baseState) { (st, item) =>
       val (st2, _) = command(st, s"take $item")
       st2
     }
     val (st2, resp) = command(takeState, dir)
-    passwordIn(resp) match
-      case Some(pwd) => pwd
-      case None      =>
-        val dropState = itemsToTake.foldLeft(st2) { (st, item) =>
-          val (st3, _) = command(st, s"drop $item")
-          st3
-        }
-        tryCombinations(dropState, inventory, dir, mask + 1)
+    val password = passwordIn(resp)
+    if password.isEmpty then
+      val dropState = itemsToTake.foldLeft(st2) { (st, item) =>
+        val (st3, _) = command(st, s"drop $item")
+        st3
+      }
+      tryCombinations(dropState, inventory, dir, mask + 1)
+    else password.getOrElse(0L)
 end tryCombinations
