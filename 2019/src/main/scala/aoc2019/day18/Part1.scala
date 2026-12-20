@@ -61,6 +61,7 @@ def part1(data: MapData): Int =
                 queue.addLast(nIdx)
         }
         loop()
+    end loop
 
     loop()
     (dist, doorsMask)
