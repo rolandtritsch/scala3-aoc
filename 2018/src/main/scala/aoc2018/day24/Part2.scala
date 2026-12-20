@@ -11,6 +11,6 @@ def part2(groups: Seq[Group]): Int =
     val boosted = immuneBase.map(g => g.copy(attackDamage = g.attackDamage + boost))
     val survivors = simulate(boosted ++ infection)
     val immuneWins = survivors.nonEmpty && survivors.forall(_.army == ArmyType.ImmuneSystem)
-    (boost, immuneWins, survivors.filter(_.army == ArmyType.ImmuneSystem).map(_.units).sum)
+    (boost, immuneWins, survivors.withFilter(_.army == ArmyType.ImmuneSystem).map(_.units).sum)
   }.find { case (_, wins, _) => wins }.map { case (_, _, count) => count }.getOrElse(0)
 end part2

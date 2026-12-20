@@ -41,4 +41,5 @@ object Day01Test extends ZIOSpecDefault:
   )
 
   end spec
+
 end Day01Test
