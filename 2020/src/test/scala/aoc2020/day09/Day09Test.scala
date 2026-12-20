@@ -67,11 +67,29 @@ object Day09Test extends ZIOSpecDefault:
         .map(input => firstInvalid(input.numbers, 3).map(xmasNumberValue))
       assertTrue(parsed == Some(None))
     },
+    test("weakness matches the official example") {
+      val parsed = parse("test", example).toOption.map(input => weakness(input.numbers, 127L))
+      assertTrue(parsed == Some(Some(62L)))
+    },
+    test("weakness requires at least two numbers") {
+      val parsed = parse("test", "5\n1\n2").toOption.map(input => weakness(input.numbers, 5L))
+      assertTrue(parsed == Some(None))
+    },
+    test("weakness returns None when no contiguous range sums to the target") {
+      val parsed = parse("test", "1\n2\n3\n4").toOption.map(input => weakness(input.numbers, 20L))
+      assertTrue(parsed == Some(None))
+    },
     test("real input: part1") {
       for
         input <- readFile("inputs/Day09.txt")
         result = part1(input).map(xmasNumberValue)
       yield assertTrue(result == Some(85848519L))
+    },
+    test("real input: part2") {
+      for
+        input <- readFile("inputs/Day09.txt")
+        result = part2(input)
+      yield assertTrue(result == Some(13414198L))
     },
   )
   end spec
