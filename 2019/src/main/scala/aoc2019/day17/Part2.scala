@@ -196,7 +196,7 @@ private def buildMain(
   def loop(pos: Int, calls: Seq[String]): Option[String] =
     if pos >= tokens.size then
       val mainStr = calls.mkString(",")
-      if mainStr.length <= 20 then Some(mainStr) else None
+      Option.when(mainStr.length <= 20)(mainStr)
     else
       val callsWithA =
         if a.matches(tokens, pos) then loop(pos + a.tokenCount, calls :+ "A") else None

@@ -13,7 +13,4 @@ def springscriptInput: Seq[Long] = springscript.flatMap(asciiCodes)
 
 def part1(input: Input): Long =
   val (_, outputs) = runToCompletion(VMState.initial(input.program), springscriptInput)
-  outputs.find(_ > 127).getOrElse:
-    val asciiStr = outputs.map(_.toInt.toChar).mkString
-    throw new RuntimeException(s"Springdroid fell into space:\n$asciiStr")
-end part1
+  outputs.filter(_ > 127).head
