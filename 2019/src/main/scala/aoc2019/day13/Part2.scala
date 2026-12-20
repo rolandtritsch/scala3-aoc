@@ -23,22 +23,20 @@ private def processOutputs(
     score: Long,
     ballX: Long,
     paddleX: Long,
-): (Long, Long, Long) =
-  outputs.grouped(3).foldLeft((score, ballX, paddleX)):
-    case ((sc, bx, px), Seq(x, y, tileId)) =>
-      if x == -1L && y == 0L then (tileId, bx, px) // score display
-      else tileId match
+): (Long, Long, Long) = outputs.grouped(3).foldLeft((score, ballX, paddleX)):
+  case ((sc, bx, px), Seq(x, y, tileId)) =>
+    if x == -1L && y == 0L then (tileId, bx, px) // score display
+    else
+      tileId match
         case 3L => (sc, bx, x) // paddle
         case 4L => (sc, x, px) // ball
         case _  => (sc, bx, px)
-    case (acc, _) => acc
+  case (acc, _) => acc
 end processOutputs
 
 /** Determine joystick position: -1 (left), 0 (neutral), or 1 (right) to move paddle toward ball. */
 private def joystick(ballX: Long, paddleX: Long): Long =
-  if ballX < paddleX then -1L
-  else if ballX > paddleX then 1L
-  else 0L
+  if ballX < paddleX then -1L else if ballX > paddleX then 1L else 0L
 
 /** Play the Breakout game: insert two quarters, then feed joystick inputs to track the ball.
   * Returns the score displayed after the last block is broken.

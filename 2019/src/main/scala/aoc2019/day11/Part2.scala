@@ -30,6 +30,7 @@ def runRobotPart2(program: Memory): Map[(Int, Int), Long] =
           val newDir = turn(dir, turnCode)
           val newPos = move(pos, newDir)
           loop(newState, newPos, newDir, painted, false, 0L)
+  end loop
 
   // Start on a white panel
   loop(VMState.initial(program), (0, 0), Direction.Up, Map((0, 0) -> 1L), false, 0L)
@@ -62,6 +63,7 @@ private def recognizeLetter(pattern: String): Char = pattern match
   case "#####   ### #   #   #   " => 'F'
   case "#  ##  ######  ##  ##  #" => 'H'
   case _                          => '?'
+end recognizeLetter
 
 /** Recognize the 8 capital letters from the painted grid. */
 def recognizeLetters(painted: Map[(Int, Int), Long]): String =
