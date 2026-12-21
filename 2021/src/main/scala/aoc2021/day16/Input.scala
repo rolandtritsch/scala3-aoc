@@ -97,8 +97,30 @@ private def parseOperator(
       case 1 => parseByPacketCount(filename, bits, offset + 1, version, operation)
       case _ =>
         Left(AocError.ParseError(filename, s"bit $offset: invalid length type ID $lengthTypeId"))
+    _ <- parsed._1 match
+      case Packet.Operator(_, parsedOperation, children) =>
+        validateChildren(filename, offset, parsedOperation, children)
+      case Packet.Literal(_, _) =>
+        Left(AocError.ParseError(filename, s"bit $offset: expected an operator packet"))
   yield parsed
 end parseOperator
+
+/** Check that an operator packet's sub-packet count matches what its operation requires. */
+private def validateChildren(
+    filename: String,
+    offset: Int,
+    operation: OperatorType,
+    children: Seq[Packet],
+): Either[AocError, Unit] =
+  val comparisons = operation match
+    case OperatorType.GreaterThan | OperatorType.LessThan | OperatorType.EqualTo => true
+    case OperatorType.Sum | OperatorType.Product | OperatorType.Minimum | OperatorType.Maximum =>
+      false
+  val valid = children.nonEmpty && (!comparisons || children.length == 2)
+  if valid then Right(())
+  else
+    Left(AocError.ParseError(filename, s"bit $offset: invalid sub-packet count ${children.length}"))
+end validateChildren
 
 /** Decode the sub-packets that together occupy exactly the announced number of bits. */
 private def parseByBitLength(
