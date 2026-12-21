@@ -43,14 +43,30 @@ object Day05Test extends ZIOSpecDefault:
     test("parse rejects a blank line")(assertTrue(
       parse("test", "0,9 -> 5,9\n\n1,1 -> 2,2").isLeft
     )),
+    test("parse rejects a segment that is not horizontal, vertical, or 45 degrees")(assertTrue(
+      parse("test", "0,0 -> 2,3").isLeft
+    )),
+    test("parse accepts a 45-degree diagonal segment"):
+      val segments = parse("test", "1,1 -> 3,3").toOption.map(_.segments)
+      assertTrue(segments == Some(Seq(Segment(Point(1, 1), Point(3, 3)))))
+    ,
     test("part1 matches the official example"):
       assertTrue(parse("test", example).toOption.exists(input => part1(input) == 5))
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parse("test", example).toOption.exists(input => part2(input) == 12))
     ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day05.txt")
         result = part1(input)
-      yield assertTrue(result == 5585),
+      yield assertTrue(result == 5585)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day05.txt")
+        result = part2(input)
+      yield assertTrue(result == 17193),
   )
   end spec
 

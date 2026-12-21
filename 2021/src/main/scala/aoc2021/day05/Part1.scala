@@ -15,10 +15,4 @@ private def axisAlignedPoints(segment: Segment): Seq[Point] =
 end axisAlignedPoints
 
 /** Count the points covered by at least two horizontal or vertical vent segments. */
-def part1(input: Input): Int =
-  val counts = input.segments.foldLeft(Map.empty[Point, Int]) { (accumulated, segment) =>
-    axisAlignedPoints(segment)
-      .foldLeft(accumulated)((inner, point) => inner.updated(point, inner.getOrElse(point, 0) + 1))
-  }
-  counts.values.count(_ >= 2)
-end part1
+def part1(input: Input): Int = countOverlappingPoints(input.segments.map(axisAlignedPoints))
