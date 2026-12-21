@@ -181,11 +181,28 @@ object Day10Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parsed(example).map(part1) == Some(13140))
     ,
+    test("renderCrt matches the official example image"):
+      val expected = Seq(
+        "##..##..##..##..##..##..##..##..##..##..",
+        "###...###...###...###...###...###...###.",
+        "####....####....####....####....####....",
+        "#####.....#####.....#####.....#####.....",
+        "######......######......######......####",
+        "#######.......#######.......#######.....",
+      )
+      assertTrue(parsed(example).map(renderCrt) == Some(expected))
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day10.txt")
         result = part1(input)
-      yield assertTrue(result == 13680),
+      yield assertTrue(result == 13680)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day10.txt")
+        result = part2(input)
+      yield assertTrue(result == Right("PZGPKPEB")),
   )
   end spec
 
