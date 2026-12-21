@@ -47,8 +47,20 @@ object Day15Test extends ZIOSpecDefault:
       val input = "Sensor at x=0, y=0: closest beacon is at x=2, y=0"
       assertTrue(parsed(input).map(countCoveredOnRow(_, 0L)) == Some(4L))
     ,
+    test("distressBeacon finds the official example position"):
+      assertTrue(parsed(example).flatMap(distressBeacon(_, 20L)) == Some(Position(14, 11)))
+    ,
+    test("tuningFrequency matches the official example"):
+      assertTrue(
+        parsed(example).flatMap(distressBeacon(_, 20L)).map(tuningFrequency) == Some(56000011L)
+      )
+    ,
     test("real input: part1"):
-      for input <- readFile("inputs/Day15.txt") yield assertTrue(part1(input) == 5112034L),
+      for input <- readFile("inputs/Day15.txt") yield assertTrue(part1(input) == 5112034L)
+    ,
+    test("real input: part2"):
+      for input <- readFile("inputs/Day15.txt")
+      yield assertTrue(part2(input) == Some(13172087230812L)),
   )
   end spec
 
