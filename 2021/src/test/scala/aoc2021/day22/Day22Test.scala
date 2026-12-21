@@ -57,7 +57,19 @@ object Day22Test extends ZIOSpecDefault:
       for
         input <- readFile("inputs/Day22.txt")
         result = part1(input)
-      yield assertTrue(result == 611176L),
+      yield assertTrue(result == 611176L)
+    ,
+    test("part2 matches the small example"):
+      assertTrue(parse("test", smallExample).map(part2) == Right(39L))
+    ,
+    test("part2 matches the large example"):
+      assertTrue(parse("test", largeExample).map(part2) == Right(39769202357779L))
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day22.txt")
+        result = part2(input)
+      yield assertTrue(result == 1201259791805392L),
   )
   end spec
 
