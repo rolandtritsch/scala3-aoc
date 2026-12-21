@@ -39,7 +39,16 @@ object Day18Test extends ZIOSpecDefault:
       assertTrue(parsed(example).map(part1) == Some(64L))
     ,
     test("real input: part1"):
-      for input <- readFile("inputs/Day18.txt") yield assertTrue(part1(input) == 4340L),
+      for input <- readFile("inputs/Day18.txt") yield assertTrue(part1(input) == 4340L)
+    ,
+    test("part2 matches a single cube"):
+      assertTrue(parsed("1,1,1").map(part2) == Some(6L))
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).map(part2) == Some(58L))
+    ,
+    test("real input: part2"):
+      for input <- readFile("inputs/Day18.txt") yield assertTrue(part2(input) == 2468L),
   )
   end spec
 
