@@ -38,6 +38,12 @@ object Main extends ZIOAppDefault:
         day08.part1(input08).toRight(AocError.ValidationError("Day08 never reaches ZZZ"))
       ).tapError(e => ZIO.logError(s"Day08 part1 failed: $e"))
       _ <- Console.printLine(s"Day08 - part1: $answerDay08").orDie
+      input09 <- day09.readFile("inputs/Day09.txt")
+        .tapError(e => ZIO.logError(s"Day09 input failed: $e"))
+      _ <- ZIO.logDebug(s"Day09 input: $input09")
+      answerDay09 = day09.part1(input09)
+      _ <- ZIO.logDebug(s"Day09 part1 result: $answerDay09")
+      _ <- Console.printLine(s"Day09 - part1: $answerDay09").orDie
       input10 <- day10.readFile("inputs/Day10.txt")
         .tapError(e => ZIO.logError(s"Day10 input failed: $e"))
       _ <- ZIO.logDebug(s"Day10 input: $input10")
