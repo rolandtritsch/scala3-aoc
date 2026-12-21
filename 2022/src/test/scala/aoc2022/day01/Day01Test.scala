@@ -44,7 +44,16 @@ object Day01Test extends ZIOSpecDefault:
       for
         input <- readFile("inputs/Day01.txt")
         result = part1(input)
-      yield assertTrue(result == 69795),
+      yield assertTrue(result == 69795)
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parse("test", example).toOption.exists(input => part2(input) == 45000))
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day01.txt")
+        result = part2(input)
+      yield assertTrue(result == 208437),
   )
   end spec
 
