@@ -8,6 +8,9 @@ opaque type MonkeyName = String
 /** The monkey whose yelled number the puzzle asks for. */
 val rootName: MonkeyName = "root"
 
+/** The monkey that turns out to be you, whose number part 2 solves for. */
+val humnName: MonkeyName = "humn"
+
 private[day21] def nameValue(name: MonkeyName): String = name
 
 /** Parse one monkey identifier, rejecting anything but lowercase ASCII letters. */
