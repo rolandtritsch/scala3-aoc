@@ -66,11 +66,23 @@ object Day18Test extends ZIOSpecDefault:
       assertTrue(parse("test", homeworkExample).flatMap(part1) == Right(4140L))
     ,
     test("part1 rejects an empty input sequence")(assertTrue(part1(Seq.empty).isLeft)),
+    test("part2 matches the homework example"):
+      assertTrue(parse("test", homeworkExample).flatMap(part2) == Right(3993L))
+    ,
+    test("part2 rejects fewer than two numbers"):
+      assertTrue(parse("test", "[1,1]").flatMap(part2).isLeft, part2(Seq.empty).isLeft)
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day18.txt")
         result <- zio.ZIO.fromEither(part1(input))
-      yield assertTrue(result == 3763L),
+      yield assertTrue(result == 3763L)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day18.txt")
+        result <- zio.ZIO.fromEither(part2(input))
+      yield assertTrue(result == 4664L),
   )
   end spec
 
