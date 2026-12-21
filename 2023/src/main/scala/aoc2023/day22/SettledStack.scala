@@ -1,7 +1,7 @@
 package aoc2023.day22
 
-/** Settled bricks with an index from (x, y, bottom layer) to the brick that starts there. */
-final case class SettledStack(bricks: Seq[Brick], brickAtBottom: Map[(Int, Int, Int), Int])
+/** Settled bricks with an index from (x, y, top layer) to the brick that ends there. */
+final case class SettledStack(bricks: Seq[Brick], brickAtTop: Map[(Int, Int, Int), Int])
 
 /** Drop every brick straight down, bottom-up, until it rests on the ground or another brick. */
 def settle(bricks: Seq[Brick]): Seq[Brick] =
@@ -17,14 +17,14 @@ def settle(bricks: Seq[Brick]): Seq[Brick] =
   settled.reverse
 end settle
 
-/** Index settled bricks by the column and bottom layer where each one starts. */
+/** Index settled bricks by the column and top layer where each one ends. */
 def buildStack(bricks: Seq[Brick]): SettledStack =
   val index = bricks.zipWithIndex.flatMap { (brick, brickIndex) =>
-    footprint(brick).map { case (x, y) => (x, y, brick.zMin) -> brickIndex }
+    footprint(brick).map { case (x, y) => (x, y, brick.zMax) -> brickIndex }
   }.toMap
   SettledStack(bricks, index)
 
 /** Indices of the bricks directly supporting the brick at the given index. */
 def supporters(stack: SettledStack, brickIndex: Int): Set[Int] =
   val brick = stack.bricks(brickIndex)
-  footprint(brick).flatMap { case (x, y) => stack.brickAtBottom.get((x, y, brick.zMin - 1)) }.toSet
+  footprint(brick).flatMap { case (x, y) => stack.brickAtTop.get((x, y, brick.zMin - 1)) }.toSet

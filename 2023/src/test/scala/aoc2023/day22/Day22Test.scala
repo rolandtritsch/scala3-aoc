@@ -57,11 +57,14 @@ object Day22Test extends ZIOSpecDefault:
     test("part1 counts every brick when none uniquely supports another"):
       assertTrue(part1(Seq(Brick(0, 0, 0, 0, 1, 1), Brick(1, 1, 0, 0, 1, 1))) == 2)
     ,
+    test("part1 sees a tall brick as the supporter of the brick resting on its top"):
+      assertTrue(parse("test", "0,0,1~0,0,3\n0,0,4~1,0,4").toOption.map(part1) == Some(1))
+    ,
     test("real input: part1"):
       for
         bricks <- readFile("inputs/Day22.txt")
         result = part1(bricks)
-      yield assertTrue(result == 555),
+      yield assertTrue(result == 485),
   )
   end spec
 
