@@ -23,11 +23,24 @@ object Day21Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parse("test", example).map(part1) == Right(739785L))
     ,
+    test("part2 matches the official example win counts"):
+      val counts = parse("test", example).map(diracWinCounts)
+      assertTrue(counts == Right((444356092776315L, 341960390180808L)))
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parse("test", example).map(part2) == Right(444356092776315L))
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day21.txt")
         result = part1(input)
-      yield assertTrue(result == 908091L),
+      yield assertTrue(result == 908091L)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day21.txt")
+        result = part2(input)
+      yield assertTrue(result == 190897246590017L),
   )
   end spec
 
