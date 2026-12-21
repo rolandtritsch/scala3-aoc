@@ -66,11 +66,53 @@ object Day21Test extends ZIOSpecDefault:
       val input = "root: a / b\na: 1\nb: 0"
       assertTrue(parsed(input).map(part1).exists(_.isLeft))
     ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).map(part2) == Some(Right(BigInt(301))))
+    ,
+    test("part2 ignores the number given for humn"):
+      val input = example.replace("humn: 5", "humn: 12345")
+      assertTrue(parsed(input).map(part2) == Some(Right(BigInt(301))))
+    ,
+    test("part2 solves an addition below root"):
+      val input = "root: a + b\na: humn + c\nc: 4\nb: 10\nhumn: 0"
+      assertTrue(parsed(input).map(part2) == Some(Right(BigInt(6))))
+    ,
+    test("part2 solves a subtraction with humn on the right"):
+      val input = "root: a + b\na: c - humn\nc: 10\nb: 4\nhumn: 1"
+      assertTrue(parsed(input).map(part2) == Some(Right(BigInt(6))))
+    ,
+    test("part2 solves a multiplication below root"):
+      val input = "root: a * b\na: 3\nb: humn + c\nc: 1\nhumn: 0"
+      assertTrue(parsed(input).map(part2) == Some(Right(BigInt(2))))
+    ,
+    test("part2 solves a division with humn as the divisor"):
+      val input = "root: a + b\na: c / humn\nc: 10\nb: 2\nhumn: 1"
+      assertTrue(parsed(input).map(part2) == Some(Right(BigInt(5))))
+    ,
+    test("part2 rejects input without humn"):
+      assertTrue(parse("test", "root: a + b\na: 1\nb: 2").flatMap(part2).isLeft)
+    ,
+    test("part2 rejects input where humn does not reach root"):
+      assertTrue(parse("test", "root: a + b\na: 1\nb: 2\nhumn: 7").flatMap(part2).isLeft)
+    ,
+    test("part2 rejects input where root yells a number"):
+      assertTrue(parse("test", "root: 5\nhumn: 7").flatMap(part2).isLeft)
+    ,
+    test("part2 rejects a division that does not divide evenly"):
+      val input = "root: a + b\na: humn * c\nc: 3\nb: 10\nhumn: 1"
+      assertTrue(parse("test", input).flatMap(part2).isLeft)
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day21.txt")
         result = part1(input)
-      yield assertTrue(result == Right(BigInt(72664227897438L))),
+      yield assertTrue(result == Right(BigInt(72664227897438L)))
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day21.txt")
+        result = part2(input)
+      yield assertTrue(result == Right(BigInt(3916491093817L))),
   )
   end spec
 
