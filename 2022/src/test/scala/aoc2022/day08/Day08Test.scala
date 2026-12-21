@@ -62,11 +62,45 @@ object Day08Test extends ZIOSpecDefault:
     test("part1 hides an interior tree blocked on all four sides"):
       assertTrue(parse("test", blockedCentre).toOption.exists(forest => part1(forest) == 8))
     ,
+    test("viewing distances match the official example"):
+      assertTrue(parse("test", example).toOption.exists { forest =>
+        heightAt(forest, Position(1, 2)).exists { height =>
+          viewingDistance(forest, Position(1, 2), height, Direction.Up) == 1 &&
+          viewingDistance(forest, Position(1, 2), height, Direction.Left) == 1 &&
+          viewingDistance(forest, Position(1, 2), height, Direction.Right) == 2 &&
+          viewingDistance(forest, Position(1, 2), height, Direction.Down) == 2 &&
+          scenicScore(forest, Position(1, 2), height) == 4
+        }
+      })
+    ,
+    test("viewing distances count the blocking tree and stop there"):
+      assertTrue(parse("test", example).toOption.exists { forest =>
+        heightAt(forest, Position(3, 2)).exists { height =>
+          viewingDistance(forest, Position(3, 2), height, Direction.Up) == 2 &&
+          viewingDistance(forest, Position(3, 2), height, Direction.Left) == 2 &&
+          viewingDistance(forest, Position(3, 2), height, Direction.Down) == 1 &&
+          viewingDistance(forest, Position(3, 2), height, Direction.Right) == 2 &&
+          scenicScore(forest, Position(3, 2), height) == 8
+        }
+      })
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parse("test", example).toOption.exists(forest => part2(forest) == 8))
+    ,
+    test("part2 scores a lone tree as zero"):
+      assertTrue(parse("test", "5").toOption.exists(forest => part2(forest) == 0))
+    ,
     test("real input: part1"):
       for
         forest <- readFile("inputs/Day08.txt")
         result = part1(forest)
-      yield assertTrue(result == 1849),
+      yield assertTrue(result == 1849)
+    ,
+    test("real input: part2"):
+      for
+        forest <- readFile("inputs/Day08.txt")
+        result = part2(forest)
+      yield assertTrue(result == 201600),
   )
   end spec
 
