@@ -31,11 +31,30 @@ object Day07Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parse("test", example).toOption.exists(input => part1(input) == 37L))
     ,
+    test("quadratic fuel matches the official alignment at 5"):
+      val fuel = parse("test", example).toOption
+        .map(input => quadraticFuelTo(input.swarm, position(5)))
+      assertTrue(fuel == Some(168L))
+    ,
+    test("quadratic fuel matches the official alignment at 2"):
+      val fuel = parse("test", example).toOption
+        .map(input => quadraticFuelTo(input.swarm, position(2)))
+      assertTrue(fuel == Some(206L))
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parse("test", example).toOption.exists(input => part2(input) == 168L))
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day07.txt")
         result = part1(input)
-      yield assertTrue(result == 356992L),
+      yield assertTrue(result == 356992L)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day07.txt")
+        result = part2(input)
+      yield assertTrue(result == 101268110L),
   )
   end spec
 
