@@ -206,7 +206,16 @@ object Day19Test extends ZIOSpecDefault:
       for
         input <- readFile("inputs/Day19.txt")
         result = part1(input)
-      yield assertTrue(result == Right(440)),
+      yield assertTrue(result == Right(440))
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parse("test", example).flatMap(part2) == Right(3621))
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day19.txt")
+        result = part2(input)
+      yield assertTrue(result == Right(13382)),
   )
   end spec
 
