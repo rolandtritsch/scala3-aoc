@@ -106,6 +106,9 @@ object Main extends ZIOAppDefault:
       answerDay16 = day16.part1(input16)
       _ <- ZIO.logDebug(s"Day16 part1 result: $answerDay16")
       _ <- Console.printLine(s"Day16 - part1: $answerDay16").orDie
+      answerDay16Part2 = day16.part2(input16)
+      _ <- ZIO.logDebug(s"Day16 part2 result: $answerDay16Part2")
+      _ <- Console.printLine(s"Day16 - part2: $answerDay16Part2").orDie
     yield ()
 
   // Added as a separate program because one more binding in the main for-comprehension
