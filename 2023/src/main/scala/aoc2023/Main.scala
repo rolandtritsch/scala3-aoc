@@ -5,6 +5,19 @@ import zio.*
 
 object Main extends ZIOAppDefault:
 
+  // Added as a separate program because one more binding in the main for-comprehension
+  // overflows the Scala 3.10.1 compiler's erasure recursion limit.
+  private def day19Program: ZIO[Any, AocError, Unit] =
+    for
+      input19 <- day19.readFile("inputs/Day19.txt")
+        .tapError(e => ZIO.logError(s"Day19 input failed: $e"))
+      _ <- ZIO.logDebug(s"Day19 input: $input19")
+      answerDay19 = day19.part1(input19)
+      _ <- ZIO.logDebug(s"Day19 part1 result: $answerDay19")
+      _ <- Console.printLine(s"Day19 - part1: $answerDay19").orDie
+    yield ()
+  end day19Program
+
   private val program: ZIO[Any, AocError, Unit] =
     for
       input01 <- day01.readFile("inputs/Day01.txt")
@@ -103,7 +116,7 @@ object Main extends ZIOAppDefault:
       _ <- ZIO.logDebug(s"Day18 input: $input18")
       answerDay18 = day18.part1(input18)
       _ <- ZIO.logDebug(s"Day18 part1 result: $answerDay18")
-      _ <- Console.printLine(s"Day18 - part1: $answerDay18").orDie
+      _ <- Console.printLine(s"Day18 - part1: $answerDay18").orDie *> day19Program
       input20 <- day20.readFile("inputs/Day20.txt")
         .tapError(e => ZIO.logError(s"Day20 input failed: $e"))
       _ <- ZIO.logDebug(s"Day20 input: $input20")
