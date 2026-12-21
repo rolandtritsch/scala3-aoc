@@ -64,11 +64,26 @@ object Day12Test extends ZIOSpecDefault:
     test("part1 matches the large official example"):
       assertTrue(parse("test", exampleLarge).toOption.exists(input => part1(input) == 226L))
     ,
+    test("part2 matches the small official example"):
+      assertTrue(parse("test", exampleSmall).toOption.exists(input => part2(input) == 36L))
+    ,
+    test("part2 matches the medium official example"):
+      assertTrue(parse("test", exampleMedium).toOption.exists(input => part2(input) == 103L))
+    ,
+    test("part2 matches the large official example"):
+      assertTrue(parse("test", exampleLarge).toOption.exists(input => part2(input) == 3509L))
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day12.txt")
         result = part1(input)
-      yield assertTrue(result == 4970L),
+      yield assertTrue(result == 4970L)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day12.txt")
+        result = part2(input)
+      yield assertTrue(result == 137948L),
   )
   end spec
 
