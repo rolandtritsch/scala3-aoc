@@ -10,6 +10,11 @@ private[day09] def heightAt(map: Heightmap, position: Position): Option[Height] 
 
 private val neighbourOffsets: Seq[(Int, Int)] = Seq((-1, 0), (1, 0), (0, -1), (0, 1))
 
+/** Every orthogonal neighbour of a position that falls inside the map. */
+private[day09] def neighbours(map: Heightmap, position: Position): Seq[Position] = neighbourOffsets
+  .map((dr, dc) => Position(position.row + dr, position.col + dc))
+  .filter(heightAt(map, _).isDefined)
+
 /** Find every location lower than all of its in-bounds orthogonal neighbours. */
 private[day09] def lowPoints(map: Heightmap): Seq[Position] =
   for
