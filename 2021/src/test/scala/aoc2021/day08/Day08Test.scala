@@ -73,11 +73,27 @@ object Day08Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parse("test", example).toOption.exists(input => part1(input) == 26))
     ,
+    test("part2 decodes the single official example"):
+      val single =
+        "acedgfb cdfbe gcdfa fbcad dab cefabd cdfgeb eafb cagedb ab | cdfeb fcadb cdfeb cdbaf"
+      val result = parse("test", single).toOption.flatMap(input => part2(input).toOption)
+      assertTrue(result == Some(5353))
+    ,
+    test("part2 matches the official example"):
+      val result = parse("test", example).toOption.flatMap(input => part2(input).toOption)
+      assertTrue(result == Some(61229))
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day08.txt")
         result = part1(input)
-      yield assertTrue(result == 514),
+      yield assertTrue(result == 514)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day08.txt")
+        result = part2(input)
+      yield assertTrue(result == Right(1012272)),
   )
   end spec
 

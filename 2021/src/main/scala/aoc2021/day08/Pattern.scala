@@ -8,6 +8,9 @@ private[day08] def pattern(segments: Set[Segment]): Pattern = segments
 /** Number of lit wires in a pattern. */
 private[day08] def patternSize(p: Pattern): Int = p.size
 
+/** True when every wire lit in `inner` is also lit in `outer`. */
+private[day08] def patternIncludes(outer: Pattern, inner: Pattern): Boolean = inner.subsetOf(outer)
+
 /** Parse one contiguous signal pattern, rejecting unknown letters and repeated wires. */
 private[day08] def parsePattern(text: String): Option[Pattern] =
   if text.isEmpty then None
