@@ -29,9 +29,23 @@ private def parseSegment(
     for
       from <- parsePoint(filename, fromText, lineNumber)
       to <- parsePoint(filename, toText, lineNumber)
-    yield Segment(from, to)
+      segment <- validateSegment(filename, lineNumber, Segment(from, to))
+    yield segment
   case _ => Left(AocError.ParseError(filename, s"line $lineNumber: expected 'x1,y1 -> x2,y2'"))
 end parseSegment
+
+private def validateSegment(
+    filename: String,
+    lineNumber: Int,
+    segment: Segment,
+): Either[AocError, Segment] =
+  if hasSupportedSlope(segment) then Right(segment)
+  else
+    Left(AocError.ParseError(
+      filename,
+      s"line $lineNumber: expected a horizontal, vertical, or 45-degree diagonal segment",
+    ))
+end validateSegment
 
 private def parsePoint(filename: String, text: String, lineNumber: Int): Either[AocError, Point] =
   text.split(",", -1).map(_.trim) match
