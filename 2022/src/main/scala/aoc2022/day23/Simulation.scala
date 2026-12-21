@@ -33,6 +33,15 @@ private[day23] def stepRound(elves: Set[Position], round: Int): Set[Position] =
 private[day23] def simulate(elves: Seq[Position], rounds: Int): Set[Position] = (0 until rounds)
   .foldLeft(elves.toSet)(stepRound)
 
+/** The first one-based round in which no Elf moves. */
+private[day23] def firstRoundWithoutMovement(elves: Seq[Position]): Int =
+  @scala.annotation.tailrec
+  def loop(current: Set[Position], round: Int): Int =
+    val next = stepRound(current, round - 1)
+    if next == current then round else loop(next, round + 1)
+  loop(elves.toSet, 1)
+end firstRoundWithoutMovement
+
 /** Empty ground inside the smallest rectangle containing every Elf, if there is at least one. */
 private[day23] def emptyGround(elves: Set[Position]): Option[Int] =
   for

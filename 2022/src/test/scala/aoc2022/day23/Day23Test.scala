@@ -70,8 +70,14 @@ object Day23Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parsed(example).flatMap(part1) == Some(110))
     ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).map(part2) == Some(20))
+    ,
     test("real input: part1"):
-      for elves <- readFile("inputs/Day23.txt") yield assertTrue(part1(elves) == Some(3800)),
+      for elves <- readFile("inputs/Day23.txt") yield assertTrue(part1(elves) == Some(3800))
+    ,
+    test("real input: part2"):
+      for elves <- readFile("inputs/Day23.txt") yield assertTrue(part2(elves) == 916),
   )
   end spec
 
