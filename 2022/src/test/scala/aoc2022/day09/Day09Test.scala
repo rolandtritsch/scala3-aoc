@@ -13,6 +13,15 @@ object Day09Test extends ZIOSpecDefault:
                           |L 5
                           |R 2""".stripMargin
 
+  private val largerExample = """R 5
+                                |U 8
+                                |L 8
+                                |D 3
+                                |R 17
+                                |D 10
+                                |L 25
+                                |U 20""".stripMargin
+
   def spec: Spec[Any, Any] = suite("Day09")(
     test("parse reads the official example motions"):
       assertTrue(parse("test", example).toOption.exists(
@@ -60,11 +69,23 @@ object Day09Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parse("test", example).toOption.exists(input => part1(input) == 13))
     ,
+    test("part2 matches the larger official example"):
+      assertTrue(parse("test", largerExample).toOption.exists(input => part2(input) == 36))
+    ,
+    test("part2 tail on the smaller example barely moves"):
+      assertTrue(parse("test", example).toOption.exists(input => part2(input) == 1))
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day09.txt")
         result = part1(input)
-      yield assertTrue(result == 6376),
+      yield assertTrue(result == 6376)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day09.txt")
+        result = part2(input)
+      yield assertTrue(result == 2607),
   )
   end spec
 
