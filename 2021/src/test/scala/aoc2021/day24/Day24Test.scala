@@ -137,6 +137,18 @@ object Day24Test extends ZIOSpecDefault:
         result <- ZIO.fromEither(
           runProgram(input, Seq(5L, 9L, 9L, 9L, 6L, 9L, 1L, 2L, 9L, 8L, 1L, 9L, 3L, 9L))
         )
+      yield assertTrue(result.z == 0L)
+    ,
+    test("real input: part2"):
+      for input <- readFile("inputs/Day24.txt")
+      yield assertTrue(part2(input) == Right(17241911811915L))
+    ,
+    test("real input: the smallest model number leaves z at zero"):
+      for
+        input <- readFile("inputs/Day24.txt")
+        result <- ZIO.fromEither(
+          runProgram(input, Seq(1L, 7L, 2L, 4L, 1L, 9L, 1L, 1L, 8L, 1L, 1L, 9L, 1L, 5L))
+        )
       yield assertTrue(result.z == 0L),
   )
   end spec
