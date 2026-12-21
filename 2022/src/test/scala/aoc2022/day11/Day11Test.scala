@@ -74,11 +74,20 @@ object Day11Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parsed(example).map(part1) == Some(BigInt(10605)))
     ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).map(part2) == Some(BigInt(2713310158L)))
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day11.txt")
         result = part1(input)
-      yield assertTrue(result == BigInt(61005)),
+      yield assertTrue(result == BigInt(61005))
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day11.txt")
+        result = part2(input)
+      yield assertTrue(result == BigInt(20567144694L)),
   )
   end spec
 
