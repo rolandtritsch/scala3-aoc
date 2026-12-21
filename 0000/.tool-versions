@@ -1,2 +1,2 @@
-java openjdk-25
-sbt 2.0.10
+java openjdk-27.0.1
+sbt 2.1.3
