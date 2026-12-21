@@ -2472,6 +2472,12 @@
       "status": "accepted",
       "verified_at": "2026-12-21T20:12:06Z"
     },
+    "2023/14/1": {
+      "answer": "109654",
+      "source": "submitted",
+      "status": "accepted",
+      "verified_at": "2026-12-21T21:38:31Z"
+    },
     "2023/15/1": {
       "answer": "504449",
       "source": "submitted",
@@ -2516,5 +2522,5 @@
     }
   },
   "schema": 1,
-  "updated_at": "2026-12-21T21:30:17Z"
+  "updated_at": "2026-12-21T21:38:31Z"
 }
