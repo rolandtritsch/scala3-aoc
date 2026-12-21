@@ -16,10 +16,6 @@ private def follow(board: Board, path: Seq[Instruction]): (Position, Facing) = p
   }
 end follow
 
-private def turnFacing(facing: Facing, direction: TurnDirection): Facing = direction match
-  case TurnDirection.Left  => turnLeft(facing)
-  case TurnDirection.Right => turnRight(facing)
-
 @tailrec
 private def advance(board: Board, position: Position, facing: Facing, steps: Int): Position =
   if steps <= 0 then position

@@ -21,3 +21,8 @@ def turnLeft(facing: Facing): Facing = facing match
   case Facing.Up    => Facing.Left
   case Facing.Left  => Facing.Down
   case Facing.Down  => Facing.Right
+
+/** Rotate a facing in place according to a path turn. */
+def turnFacing(facing: Facing, direction: TurnDirection): Facing = direction match
+  case TurnDirection.Left  => turnLeft(facing)
+  case TurnDirection.Right => turnRight(facing)

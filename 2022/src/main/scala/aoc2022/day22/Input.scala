@@ -2,8 +2,8 @@ package aoc2022.day22
 
 import aoc2022.util.AocError
 
-/** The validated board and path instructions for one password entry. */
-final case class Input(board: Board, path: Seq[Instruction])
+/** The validated board, path instructions, and folded cube for one password entry. */
+final case class Input(board: Board, path: Seq[Instruction], cube: Cube)
 end Input
 
 /** Parse the board map, blank separator, and path into validated domain values. */
@@ -15,7 +15,8 @@ def parse(filename: String, input: String): Either[AocError, Input] =
       for
         board <- parseBoard(filename, lines.take(separatorIndex))
         path <- parsePath(filename, lines.drop(separatorIndex + 1))
-      yield Input(board, path)
+        cube <- parseCube(filename, board)
+      yield Input(board, path, cube)
 end parse
 
 private def dropTrailingBlankLines(lines: Seq[String]): Seq[String] = lines.reverse
