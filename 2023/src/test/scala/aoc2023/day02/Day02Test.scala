@@ -71,11 +71,38 @@ Game 5: 6 red, 1 blue, 3 green; 2 blue, 1 red, 2 green"""
     test("part1 matches the official example"):
       assertTrue(parsed(example).map(part1) == Some(8L))
     ,
+    test("minimumSupply matches the official example"):
+      assertTrue(parsed(example).exists(
+        _.map(minimumSupply) == Seq(
+          Reveal(4, 2, 6),
+          Reveal(1, 3, 4),
+          Reveal(20, 13, 6),
+          Reveal(14, 3, 15),
+          Reveal(6, 3, 2),
+        )
+      ))
+    ,
+    test("power matches the official example"):
+      assertTrue(
+        power(Reveal(4, 2, 6)) == 48L && power(Reveal(1, 3, 4)) == 12L &&
+          power(Reveal(20, 13, 6)) == 1560L && power(Reveal(14, 3, 15)) == 630L &&
+          power(Reveal(6, 3, 2)) == 36L
+      )
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).map(part2) == Some(2286L))
+    ,
     test("real input: part1"):
       for
         games <- readFile("inputs/Day02.txt")
         result = part1(games)
-      yield assertTrue(result == 2085L),
+      yield assertTrue(result == 2085L)
+    ,
+    test("real input: part2"):
+      for
+        games <- readFile("inputs/Day02.txt")
+        result = part2(games)
+      yield assertTrue(result == 79315L),
   )
   end spec
 
