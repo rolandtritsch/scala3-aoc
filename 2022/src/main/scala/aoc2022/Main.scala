@@ -23,6 +23,13 @@ object Main extends ZIOAppDefault:
         .tapError(e => ZIO.logError(s"Day04 input failed: $e"))
       _ <- ZIO.logDebug(s"Day04 input: $input04")
       _ <- Console.printLine(s"Day04 - part1: ${day04.part1(input04)}").orDie
+      input06 <- day06.readFile("inputs/Day06.txt")
+        .tapError(e => ZIO.logError(s"Day06 input failed: $e"))
+      _ <- ZIO.logDebug(s"Day06 input: $input06")
+      answerDay06 <- ZIO.fromEither(
+        day06.part1(input06).toRight(AocError.ValidationError("Day06 has no marker in input"))
+      ).tapError(e => ZIO.logError(s"Day06 part1 failed: $e"))
+      _ <- Console.printLine(s"Day06 - part1: $answerDay06").orDie
       input07 <- day07.readFile("inputs/Day07.txt")
         .tapError(e => ZIO.logError(s"Day07 input failed: $e"))
       _ <- ZIO.logDebug(s"Day07 input: $input07")
