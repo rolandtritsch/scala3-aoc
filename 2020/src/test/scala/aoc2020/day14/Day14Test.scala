@@ -9,6 +9,13 @@ object Day14Test extends ZIOSpecDefault:
     Seq("mask = XXXXXXXXXXXXXXXXXXXXXXXXXXXXX1XXXX0X", "mem[8] = 11", "mem[7] = 101", "mem[8] = 0")
       .mkString("\n")
 
+  private val example2: String = Seq(
+    "mask = 000000000000000000000000000000X1001X",
+    "mem[42] = 100",
+    "mask = 00000000000000000000000000000000X0XX",
+    "mem[26] = 1",
+  ).mkString("\n")
+
   private def maskBit(symbol: Char): MaskBit = symbol match
     case '0' => MaskBit.Zero
     case '1' => MaskBit.One
@@ -77,6 +84,33 @@ object Day14Test extends ZIOSpecDefault:
         input <- readFile("inputs/Day14.txt")
         result = part1(input)
       yield assertTrue(result == 7440382076205L)
+    },
+    test("part2 matches the official example") {
+      val parsed = parse("test", example2)
+      assertTrue(parsed.toOption.exists(input => part2(input) == 208L))
+    },
+    test("part2 leaves an address unchanged before any mask is set") {
+      val parsed = parse("test", "mem[3] = 7")
+      assertTrue(parsed.toOption.exists(input => part2(input) == 7L))
+    },
+    test("part2 writes one address when the mask has no floating bits") {
+      val parsed = parse("test", s"mask = ${"0" * 36}\nmem[3] = 7")
+      assertTrue(parsed.toOption.exists(input => part2(input) == 7L))
+    },
+    test("part2 overwrites earlier value at a decoded address") {
+      val parsed = parse("test", s"mask = ${"0" * 36}\nmem[3] = 7\nmem[3] = 9")
+      assertTrue(parsed.toOption.exists(input => part2(input) == 9L))
+    },
+    test("part2 expands every floating bit into both values") {
+      val mask = ("0" * 34) + "XX"
+      val parsed = parse("test", s"mask = $mask\nmem[0] = 1")
+      assertTrue(parsed.toOption.exists(input => part2(input) == 4L))
+    },
+    test("real input: part2") {
+      for
+        input <- readFile("inputs/Day14.txt")
+        result = part2(input)
+      yield assertTrue(result == 4200656704538L)
     },
   )
   end spec
