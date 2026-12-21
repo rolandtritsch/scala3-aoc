@@ -40,11 +40,23 @@ object Day02Test extends ZIOSpecDefault:
     test("part1 returns zero for an upward-only course"):
       assertTrue(parse("test", "up 3").toOption.exists(input => part1(input) == 0))
     ,
+    test("part2 matches the official example"):
+      assertTrue(parse("test", example).toOption.exists(input => part2(input) == 900L))
+    ,
+    test("part2 scales forward depth by the current aim"):
+      assertTrue(parse("test", "down 2\nforward 3").toOption.exists(input => part2(input) == 18L))
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day02.txt")
         result = part1(input)
-      yield assertTrue(result == 1936494),
+      yield assertTrue(result == 1936494)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day02.txt")
+        result = part2(input)
+      yield assertTrue(result == 1997106066L),
   )
   end spec
 
