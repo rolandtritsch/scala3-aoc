@@ -168,6 +168,13 @@ object Main extends ZIOAppDefault:
       answerDay24 = day24.part1(input24, day24.defaultTestArea)
       _ <- ZIO.logDebug(s"Day24 part1 result: $answerDay24")
       _ <- Console.printLine(s"Day24 - part1: $answerDay24").orDie
+      input25 <- day25.readFile("inputs/Day25.txt")
+        .tapError(e => ZIO.logError(s"Day25 input failed: $e"))
+      _ <- ZIO.logDebug(s"Day25 input: $input25")
+      answerDay25 <- ZIO.fromEither(
+        day25.part1(input25).toRight(AocError.ValidationError("Day25 has no three-wire cut"))
+      ).tapError(e => ZIO.logError(s"Day25 part1 failed: $e"))
+      _ <- Console.printLine(s"Day25 - part1: $answerDay25").orDie
     yield ()
 
   private val program: ZIO[Any, AocError, Unit] = programUpToDay16 *> programFromDay17
