@@ -2,8 +2,8 @@ package aoc2022.day03
 
 import aoc2022.util.AocError
 
-/** The validated list of rucksacks, one per input line. */
-final case class Input(rucksacks: Seq[Rucksack])
+/** The validated list of rucksacks, plus groups of three sharing one badge. */
+final case class Input(rucksacks: Seq[Rucksack], groups: Seq[RucksackGroup])
 end Input
 
 /** Parse one rucksack per line, validating equal compartments and one shared item type. */
@@ -17,7 +17,7 @@ def parse(filename: String, input: String): Either[AocError, Input] =
           rucksacks <- result
           rucksack <- parseRucksack(filename, line.trim, index + 1)
         yield rucksacks :+ rucksack
-    }.map(Input(_))
+    }.flatMap(rucksacks => parseGroups(filename, rucksacks).map(groups => Input(rucksacks, groups)))
 end parse
 
 private def parseRucksack(
@@ -49,3 +49,29 @@ private def parseRucksack(
         ))
     }
 end parseRucksack
+
+private def parseGroups(
+    filename: String,
+    rucksacks: Seq[Rucksack],
+): Either[AocError, Seq[RucksackGroup]] =
+  if rucksacks.size % 3 != 0 then
+    Left(
+      AocError
+        .ParseError(filename, s"expected rucksacks in groups of three, found ${rucksacks.size}")
+    )
+  else
+    rucksacks.grouped(3).toSeq.foldLeft[Either[AocError, Seq[RucksackGroup]]](Right(Seq.empty)) {
+      (result, chunk) =>
+        chunk match
+          case Seq(first, second, third) =>
+            val group = RucksackGroup(first, second, third)
+            val shared = sharedAmongGroup(group)
+            if shared.size == 1 then result.map(_ :+ group)
+            else
+              Left(AocError.ParseError(
+                filename,
+                s"expected exactly one shared badge per group, found ${shared.size}",
+              ))
+          case _ => Left(AocError.ParseError(filename, "expected groups of three rucksacks"))
+    }
+end parseGroups
