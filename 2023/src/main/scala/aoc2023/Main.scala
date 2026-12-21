@@ -171,6 +171,10 @@ object Main extends ZIOAppDefault:
         .fromEither(day23.part1(input23).toRight(AocError.ValidationError("Day23 has no hike")))
         .tapError(e => ZIO.logError(s"Day23 part1 failed: $e"))
       _ <- Console.printLine(s"Day23 - part1: $answerDay23").orDie
+      answerDay23Part2 <- ZIO
+        .fromEither(day23.part2(input23).toRight(AocError.ValidationError("Day23 has no hike")))
+        .tapError(e => ZIO.logError(s"Day23 part2 failed: $e"))
+      _ <- Console.printLine(s"Day23 - part2: $answerDay23Part2").orDie
       input24 <- day24.readFile("inputs/Day24.txt")
         .tapError(e => ZIO.logError(s"Day24 input failed: $e"))
       _ <- ZIO.logDebug(s"Day24 input: $input24")
