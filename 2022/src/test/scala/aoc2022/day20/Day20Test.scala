@@ -41,8 +41,25 @@ object Day20Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parsed(example).map(part1) == Some(3L))
     ,
+    test("mixRounds matches the official example after one round"):
+      assertTrue(
+        parsed(example).map(input => rotateToFirst(mixRounds(input.values, 811589153L, 1), 0L)) ==
+          Some(Seq(
+            0L, -2434767459L, 3246356612L, -1623178306L, 2434767459L, 1623178306L, 811589153L,
+          ))
+      )
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).map(part2) == Some(1623178306L))
+    ,
     test("real input: part1"):
-      for input <- readFile("inputs/Day20.txt") yield assertTrue(part1(input) == 9687L),
+      for input <- readFile("inputs/Day20.txt") yield assertTrue(part1(input) == 9687L)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day20.txt")
+        result = part2(input)
+      yield assertTrue(result == 1338310513297L),
   )
   end spec
 
