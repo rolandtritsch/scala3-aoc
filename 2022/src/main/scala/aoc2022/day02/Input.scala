@@ -25,8 +25,8 @@ private def parseRound(filename: String, line: String, lineNumber: Int): Either[
     case Seq(opponentToken, responseToken) =>
       for
         opponent <- parseOpponent(filename, lineNumber, opponentToken)
-        response <- parseResponse(filename, lineNumber, responseToken)
-      yield Round(opponent, response)
+        strategy <- parseStrategy(filename, lineNumber, responseToken)
+      yield Round(opponent, strategy)
     case _ =>
       Left(AocError.ParseError(filename, s"line $lineNumber: expected two symbols: '$line'"))
 end parseRound
