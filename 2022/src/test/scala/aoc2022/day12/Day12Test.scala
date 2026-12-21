@@ -46,11 +46,23 @@ object Day12Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parsed(example).flatMap(part1) == Some(31))
     ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).flatMap(part2) == Some(29))
+    ,
+    test("part2 returns no route when no lowest square reaches the goal"):
+      assertTrue(parsed("Sb\nzE").flatMap(part2) == None)
+    ,
     test("real input: part1"):
       for
         heightmap <- readFile("inputs/Day12.txt")
         result = part1(heightmap)
-      yield assertTrue(result == Some(520)),
+      yield assertTrue(result == Some(520))
+    ,
+    test("real input: part2"):
+      for
+        heightmap <- readFile("inputs/Day12.txt")
+        result = part2(heightmap)
+      yield assertTrue(result == Some(508)),
   )
   end spec
 
