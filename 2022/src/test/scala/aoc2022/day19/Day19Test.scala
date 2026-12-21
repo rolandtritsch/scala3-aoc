@@ -54,11 +54,24 @@ object Day19Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parsed(example).map(part1) == Some(33))
     ,
+    test("maxGeodes matches the official 32-minute example"):
+      val geodes = parsed(example).toSeq.flatMap(_.blueprints).map(maxGeodes(_, 32))
+      assertTrue(geodes == Seq(56, 62))
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).map(part2) == Some(3472L))
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day19.txt")
         result = part1(input)
-      yield assertTrue(result == 1413),
+      yield assertTrue(result == 1413)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day19.txt")
+        result = part2(input)
+      yield assertTrue(result == 21080L),
   )
   end spec
 
