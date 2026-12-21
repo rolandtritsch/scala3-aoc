@@ -23,11 +23,18 @@ object Day14Test extends ZIOSpecDefault:
     test("parse rejects a diagonal segment")(assertTrue(parse("test", "1,2 -> 3,4").isLeft)),
     test("parse rejects a negative coordinate")(assertTrue(parse("test", "-1,2 -> 1,2").isLeft)),
     test("part1 matches the official example")(assertTrue(parsed(example).map(part1) == Some(24))),
+    test("part2 matches the official example")(assertTrue(parsed(example).map(part2) == Some(93))),
     test("real input: part1"):
       for
         scan <- readFile("inputs/Day14.txt")
         result = part1(scan)
-      yield assertTrue(result == 961),
+      yield assertTrue(result == 961)
+    ,
+    test("real input: part2"):
+      for
+        scan <- readFile("inputs/Day14.txt")
+        result = part2(scan)
+      yield assertTrue(result == 26375),
   )
   end spec
 
