@@ -5,5 +5,4 @@ final case class SnafuNumber(digits: Seq[SnafuDigit])
 end SnafuNumber
 
 /** The written form of a SNAFU number, most significant digit first. */
-def render(number: SnafuNumber): String = number.digits.map(_.symbol).mkString
-end render
+def snafuText(number: SnafuNumber): String = number.digits.map(_.symbol).mkString

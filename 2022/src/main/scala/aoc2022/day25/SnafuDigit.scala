@@ -10,11 +10,11 @@ enum SnafuDigit(val symbol: Char, val value: Int):
 end SnafuDigit
 
 /** The SNAFU digit written as `symbol`, if the symbol is one of the five digits. */
-def parseSnafuDigit(symbol: Char): Option[SnafuDigit] = symbol match
-  case '=' => Some(SnafuDigit.DoubleMinus)
-  case '-' => Some(SnafuDigit.Minus)
-  case '0' => Some(SnafuDigit.Zero)
-  case '1' => Some(SnafuDigit.One)
-  case '2' => Some(SnafuDigit.Two)
-  case _   => None
+def parseSnafuDigit(symbol: Char): Option[SnafuDigit] = PartialFunction.condOpt(symbol) {
+  case '=' => SnafuDigit.DoubleMinus
+  case '-' => SnafuDigit.Minus
+  case '0' => SnafuDigit.Zero
+  case '1' => SnafuDigit.One
+  case '2' => SnafuDigit.Two
+}
 end parseSnafuDigit

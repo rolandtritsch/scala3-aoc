@@ -39,23 +39,18 @@ object Day25Test extends ZIOSpecDefault:
 
   private def parsed(input: String): Option[Input] = parse("test", input).toOption
 
-  private def number(text: String): Option[SnafuNumber] =
-    parsed(text).flatMap(_.numbers.headOption)
+  private def number(text: String): Option[SnafuNumber] = parsed(text).flatMap(_.numbers.headOption)
 
   def spec: Spec[Any, Any] = suite("Day25")(
     test("parse reads one SNAFU number per line, most significant digit first"):
-      assertTrue(number("1=-0-2").contains(
-        SnafuNumber(
-          Seq(
-            SnafuDigit.One,
-            SnafuDigit.DoubleMinus,
-            SnafuDigit.Minus,
-            SnafuDigit.Zero,
-            SnafuDigit.DoubleMinus,
-            SnafuDigit.Two,
-          )
-        )
-      ))
+      assertTrue(number("1=-0-2").contains(SnafuNumber(Seq(
+        SnafuDigit.One,
+        SnafuDigit.DoubleMinus,
+        SnafuDigit.Minus,
+        SnafuDigit.Zero,
+        SnafuDigit.Minus,
+        SnafuDigit.Two,
+      ))))
     ,
     test("parse accepts a trailing newline"):
       assertTrue(parse("test", s"$example\n").isRight)
@@ -67,25 +62,31 @@ object Day25Test extends ZIOSpecDefault:
     test("parse rejects an unknown digit"):
       assertTrue(parse("test", "1=0\n12x").isLeft)
     ,
-    test("render writes the SNAFU symbols"):
-      assertTrue(number("1=-0-2").map(render).contains("1=-0-2")),
+    test("snafuText writes the SNAFU symbols"):
+      assertTrue(number("1=-0-2").map(snafuText).contains("1=-0-2"))
+    ,
     test("toDecimal matches the brochure decimal values"):
-      for (decimal, snafu) <- brochure
-      yield assertTrue(number(snafu).map(toDecimal).contains(BigInt(decimal)))
+      assertTrue(brochure.forall { case (decimal, snafu) =>
+        number(snafu).map(toDecimal).contains(BigInt(decimal))
+      })
     ,
     test("toSnafu matches the brochure SNAFU values"):
-      for (decimal, snafu) <- brochure
-      yield assertTrue(render(toSnafu(BigInt(decimal))) == snafu)
+      assertTrue(brochure.forall { case (decimal, snafu) =>
+        snafuText(toSnafu(BigInt(decimal))) == snafu
+      })
     ,
     test("toSnafu writes zero as a single zero digit"):
-      assertTrue(render(toSnafu(BigInt(0))) == "0")
+      assertTrue(snafuText(toSnafu(BigInt(0))) == "0")
     ,
     test("toSnafu writes negative values with a leading minus"):
-      assertTrue(render(toSnafu(BigInt(-2))) == "=")
+      assertTrue(snafuText(toSnafu(BigInt(-2))) == "=")
     ,
     test("part1 matches the official example"):
-      assertTrue(parsed(example).map(input => render(part1(input))) == Some("2=-1=0"))
+      assertTrue(parsed(example).map(input => snafuText(part1(input))) == Some("2=-1=0"))
     ,
+    test("real input: part1"):
+      for input <- readFile("inputs/Day25.txt")
+      yield assertTrue(snafuText(part1(input)) == "20-1-11==0-=0112-222"),
   )
   end spec
 

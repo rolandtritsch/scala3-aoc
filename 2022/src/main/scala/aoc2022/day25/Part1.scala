@@ -6,8 +6,8 @@ import scala.annotation.tailrec
 def part1(input: Input): SnafuNumber = toSnafu(input.numbers.map(toDecimal).sum)
 
 /** The decimal value of a SNAFU number, folding from the highest place to the ones place. */
-private[day25] def toDecimal(number: SnafuNumber): BigInt =
-  number.digits.foldLeft(BigInt(0))((total, digit) => total * 5 + digit.value)
+private[day25] def toDecimal(number: SnafuNumber): BigInt = number.digits
+  .foldLeft(BigInt(0))((total, digit) => total * 5 + digit.value)
 
 /** The SNAFU number equal to `value`, most significant digit first.
   *
@@ -18,8 +18,7 @@ private[day25] def toDecimal(number: SnafuNumber): BigInt =
 private[day25] def toSnafu(value: BigInt): SnafuNumber =
   @tailrec
   def loop(remaining: BigInt, digits: Seq[SnafuDigit]): SnafuNumber =
-    if remaining == 0 then
-      SnafuNumber(if digits.isEmpty then Seq(SnafuDigit.Zero) else digits)
+    if remaining == 0 then SnafuNumber(if digits.isEmpty then Seq(SnafuDigit.Zero) else digits)
     else
       val modulo = (remaining % 5).toInt
       val remainder = if modulo < 0 then modulo + 5 else modulo
