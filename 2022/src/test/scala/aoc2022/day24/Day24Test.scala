@@ -61,8 +61,14 @@ object Day24Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parsed(complex).flatMap(part1) == Some(18))
     ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(complex).flatMap(part2) == Some(54))
+    ,
     test("real input: part1"):
-      for valley <- readFile("inputs/Day24.txt") yield assertTrue(part1(valley) == Some(221)),
+      for valley <- readFile("inputs/Day24.txt") yield assertTrue(part1(valley) == Some(221))
+    ,
+    test("real input: part2"):
+      for valley <- readFile("inputs/Day24.txt") yield assertTrue(part2(valley) == Some(739)),
   )
   end spec
 

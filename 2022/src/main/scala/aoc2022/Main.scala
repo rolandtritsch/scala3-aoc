@@ -153,6 +153,7 @@ object Main extends ZIOAppDefault:
         day24.part1(input24).toRight(AocError.ValidationError("Day24 has no route to the exit"))
       )
       _ <- Console.printLine(s"Day24 - part1: $answerDay24").orDie
+      _ <- Console.printLine(s"Day24 - part2: ${day24.part2(input24)}").orDie
       input25 <- day25.readFile("inputs/Day25.txt")
         .tapError(e => ZIO.logError(s"Day25 input failed: $e"))
       _ <- ZIO.logDebug(s"Day25 input: $input25")
