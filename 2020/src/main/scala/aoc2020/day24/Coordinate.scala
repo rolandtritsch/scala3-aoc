@@ -12,3 +12,7 @@ private[day24] def move(coordinate: Coordinate, direction: Direction): Coordinat
   case Direction.NorthWest => Coordinate(coordinate.q, coordinate.r + 1)
   case Direction.NorthEast => Coordinate(coordinate.q + 1, coordinate.r)
 end move
+
+/** The six tiles directly adjacent to `coordinate`. */
+private[day24] def neighbours(coordinate: Coordinate): Seq[Coordinate] = Direction.values.toSeq
+  .map(move(coordinate, _))
