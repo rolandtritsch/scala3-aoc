@@ -21,3 +21,10 @@ private[day03] def binaryNumberWidth(number: BinaryNumber): Int = number.length
 /** Bit at a zero-based column index, most significant bit first, if the index is in range. */
 private[day03] def binaryNumberBit(number: BinaryNumber, index: Int): Option[Bit] = number
   .lift(index)
+
+/** Bits of a binary number, most significant first. */
+private[day03] def binaryNumberBits(number: BinaryNumber): Seq[Bit] = number
+
+/** Decimal value of a sequence of bits, most significant first. */
+private[day03] def binaryValue(bits: Seq[Bit]): Int = bits
+  .foldLeft(0)((value, bit) => value * 2 + bitValue(bit))
