@@ -32,11 +32,20 @@ object Day15Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parse("test", example).toOption.exists(input => part1(input) == 40))
     ,
+    test("part2 matches the official example"):
+      assertTrue(parse("test", example).toOption.exists(input => part2(input) == 315))
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day15.txt")
         result = part1(input)
-      yield assertTrue(result == 811),
+      yield assertTrue(result == 811)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day15.txt")
+        result = part2(input)
+      yield assertTrue(result == 3012),
   )
   end spec
 
