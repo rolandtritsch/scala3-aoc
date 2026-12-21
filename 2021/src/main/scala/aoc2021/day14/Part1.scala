@@ -33,9 +33,6 @@ private def insertOnce(
   }.map(built => polymer.lastOption.fold(built)(last => built :+ last))
 end insertOnce
 
-private def missingRule(left: Element, right: Element): AocError = AocError
-  .ValidationError(s"no insertion rule for pair '${elementValue(left)}${elementValue(right)}'")
-
 private def elementCountSpread(polymer: Seq[Element]): Either[AocError, Long] =
   val counts = polymer.groupMapReduce((element: Element) => element)(_ => 1L)(_ + _).values.toSeq
   if counts.isEmpty then Left(AocError.ValidationError("polymer is empty"))
