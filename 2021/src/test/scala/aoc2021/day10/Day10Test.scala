@@ -35,11 +35,25 @@ object Day10Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parse("test", example).toOption.exists(input => part1(input) == 26397))
     ,
+    test("part2 matches the official example"):
+      assertTrue(
+        parse("test", example).toOption.exists(input => part2(input) == Right(BigInt(288957)))
+      )
+    ,
+    test("part2 rejects input with no incomplete lines"):
+      assertTrue(parse("test", "(]").toOption.exists(input => part2(input).isLeft))
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day10.txt")
         result = part1(input)
-      yield assertTrue(result == 311949),
+      yield assertTrue(result == 311949)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day10.txt")
+        result = part2(input)
+      yield assertTrue(result == Right(BigInt(3042730309L))),
   )
   end spec
 
