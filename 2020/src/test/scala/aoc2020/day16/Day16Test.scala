@@ -37,6 +37,18 @@ object Day16Test extends ZIOSpecDefault:
 
   private val afterRules: String = example.dropWhile(_ != '\n').drop(1)
 
+  private val part2Fields: Seq[TicketField] = Seq(
+    TicketField("departure class", Seq(InclusiveRange(0, 1), InclusiveRange(4, 19))),
+    TicketField("row", Seq(InclusiveRange(0, 5), InclusiveRange(8, 19))),
+    TicketField("seat", Seq(InclusiveRange(0, 13), InclusiveRange(16, 19))),
+  )
+
+  private val part2Tickets: Seq[Ticket] =
+    Seq(Ticket(Seq(3, 9, 18)), Ticket(Seq(15, 1, 5)), Ticket(Seq(5, 14, 9)))
+
+  // The rules fix position 0 = row, then position 1 = departure class, so only 12 is a departure.
+  private val part2ExampleInput: Input = Input(part2Fields, Ticket(Seq(11, 12, 13)), part2Tickets)
+
   def spec: Spec[Any, AocError] = suite("Day16")(
     test("parse reads the official example") {
       assertTrue(parse("test", example) == Right(exampleInput))
@@ -106,11 +118,36 @@ object Day16Test extends ZIOSpecDefault:
       assertTrue(parse("test", badYourTicket).isLeft, parse("test", badNearby).isLeft)
     },
     test("part1 matches the official example")(assertTrue(part1(exampleInput) == 71)),
+    test("part2 matches the official part-two example rules") {
+      assertTrue(part2(part2ExampleInput) == Some(12L))
+    },
+    test("part2 discards nearby tickets with values no field accepts") {
+      val withInvalid = part2ExampleInput
+        .copy(nearbyTickets = part2ExampleInput.nearbyTickets :+ Ticket(Seq(3, 9, 20)))
+      assertTrue(part2(withInvalid) == Some(12L))
+    },
+    test("part2 returns none when the field order stays ambiguous") {
+      val ambiguous = Input(
+        fields = Seq(
+          TicketField("departure a", Seq(InclusiveRange(0, 19))),
+          TicketField("b", Seq(InclusiveRange(0, 19))),
+        ),
+        yourTicket = Ticket(Seq(1, 2)),
+        nearbyTickets = Seq(Ticket(Seq(3, 4))),
+      )
+      assertTrue(part2(ambiguous) == None)
+    },
     test("real input: part1") {
       for
         input <- readFile("inputs/Day16.txt")
         result = part1(input)
       yield assertTrue(result == 21071)
+    },
+    test("real input: part2") {
+      for
+        input <- readFile("inputs/Day16.txt")
+        result = part2(input)
+      yield assertTrue(result == Some(3429967441937L))
     },
   )
   end spec
