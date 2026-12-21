@@ -118,6 +118,9 @@ object Main extends ZIOAppDefault:
       answerDay19 = day19.part1(input19)
       _ <- ZIO.logDebug(s"Day19 part1 result: $answerDay19")
       _ <- Console.printLine(s"Day19 - part1: $answerDay19").orDie
+      answerDay19Part2 = day19.part2(input19)
+      _ <- ZIO.logDebug(s"Day19 part2 result: $answerDay19Part2")
+      _ <- Console.printLine(s"Day19 - part2: $answerDay19Part2").orDie
     yield ()
   end day19Program
 
