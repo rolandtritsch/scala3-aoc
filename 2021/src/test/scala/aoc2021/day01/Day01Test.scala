@@ -32,11 +32,29 @@ object Day01Test extends ZIOSpecDefault:
     test("part1 returns zero for a single measurement"):
       assertTrue(parse("test", "199").toOption.exists(input => part1(input) == 0))
     ,
+    test("part2 matches the official example"):
+      assertTrue(parse("test", example).toOption.exists(input => part2(input) == 5))
+    ,
+    test("part2 returns zero for fewer than four measurements"):
+      assertTrue(
+        parse("test", "199\n200").toOption.exists(input => part2(input) == 0),
+        parse("test", "199\n200\n208").toOption.exists(input => part2(input) == 0),
+      )
+    ,
+    test("part2 does not count unchanged window sums"):
+      assertTrue(parse("test", "1\n2\n3\n0\n2\n4").toOption.exists(input => part2(input) == 1))
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day01.txt")
         result = part1(input)
-      yield assertTrue(result == 1616),
+      yield assertTrue(result == 1616)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day01.txt")
+        result = part2(input)
+      yield assertTrue(result == 1645),
   )
   end spec
 
