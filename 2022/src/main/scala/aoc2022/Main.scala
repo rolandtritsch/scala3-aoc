@@ -1,11 +1,17 @@
 package aoc2022
 
+import aoc2022.util.AocError
 import zio.*
 
 object Main extends ZIOAppDefault:
 
-  // No days wired in yet; each day's block is inserted in ascending day order once solved.
-  private val program: ZIO[Any, Nothing, Unit] = ZIO.unit
+  private val program: ZIO[Any, AocError, Unit] =
+    for
+      input03 <- day03.readFile("inputs/Day03.txt")
+        .tapError(e => ZIO.logError(s"Day03 input failed: $e"))
+      _ <- ZIO.logDebug(s"Day03 input: $input03")
+      _ <- Console.printLine(s"Day03 - part1: ${day03.part1(input03)}").orDie
+    yield ()
 
-  def run: ZIO[Any, Any, Unit] = program
+  def run: ZIO[Any, Any, Unit] = program.tapError(e => ZIO.logError(s"run failed: $e"))
 end Main
