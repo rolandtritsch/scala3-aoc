@@ -101,11 +101,20 @@ object Day11Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parse("test", example).toOption.exists(input => part1(input) == 1656))
     ,
+    test("part2 matches the official example"):
+      assertTrue(parse("test", example).toOption.flatMap(part2) == Some(195))
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day11.txt")
         result = part1(input)
-      yield assertTrue(result == 1700),
+      yield assertTrue(result == 1700)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day11.txt")
+        result = part2(input)
+      yield assertTrue(result == Some(273)),
   )
   end spec
 
