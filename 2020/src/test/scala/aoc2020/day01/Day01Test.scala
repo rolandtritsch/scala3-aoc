@@ -33,11 +33,25 @@ object Day01Test extends ZIOSpecDefault:
       val result = parse("test", "1\n2\n3").toOption.flatMap(part1)
       assertTrue(result.isEmpty)
     },
+    test("part2 matches the official example") {
+      val result = parse("test", example).toOption.flatMap(part2)
+      assertTrue(result == Some(241861950))
+    },
+    test("part2 returns none when no triple sums to 2020") {
+      val result = parse("test", "1\n2\n3").toOption.flatMap(part2)
+      assertTrue(result.isEmpty)
+    },
     test("real input: part1") {
       for
         input <- readFile("inputs/Day01.txt")
         result = part1(input)
       yield assertTrue(result == Some(858496))
+    },
+    test("real input: part2") {
+      for
+        input <- readFile("inputs/Day01.txt")
+        result = part2(input)
+      yield assertTrue(result == Some(263819430))
     },
   )
   end spec
