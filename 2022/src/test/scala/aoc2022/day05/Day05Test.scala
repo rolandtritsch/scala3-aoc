@@ -34,11 +34,23 @@ object Day05Test extends ZIOSpecDefault:
     test("part1 returns None when a move exceeds a stack"):
       assertTrue(parse("test", "[A]\n 1\n\nmove 2 from 1 to 1").toOption.flatMap(part1).isEmpty)
     ,
+    test("part2 matches the official example"):
+      assertTrue(parse("test", example).toOption.flatMap(part2).contains("MCD"))
+    ,
+    test("part2 returns None when a move exceeds a stack"):
+      assertTrue(parse("test", "[A]\n 1\n\nmove 2 from 1 to 1").toOption.flatMap(part2).isEmpty)
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day05.txt")
         result = part1(input)
-      yield assertTrue(result.contains("ZRLJGSCTR")),
+      yield assertTrue(result.contains("ZRLJGSCTR"))
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day05.txt")
+        result = part2(input)
+      yield assertTrue(result.contains("PRTTGRFPB")),
   )
   end spec
 
