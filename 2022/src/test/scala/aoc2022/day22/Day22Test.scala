@@ -74,11 +74,25 @@ object Day22Test extends ZIOSpecDefault:
     test("parse rejects a top row with no open tile"):
       assertTrue(parse("test", "###\n\n1").isLeft)
     ,
+    test("parse folds the official example into six 4x4 faces"):
+      assertTrue(parsed(exampleInput).exists(input =>
+        input.cube.faceSize == 4 && input.cube.faces.size == 6 && input.cube.blockByNormal.size == 6
+      ))
+    ,
+    test("parse rejects a board that is not six square faces"):
+      assertTrue(parse("test", ".##\n\n1").isLeft)
+    ,
     test("part1 matches the official example"):
       assertTrue(parsed(exampleInput).map(part1) == Some(6032))
     ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(exampleInput).flatMap(input => part2(input).toOption) == Some(5031))
+    ,
     test("real input: part1"):
-      for input <- readFile("inputs/Day22.txt") yield assertTrue(part1(input) == 29408),
+      for input <- readFile("inputs/Day22.txt") yield assertTrue(part1(input) == 29408)
+    ,
+    test("real input: part2"):
+      for input <- readFile("inputs/Day22.txt") yield assertTrue(part2(input) == Right(115311)),
   )
   end spec
 
