@@ -41,6 +41,13 @@ object Main extends ZIOAppDefault:
       part1Day21 <- ZIO.fromEither(day21.part1(input21))
         .tapError(e => ZIO.logError(s"Day21 part1 failed: $e"))
       _ <- Console.printLine(s"Day21 - part1: $part1Day21").orDie
+      input24 <- day24.readFile("inputs/Day24.txt")
+        .tapError(e => ZIO.logError(s"Day24 input failed: $e"))
+      _ <- ZIO.logDebug(s"Day24 input: $input24")
+      answerDay24 <- ZIO.fromEither(
+        day24.part1(input24).toRight(AocError.ValidationError("Day24 has no route to the exit"))
+      )
+      _ <- Console.printLine(s"Day24 - part1: $answerDay24").orDie
     yield ()
 
   def run: ZIO[Any, Any, Unit] = program.tapError(e => ZIO.logError(s"run failed: $e"))
