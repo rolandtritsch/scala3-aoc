@@ -14,11 +14,3 @@ def part1(input: Input): Either[AocError, Long] =
     case Some((board, lastCalled, called)) => Right(unmarkedSum(board, called) * lastCalled.toLong)
     case None => Left(AocError.ValidationError("no board wins after all numbers are drawn"))
 end part1
-
-private def hasWinningLine(board: Board, called: Set[Int]): Boolean =
-  val rows = board.rows
-  val columns = rows.transpose
-  rows.exists(_.forall(called.contains)) || columns.exists(_.forall(called.contains))
-
-private def unmarkedSum(board: Board, called: Set[Int]): Long = board.rows.iterator.flatten
-  .filterNot(called.contains).map(_.toLong).sum

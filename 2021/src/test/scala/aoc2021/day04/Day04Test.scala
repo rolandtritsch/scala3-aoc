@@ -67,11 +67,23 @@ object Day04Test extends ZIOSpecDefault:
         ).flatMap(part1).isLeft
       )
     ,
-    test("real input: part1"):
+    test("part2 matches the official example"):
+      assertTrue(parse("test", example).flatMap(part2) == Right(1924L))
+    ,
+    test("part2 reports an error when no board ever wins"):
+      assertTrue(
+        parse(
+          "test",
+          "1,2\n\n1 2 3 4 5\n6 7 8 9 10\n11 12 13 14 15\n16 17 18 19 20\n21 22 23 24 25",
+        ).flatMap(part2).isLeft
+      )
+    ,
+    test("real input: part1 and part2"):
       for
         input <- readFile("inputs/Day04.txt")
-        result = part1(input)
-      yield assertTrue(result == Right(49686L)),
+        result1 = part1(input)
+        result2 = part2(input)
+      yield assertTrue(result1 == Right(49686L), result2 == Right(26878L)),
   )
   end spec
 
