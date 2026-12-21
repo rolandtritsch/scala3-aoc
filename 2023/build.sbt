@@ -9,10 +9,9 @@ ThisBuild / scalafixDependencies += "com.github.xuwei-k" %% "scalafix-rules" % "
 
 lazy val root = (project in file(".")).settings(
   name := "scala3-aoc-2023",
-  // Main's for-comprehension over every day's effectful input exceeds the compiler's default
-  // recursion fuel; raise the limit so adding days does not overflow the typer.
-  scalacOptions ++=
-    Seq("-Xmax-fuel", "10000", "-Wunused:imports", "-Werror", "-deprecation", "-Wvalue-discard"),
+  scalacOptions ++= Seq("-Wunused:imports", "-Werror", "-deprecation", "-Wvalue-discard"),
+  // The day-by-day ZIO for-comprehension exceeds the default type-inference fuel limit.
+  scalacOptions += "-Xmax-fuel:10000",
   libraryDependencies ++= Seq(
     "org.scala-lang.modules" %% "scala-parallel-collections" % "1.3.0",
     "org.scala-lang.modules" %% "scala-collection-contrib" % "0.4.0",

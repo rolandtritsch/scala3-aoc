@@ -5,7 +5,9 @@ import zio.*
 
 object Main extends ZIOAppDefault:
 
-  private val program: ZIO[Any, AocError, Unit] =
+  // A single for-comprehension over every day overflows the Scala 3.10.1 compiler's
+  // recursion limit during erasure, so the days are split into two sequenced programs.
+  private val programUpToDay16: ZIO[Any, AocError, Unit] =
     for
       input01 <- day01.readFile("inputs/Day01.txt")
         .tapError(e => ZIO.logError(s"Day01 input failed: $e"))
@@ -80,6 +82,12 @@ object Main extends ZIOAppDefault:
       answerDay12 = day12.part1(input12)
       _ <- ZIO.logDebug(s"Day12 part1 result: $answerDay12")
       _ <- Console.printLine(s"Day12 - part1: $answerDay12").orDie
+      input13 <- day13.readFile("inputs/Day13.txt")
+        .tapError(e => ZIO.logError(s"Day13 input failed: $e"))
+      _ <- ZIO.logDebug(s"Day13 input: $input13")
+      answerDay13 = day13.part1(input13)
+      _ <- ZIO.logDebug(s"Day13 part1 result: $answerDay13")
+      _ <- Console.printLine(s"Day13 - part1: $answerDay13").orDie
       input14 <- day14.readFile("inputs/Day14.txt")
         .tapError(e => ZIO.logError(s"Day14 input failed: $e"))
       _ <- ZIO.logDebug(s"Day14 input: $input14")
@@ -98,12 +106,37 @@ object Main extends ZIOAppDefault:
       answerDay16 = day16.part1(input16)
       _ <- ZIO.logDebug(s"Day16 part1 result: $answerDay16")
       _ <- Console.printLine(s"Day16 - part1: $answerDay16").orDie
+    yield ()
+
+  // Added as a separate program because one more binding in the main for-comprehension
+  // overflows the Scala 3.10.1 compiler's erasure recursion limit.
+  private def day19Program: ZIO[Any, AocError, Unit] =
+    for
+      input19 <- day19.readFile("inputs/Day19.txt")
+        .tapError(e => ZIO.logError(s"Day19 input failed: $e"))
+      _ <- ZIO.logDebug(s"Day19 input: $input19")
+      answerDay19 = day19.part1(input19)
+      _ <- ZIO.logDebug(s"Day19 part1 result: $answerDay19")
+      _ <- Console.printLine(s"Day19 - part1: $answerDay19").orDie
+    yield ()
+  end day19Program
+
+  private val programFromDay17: ZIO[Any, AocError, Unit] =
+    for
+      input17 <- day17.readFile("inputs/Day17.txt")
+        .tapError(e => ZIO.logError(s"Day17 input failed: $e"))
+      _ <- ZIO.logDebug(s"Day17 input: $input17")
+      answerDay17 <- ZIO
+        .fromEither(day17.part1(input17).toRight(AocError.ValidationError("Day17 has no route")))
+        .tapError(e => ZIO.logError(s"Day17 part1 failed: $e"))
+      _ <- ZIO.logDebug(s"Day17 part1 result: $answerDay17")
+      _ <- Console.printLine(s"Day17 - part1: $answerDay17").orDie
       input18 <- day18.readFile("inputs/Day18.txt")
         .tapError(e => ZIO.logError(s"Day18 input failed: $e"))
       _ <- ZIO.logDebug(s"Day18 input: $input18")
       answerDay18 = day18.part1(input18)
       _ <- ZIO.logDebug(s"Day18 part1 result: $answerDay18")
-      _ <- Console.printLine(s"Day18 - part1: $answerDay18").orDie
+      _ <- Console.printLine(s"Day18 - part1: $answerDay18").orDie *> day19Program
       input20 <- day20.readFile("inputs/Day20.txt")
         .tapError(e => ZIO.logError(s"Day20 input failed: $e"))
       _ <- ZIO.logDebug(s"Day20 input: $input20")
@@ -143,6 +176,8 @@ object Main extends ZIOAppDefault:
       ).tapError(e => ZIO.logError(s"Day25 part1 failed: $e"))
       _ <- Console.printLine(s"Day25 - part1: $answerDay25").orDie
     yield ()
+
+  private val program: ZIO[Any, AocError, Unit] = programUpToDay16 *> programFromDay17
 
   def run: ZIO[Any, Any, Unit] = program.tapError(e => ZIO.logError(s"run failed: $e"))
 end Main
