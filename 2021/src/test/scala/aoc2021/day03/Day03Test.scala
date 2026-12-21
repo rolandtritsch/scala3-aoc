@@ -44,11 +44,22 @@ object Day03Test extends ZIOSpecDefault:
       val tied = parse("test", "0\n1").toOption
       assertTrue(tied.exists(input => part1(input).isLeft))
     ,
+    test("part2 matches the official example"):
+      assertTrue(
+        parse("test", example).toOption.flatMap(input => part2(input).toOption) == Some(230)
+      )
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day03.txt")
         result <- ZIO.fromEither(part1(input))
-      yield assertTrue(result == 4191876),
+      yield assertTrue(result == 4191876)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day03.txt")
+        result <- ZIO.fromEither(part2(input))
+      yield assertTrue(result == 3414905),
   )
   end spec
 
