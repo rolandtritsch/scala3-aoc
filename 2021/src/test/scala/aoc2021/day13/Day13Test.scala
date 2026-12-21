@@ -63,11 +63,34 @@ object Day13Test extends ZIOSpecDefault:
     test("part1 merges overlapping dots after the first fold"):
       assertTrue(parse("test", "1,0\n1,2\n\nfold along y=1").toOption.exists(part1(_) == 1))
     ,
+    test("part2 - decodes a glyph separated by empty columns"):
+      val glyph = """0,0
+                    |0,1
+                    |0,2
+                    |0,3
+                    |0,4
+                    |0,5
+                    |1,5
+                    |2,5
+                    |3,5
+                    |
+                    |fold along y=10""".stripMargin
+      assertTrue(parse("test", glyph).flatMap(part2) == Right("L"))
+    ,
+    test("part2 - rejects an unrecognized folded glyph"):
+      assertTrue(parse("test", example).flatMap(part2).isLeft)
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day13.txt")
         result = part1(input)
-      yield assertTrue(result == 684),
+      yield assertTrue(result == 684)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day13.txt")
+        result = part2(input)
+      yield assertTrue(result == Right("JRZBLGKH")),
   )
   end spec
 
