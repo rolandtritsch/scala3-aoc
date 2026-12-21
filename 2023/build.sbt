@@ -10,6 +10,8 @@ ThisBuild / scalafixDependencies += "com.github.xuwei-k" %% "scalafix-rules" % "
 lazy val root = (project in file(".")).settings(
   name := "scala3-aoc-2023",
   scalacOptions ++= Seq("-Wunused:imports", "-Werror", "-deprecation", "-Wvalue-discard"),
+  // The day-by-day ZIO for-comprehension exceeds the default type-inference fuel limit.
+  scalacOptions += "-Xmax-fuel:10000",
   libraryDependencies ++= Seq(
     "org.scala-lang.modules" %% "scala-parallel-collections" % "1.3.0",
     "org.scala-lang.modules" %% "scala-collection-contrib" % "0.4.0",
