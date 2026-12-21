@@ -71,6 +71,10 @@ object Main extends ZIOAppDefault:
         .tapError(e => ZIO.logError(s"Day11 input failed: $e"))
       _ <- ZIO.logDebug(s"Day11 input: $input11")
       _ <- Console.printLine(s"Day11 - part1: ${day11.part1(input11)}").orDie
+      part2Day11 <- ZIO.fromEither(
+        day11.part2(input11).toRight(AocError.ValidationError("Day11 part2: no all-flash step"))
+      ).tapError(e => ZIO.logError(s"Day11 part2 failed: $e"))
+      _ <- Console.printLine(s"Day11 - part2: $part2Day11").orDie
       input12 <- day12.readFile("inputs/Day12.txt")
         .tapError(e => ZIO.logError(s"Day12 input failed: $e"))
       _ <- ZIO.logDebug(s"Day12 input: $input12")
