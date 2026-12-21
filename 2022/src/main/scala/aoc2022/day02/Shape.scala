@@ -24,13 +24,3 @@ def parseOpponent(filename: String, lineNumber: Int, token: String): Either[AocE
     case _   =>
       Left(AocError.ParseError(filename, s"line $lineNumber: unknown opponent symbol: '$token'"))
 end parseOpponent
-
-/** Translate the guide's response symbol (X/Y/Z). */
-def parseResponse(filename: String, lineNumber: Int, token: String): Either[AocError, Shape] =
-  token match
-    case "X" => Right(Shape.Rock)
-    case "Y" => Right(Shape.Paper)
-    case "Z" => Right(Shape.Scissors)
-    case _   =>
-      Left(AocError.ParseError(filename, s"line $lineNumber: unknown response symbol: '$token'"))
-end parseResponse
