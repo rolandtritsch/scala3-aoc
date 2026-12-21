@@ -90,8 +90,20 @@ object Day07Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parsed(example).map(part1) == Some(95437L))
     ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).flatMap(part2) == Some(24933642L))
+    ,
+    test("part2 picks the smallest directory when the disk is already empty enough"):
+      assertTrue(parsed("$ cd /\n$ ls\n5 a").flatMap(part2) == Some(5L))
+    ,
+    test("part2 returns None when no directory was listed"):
+      assertTrue(parsed("$ cd /").flatMap(part2) == None)
+    ,
     test("real input: part1"):
-      for input <- readFile("inputs/Day07.txt") yield assertTrue(part1(input) == 1581595L),
+      for input <- readFile("inputs/Day07.txt") yield assertTrue(part1(input) == 1581595L)
+    ,
+    test("real input: part2"):
+      for input <- readFile("inputs/Day07.txt") yield assertTrue(part2(input) == Some(1544176L)),
   )
   end spec
 
