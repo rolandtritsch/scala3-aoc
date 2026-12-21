@@ -76,11 +76,35 @@ object Day16Test extends ZIOSpecDefault:
         parse("test", hex).map(part1) == Right(expected)
       })
     ,
+    test("parse rejects a comparison operator without two sub-packets"):
+      assertTrue(parse("test", "14002C400").isLeft)
+    ,
+    test("part2 matches the official expression examples"):
+      val examples = Seq(
+        "C200B40A82" -> BigInt(3),
+        "04005AC33890" -> BigInt(54),
+        "880086C3E88112" -> BigInt(7),
+        "CE00C43D881120" -> BigInt(9),
+        "D8005AC2A8F0" -> BigInt(1),
+        "F600BC2D8F" -> BigInt(0),
+        "9C005AC2F8F0" -> BigInt(0),
+        "9C0141080250320F1802104A08" -> BigInt(1),
+      )
+      assertTrue(examples.forall { case (hex, expected) =>
+        parse("test", hex).map(part2) == Right(expected)
+      })
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day16.txt")
         result = part1(input)
-      yield assertTrue(result == 957),
+      yield assertTrue(result == 957)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day16.txt")
+        result = part2(input)
+      yield assertTrue(result == BigInt(744953223228L)),
   )
   end spec
 
