@@ -34,14 +34,29 @@ object Day03Test extends ZIOSpecDefault:
         parseItem("test", 1, 0, 'Z').map(priority) == Right(52),
       )
     ,
+    test("parse rejects input not in groups of three"):
+      assertTrue(parse("test", "aa").isLeft)
+    ,
+    test("parse rejects a group without one shared badge"):
+      assertTrue(parse("test", "aa\nbb\ncc").isLeft)
+    ,
     test("part1 matches the official example"):
       assertTrue(parse("test", example).toOption.exists(input => part1(input) == 157))
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parse("test", example).toOption.exists(input => part2(input) == 70))
     ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day03.txt")
         result = part1(input)
-      yield assertTrue(result == 7997),
+      yield assertTrue(result == 7997)
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day03.txt")
+        result = part2(input)
+      yield assertTrue(result == 2545),
   )
   end spec
 
