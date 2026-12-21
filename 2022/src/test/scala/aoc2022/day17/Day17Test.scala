@@ -28,7 +28,22 @@ object Day17Test extends ZIOSpecDefault:
       assertTrue(parsed(example).map(part1) == Some(3068))
     ,
     test("real input: part1"):
-      for input <- readFile("inputs/Day17.txt") yield assertTrue(part1(input) == 3059),
+      for input <- readFile("inputs/Day17.txt") yield assertTrue(part1(input) == 3059)
+    ,
+    test("heightAfterRocks matches direct simulation on the example"):
+      assertTrue(parsed(example).exists(input =>
+        heightAfterRocks(input.jets, 5000L) == heightAfter(input.jets, 5000).toLong
+      ))
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).map(part2) == Some(1514285714288L))
+    ,
+    test("heightAfterRocks matches direct simulation on the real input"):
+      for input <- readFile("inputs/Day17.txt")
+      yield assertTrue(heightAfterRocks(input.jets, 5000L) == heightAfter(input.jets, 5000).toLong)
+    ,
+    test("real input: part2"):
+      for input <- readFile("inputs/Day17.txt") yield assertTrue(part2(input) == 1500874635587L),
   )
   end spec
 
