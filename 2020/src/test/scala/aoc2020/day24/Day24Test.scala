@@ -70,6 +70,16 @@ object Day24Test extends ZIOSpecDefault:
         result = part1(input)
       yield assertTrue(result == 269)
     },
+    test("part2 matches the official example after 100 days") {
+      val parsed = parse("test", example)
+      assertTrue(parsed.toOption.exists(input => part2(input) == 2208))
+    },
+    test("real input: part2") {
+      for
+        input <- readFile("inputs/Day24.txt")
+        result = part2(input)
+      yield assertTrue(result == 3667)
+    },
   )
   end spec
 
