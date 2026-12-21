@@ -49,11 +49,23 @@ object Day14Test extends ZIOSpecDefault:
     test("part1 reports a missing insertion rule"):
       assertTrue(parse("test", "AB\n\nAB -> C").flatMap(part1).isLeft)
     ,
+    test("part2 matches the official example"):
+      assertTrue(parse("test", example).flatMap(part2) == Right(2188189693529L))
+    ,
+    test("part2 reports a missing insertion rule"):
+      assertTrue(parse("test", "AB\n\nAB -> C").flatMap(part2).isLeft)
+    ,
     test("real input: part1"):
       for
         input <- readFile("inputs/Day14.txt")
         result = part1(input)
-      yield assertTrue(result == Right(3284L)),
+      yield assertTrue(result == Right(3284L))
+    ,
+    test("real input: part2"):
+      for
+        input <- readFile("inputs/Day14.txt")
+        result = part2(input)
+      yield assertTrue(result == Right(4302675529689L)),
   )
   end spec
 
