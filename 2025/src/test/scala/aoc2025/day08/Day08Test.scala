@@ -84,7 +84,20 @@ object Day08Test extends ZIOSpecDefault:
       )
     ,
     test("part1 - real input"):
-      readFile("inputs/Day08.txt").map(playground => assertTrue(part1(playground) == 90036L)),
+      readFile("inputs/Day08.txt").map(playground => assertTrue(part1(playground) == 90036L))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).flatMap(part2) == Right(25272L))
+    ,
+    test("part2 - single box is rejected"):
+      assertTrue(
+        part2(Playground(Seq(JunctionBox(1, 2, 3)))) ==
+          Left(AocError.ValidationError("expected at least two junction boxes to connect"))
+      )
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day08.txt")
+        .map(playground => assertTrue(part2(playground) == Right(6083499488L))),
   )
   end spec
 
