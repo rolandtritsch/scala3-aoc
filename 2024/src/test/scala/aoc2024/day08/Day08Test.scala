@@ -12,6 +12,7 @@ object Day08Test extends ZIOSpecDefault:
                           |....0.......
                           |......A.....
                           |............
+                          |............
                           |........A...
                           |.........A..
                           |............
@@ -35,7 +36,7 @@ object Day08Test extends ZIOSpecDefault:
     test("parse - example map"):
       val parsed = parse("sample", example)
       assertTrue(
-        parsed.map(map => (map.rows, map.cols)) == Right((11, 12)),
+        parsed.map(map => (map.rows, map.cols)) == Right((12, 12)),
         parsed.map(_.antennas.length) == Right(7),
         parsed.map(_.antennas.head) == Right(Antenna(Position(1, 8), Frequency.fromChar('0').get)),
       )
@@ -84,7 +85,19 @@ object Day08Test extends ZIOSpecDefault:
       assertTrue(parse("sample", loneAntenna).map(part1) == Right(0))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day08.txt").map(map => assertTrue(part1(map) == 228)),
+      readFile("inputs/Day08.txt").map(map => assertTrue(part1(map) == 228))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(34))
+    ,
+    test("part2 - lone antenna creates no antinode"):
+      assertTrue(parse("sample", loneAntenna).map(part2) == Right(0))
+    ,
+    test("part2 - fills the grid positions between antennas"):
+      assertTrue(parse("sample", "a.a\n...\n...").map(part2) == Right(3))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day08.txt").map(map => assertTrue(part2(map) == 766)),
   )
   end spec
 
