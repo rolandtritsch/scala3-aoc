@@ -17,6 +17,12 @@ object Day14Test extends ZIOSpecDefault:
 
   private def parsed(input: String): Option[Platform] = parse("test", input).toOption
 
+  private def render(platform: Platform): Seq[String] = platform.rows.map(_.map {
+    case Cell.Empty   => '.'
+    case Cell.Rounded => 'O'
+    case Cell.Cube    => '#'
+  }.mkString)
+
   def spec: Spec[Any, Any] = suite("Day14")(
     test("parse reads the official example"):
       assertTrue(parsed(example).exists(platform =>
@@ -69,11 +75,65 @@ object Day14Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parsed(example).map(part1) == Some(136))
     ,
+    test("spinCycle matches the official example after 1, 2, and 3 cycles"):
+      val afterEachCycle = parsed(example).map(platform =>
+        (1 to 3).scanLeft(platform)((current, _) => spinCycle(current)).tail.map(render)
+      )
+      assertTrue(
+        afterEachCycle == Some(Seq(
+          Seq(
+            ".....#....",
+            "....#...O#",
+            "...OO##...",
+            ".OO#......",
+            ".....OOO#.",
+            ".O#...O#.#",
+            "....O#....",
+            "......OOOO",
+            "#...O###..",
+            "#..OO#....",
+          ),
+          Seq(
+            ".....#....",
+            "....#...O#",
+            ".....##...",
+            "..O#......",
+            ".....OOO#.",
+            ".O#...O#.#",
+            "....O#...O",
+            ".......OOO",
+            "#..OO###..",
+            "#.OOO#...O",
+          ),
+          Seq(
+            ".....#....",
+            "....#...O#",
+            ".....##...",
+            "..O#......",
+            ".....OOO#.",
+            ".O#...O#.#",
+            "....O#...O",
+            ".......OOO",
+            "#...O###.O",
+            "#.OOO#...O",
+          ),
+        ))
+      )
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).map(part2) == Some(64))
+    ,
     test("real input: part1"):
       for
         platform <- readFile("inputs/Day14.txt")
         result = part1(platform)
-      yield assertTrue(result == 109654),
+      yield assertTrue(result == 109654)
+    ,
+    test("real input: part2"):
+      for
+        platform <- readFile("inputs/Day14.txt")
+        result = part2(platform)
+      yield assertTrue(result == 94876),
   )
   end spec
 
