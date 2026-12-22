@@ -1,1 +1,2 @@
 part1=56729630917616
+part2=bjm,hsw,nvr,skf,wkr,z07,z13,z18
