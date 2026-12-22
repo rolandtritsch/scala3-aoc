@@ -157,7 +157,71 @@ object Day24Test extends ZIOSpecDefault:
     ,
     test("part1 - real input"):
       readFile("inputs/Day24.txt")
-        .map(circuit => assertTrue(part1(circuit) == BigInt(56729630917616L))),
+        .map(circuit => assertTrue(part1(circuit) == BigInt(56729630917616L)))
+    ,
+    test("part2 - official example is not an adder"):
+      assertTrue(parse("sample", example).map(part2) == Right(None))
+    ,
+    test("part2 - three-bit adder with swapped intermediate wires"):
+      val gates = """x00 XOR y00 -> z00
+                    |x00 AND y00 -> c1
+                    |x01 XOR y01 -> a1
+                    |s1 XOR c1 -> z01
+                    |s1 AND c1 -> b1
+                    |x01 AND y01 -> s1
+                    |a1 OR b1 -> c2
+                    |x02 XOR y02 -> s2
+                    |s2 XOR c2 -> z02
+                    |s2 AND c2 -> b2
+                    |x02 AND y02 -> a2
+                    |a2 OR b2 -> z03""".stripMargin
+      val input = "x00: 1\nx01: 0\nx02: 1\ny00: 0\ny01: 1\ny02: 1\n\n" + gates
+      assertTrue(
+        parse("sample", input).map(part2).map(_.map(_.map(_.name))) == Right(Some(Seq("a1", "s1")))
+      )
+    ,
+    test("part2 - three-bit adder with swapped output wire"):
+      val gates = """x00 XOR y00 -> c1
+                    |x00 AND y00 -> z00
+                    |x01 XOR y01 -> s1
+                    |s1 XOR c1 -> z01
+                    |s1 AND c1 -> b1
+                    |x01 AND y01 -> a1
+                    |a1 OR b1 -> c2
+                    |x02 XOR y02 -> s2
+                    |s2 XOR c2 -> z02
+                    |s2 AND c2 -> b2
+                    |x02 AND y02 -> a2
+                    |a2 OR b2 -> z03""".stripMargin
+      val input = "x00: 1\nx01: 0\nx02: 1\ny00: 0\ny01: 1\ny02: 1\n\n" + gates
+      assertTrue(
+        parse("sample", input).map(part2).map(_.map(_.map(_.name))) == Right(Some(Seq("c1", "z00")))
+      )
+    ,
+    test("part2 - correct adder needs no swaps"):
+      val gates = """x00 XOR y00 -> z00
+                    |x00 AND y00 -> c1
+                    |x01 XOR y01 -> s1
+                    |s1 XOR c1 -> z01
+                    |s1 AND c1 -> b1
+                    |x01 AND y01 -> a1
+                    |a1 OR b1 -> c2
+                    |x02 XOR y02 -> s2
+                    |s2 XOR c2 -> z02
+                    |s2 AND c2 -> b2
+                    |x02 AND y02 -> a2
+                    |a2 OR b2 -> z03""".stripMargin
+      val input = "x00: 1\nx01: 0\nx02: 1\ny00: 0\ny01: 1\ny02: 1\n\n" + gates
+      assertTrue(
+        parse("sample", input).map(part2).map(_.map(_.map(_.name))) == Right(Some(Seq.empty))
+      )
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day24.txt").map { circuit =>
+        assertTrue(
+          part2(circuit).map(_.map(_.name).mkString(",")) == Some("bjm,hsw,nvr,skf,wkr,z07,z13,z18")
+        )
+      },
   )
   end spec
 
