@@ -125,6 +125,11 @@ object Main extends ZIOAppDefault:
       )
       _ <- ZIO.logDebug(s"Day16 part1 result: $answerDay16")
       _ <- Console.printLine(s"Day16 - part1: $answerDay16").orDie
+      answerDay16Part2 <- ZIO.fromEither(
+        day16.part2(input16).toRight(AocError.ValidationError("Day16 has no open path"))
+      )
+      _ <- ZIO.logDebug(s"Day16 part2 result: $answerDay16Part2")
+      _ <- Console.printLine(s"Day16 - part2: $answerDay16Part2").orDie
     yield ()
 
   private val programFromDay17: ZIO[Any, AocError, Unit] =

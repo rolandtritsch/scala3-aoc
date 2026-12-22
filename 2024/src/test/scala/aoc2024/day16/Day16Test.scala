@@ -107,9 +107,24 @@ object Day16Test extends ZIOSpecDefault:
     test("part1 - must turn toward the end"):
       assertTrue(parse("sample", "#####\n###E#\n#S..#\n#####").map(part1) == Right(Some(1003)))
     ,
+    test("part2 - official first example"):
+      assertTrue(parse("sample", firstExample).map(part2) == Right(Some(45)))
+    ,
+    test("part2 - official second example"):
+      assertTrue(parse("sample", secondExample).map(part2) == Right(Some(64)))
+    ,
+    test("part2 - straight line"):
+      assertTrue(parse("sample", "#####\n#S.E#\n#####").map(part2) == Right(Some(3)))
+    ,
+    test("part2 - must turn toward the end"):
+      assertTrue(parse("sample", "#####\n###E#\n#S..#\n#####").map(part2) == Right(Some(4)))
+    ,
     test("readFile - real input"):
       readFile("inputs/Day16.txt")
         .map(maze => assertTrue(maze.width == 141, maze.height == 141, part1(maze) == Some(78428)))
+    ,
+    test("readFile - real input part2"):
+      readFile("inputs/Day16.txt").map(maze => assertTrue(part2(maze) == Some(463)))
     ,
     test("readFile - missing resource"):
       readFile("inputs/Day16-missing.txt").either.map(result =>
