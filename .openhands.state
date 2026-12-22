@@ -2999,8 +2999,14 @@
       "source": "compared",
       "status": "accepted",
       "verified_at": "2026-12-22T04:38:59Z"
+    },
+    "2024/25/2": {
+      "answer": "auto",
+      "source": "claimed",
+      "status": "accepted",
+      "verified_at": "2026-12-22T12:59:14Z"
     }
   },
   "schema": 1,
-  "updated_at": "2026-12-22T12:44:14Z"
+  "updated_at": "2026-12-22T12:59:14Z"
 }
