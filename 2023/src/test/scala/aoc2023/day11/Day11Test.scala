@@ -73,11 +73,23 @@ object Day11Test extends ZIOSpecDefault:
     test("part1 of two galaxies in one row counts the stretched gap"):
       assertTrue(parsed("#.#").map(part1) == Some(3L))
     ,
+    test("shortestPathSum matches the official example expansion factors"):
+      assertTrue(parsed(example).exists(universe =>
+        shortestPathSum(universe, factor = 10L) == 1030L &&
+          shortestPathSum(universe, factor = 100L) == 8410L
+      ))
+    ,
     test("real input: part1"):
       for
         universe <- readFile("inputs/Day11.txt")
         result = part1(universe)
-      yield assertTrue(result == 9418609L),
+      yield assertTrue(result == 9418609L)
+    ,
+    test("real input: part2"):
+      for
+        universe <- readFile("inputs/Day11.txt")
+        result = part2(universe)
+      yield assertTrue(result == 593821230983L),
   )
   end spec
 
