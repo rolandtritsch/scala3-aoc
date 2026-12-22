@@ -40,7 +40,14 @@ object Day11Test extends ZIOSpecDefault:
       readFile("inputs/Day11.txt").map(stones => assertTrue(stones.values.size == 8))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day11.txt").map(stones => assertTrue(part1(stones) == 193269)),
+      readFile("inputs/Day11.txt").map(stones => assertTrue(part1(stones) == 193269))
+    ,
+    test("countAfterBlinks - example after twenty-five blinks"):
+      assertTrue(parse("sample", example).map(s => countAfterBlinks(s, 25)) == Right(BigInt(55312)))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day11.txt")
+        .map(stones => assertTrue(part2(stones) == BigInt("228449040027793"))),
   )
   end spec
 
