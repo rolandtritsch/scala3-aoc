@@ -153,7 +153,13 @@ object Day13Test extends ZIOSpecDefault:
       readFile("inputs/Day13.txt").map(machines => assertTrue(machines.values.length == 320))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day13.txt").map(machines => assertTrue(part1(machines) == 34393)),
+      readFile("inputs/Day13.txt").map(machines => assertTrue(part1(machines) == 34393))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(875318608908L))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day13.txt").map(machines => assertTrue(part2(machines) == 83551068361379L)),
   )
   end spec
 
