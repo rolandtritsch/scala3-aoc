@@ -20,6 +20,17 @@ object Day08Test extends ZIOSpecDefault:
                                           |BBB = (AAA, ZZZ)
                                           |ZZZ = (ZZZ, ZZZ)""".stripMargin
 
+  private val ghostExample: String = """LR
+
+                                       |11A = (11B, XXX)
+                                       |11B = (XXX, 11Z)
+                                       |11Z = (11B, XXX)
+                                       |22A = (22B, XXX)
+                                       |22B = (22C, 22C)
+                                       |22C = (22Z, 22Z)
+                                       |22Z = (22B, 22B)
+                                       |XXX = (XXX, XXX)""".stripMargin
+
   private def parsed(input: String): Option[Wasteland] = parse("test", input).toOption
 
   def spec: Spec[Any, Any] = suite("Day08")(
@@ -46,7 +57,10 @@ object Day08Test extends ZIOSpecDefault:
       assertTrue(parse("test", "RL\nAAA = (BBB, BBB").isLeft)
     ,
     test("parse rejects an invalid node label"):
-      assertTrue(parse("test", "RL\nAA1 = (BBB, BBB)\nBBB = (AAA, AAA)").isLeft)
+      assertTrue(parse("test", "RL\nAA- = (BBB, BBB)\nBBB = (AAA, AAA)").isLeft)
+    ,
+    test("parse accepts digits in node labels"):
+      assertTrue(parse("test", ghostExample).isRight)
     ,
     test("parse rejects duplicate route definitions"):
       assertTrue(parse("test", "RL\nAAA = (BBB, BBB)\nAAA = (BBB, BBB)\nBBB = (BBB, BBB)").isLeft)
@@ -74,11 +88,45 @@ object Day08Test extends ZIOSpecDefault:
     test("part1 matches the official six-step example"):
       assertTrue(parsed(exampleSixSteps).flatMap(part1) == Some(6))
     ,
+    test("part2 returns None for empty instructions"):
+      assertTrue(part2(Wasteland(Seq.empty, Map.empty)) == None)
+    ,
+    test("part2 returns None when no node ends with A"):
+      assertTrue(parsed("RL\nZZZ = (ZZZ, ZZZ)").flatMap(part2) == None)
+    ,
+    test("part2 returns None when a ghost never reaches a Z node"):
+      val input = """R
+                    |
+                    |11A = (11B, 11B)
+                    |11B = (11A, 11A)""".stripMargin
+      assertTrue(parsed(input).flatMap(part2) == None)
+    ,
+    test("part2 matches the official six-step ghost example"):
+      assertTrue(parsed(ghostExample).flatMap(part2) == Some(6))
+    ,
+    test("part2 finds the least common multiple of the ghost arrivals"):
+      val input = """L
+                    |
+                    |A2A = (A2B, A2B)
+                    |A2B = (A2Z, A2Z)
+                    |A2Z = (A2B, A2B)
+                    |B3A = (B3B, B3B)
+                    |B3B = (B3C, B3C)
+                    |B3C = (B3Z, B3Z)
+                    |B3Z = (B3B, B3B)""".stripMargin
+      assertTrue(parsed(input).flatMap(part2) == Some(6))
+    ,
     test("real input: part1"):
       for
         wasteland <- readFile("inputs/Day08.txt")
         result = part1(wasteland)
-      yield assertTrue(result == Some(14893)),
+      yield assertTrue(result == Some(14893))
+    ,
+    test("real input: part2"):
+      for
+        wasteland <- readFile("inputs/Day08.txt")
+        result = part2(wasteland)
+      yield assertTrue(result == Some(10241191004509L)),
   )
   end spec
 
