@@ -110,7 +110,16 @@ object Day07Test extends ZIOSpecDefault:
       assertTrue(parse("sample", example).map(part1) == Right(21L))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day07.txt").map(manifold => assertTrue(part1(manifold) == 1605L)),
+      readFile("inputs/Day07.txt").map(manifold => assertTrue(part1(manifold) == 1605L))
+    ,
+    test("part2 - tiny manifold with start at edge"):
+      assertTrue(parse("sample", "S..\n...\n.^.").map(part2) == Right(1L))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(40L))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day07.txt").map(manifold => assertTrue(part2(manifold) == 29893386035180L)),
   )
   end spec
 
