@@ -114,7 +114,23 @@ object Day07Test extends ZIOSpecDefault:
       assertTrue(parse("sample", "83: 17 5").map(part1) == Right(0L))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day07.txt").map(equations => assertTrue(part1(equations) == 28730327770375L)),
+      readFile("inputs/Day07.txt").map(equations => assertTrue(part1(equations) == 28730327770375L))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(11387L))
+    ,
+    test("part2 - single concatenation"):
+      assertTrue(parse("sample", "156: 15 6").map(part2) == Right(156L))
+    ,
+    test("part2 - concatenation followed by addition"):
+      assertTrue(parse("sample", "192: 17 8 14").map(part2) == Right(192L))
+    ,
+    test("part2 - single unsatisfiable equation"):
+      assertTrue(parse("sample", "83: 17 5").map(part2) == Right(0L))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day07.txt")
+        .map(equations => assertTrue(part2(equations) == 424977609625985L)),
   )
   end spec
 
