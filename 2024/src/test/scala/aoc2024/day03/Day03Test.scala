@@ -58,7 +58,13 @@ object Day03Test extends ZIOSpecDefault:
       readFile("inputs/Day03.txt").map(memory => assertTrue(memory.instructions.nonEmpty))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day03.txt").map(memory => assertTrue(part1(memory) == 187833789)),
+      readFile("inputs/Day03.txt").map(memory => assertTrue(part1(memory) == 187833789))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example2).map(part2) == Right(48))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day03.txt").map(memory => assertTrue(part2(memory) == 94455185)),
   )
   end spec
 
