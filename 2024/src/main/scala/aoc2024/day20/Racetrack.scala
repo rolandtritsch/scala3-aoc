@@ -5,6 +5,9 @@ import aoc2024.util.AocError
 /** Validated Day20 racetrack: the grid plus its unique start and end positions. */
 final case class Racetrack(cells: Seq[Seq[Cell]], start: Position, end: Position)
 
+/** Minimum time saving, in picoseconds, that a counted cheat must achieve. */
+val minimumSaving = 100
+
 /** Whether `position` lies inside the grid on a track cell. */
 def isTrack(racetrack: Racetrack, position: Position): Boolean = racetrack.cells.lift(position.row)
   .flatMap(_.lift(position.col)).contains(Cell.Track)

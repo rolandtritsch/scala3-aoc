@@ -1,8 +1,5 @@
 package aoc2024.day20
 
-/** Minimum time saving, in picoseconds, that a counted cheat must achieve. */
-private val minimumSaving = 100
-
 /** The row and column offsets reachable by one cheat of at most two picoseconds. */
 private val cheatOffsets: Seq[(Int, Int)] =
   for
