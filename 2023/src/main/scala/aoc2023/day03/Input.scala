@@ -47,12 +47,17 @@ private def buildSchematic(filename: String, lines: Seq[String]): Either[AocErro
   numbersEither.map { numbers =>
     val symbols = lines.zipWithIndex.flatMap { (line, row) =>
       line.zipWithIndex.collect {
-        case (char, col) if !char.isDigit && char != '.' => Position(row, col)
+        case (char, col) if !char.isDigit && char != '.' =>
+          SymbolCell(symbolKind(char), Position(row, col))
       }
     }
     Schematic(numbers, symbols)
   }
 end buildSchematic
+
+/** Translate one symbol character into the domain value the puzzle distinguishes. */
+private def symbolKind(char: Char): SymbolKind =
+  if char == '*' then SymbolKind.Gear else SymbolKind.Other
 
 /** Extract every maximal digit run on one row, keeping each digit's positions. */
 private def parseRow(

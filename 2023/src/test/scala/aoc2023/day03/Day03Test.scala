@@ -22,12 +22,12 @@ object Day03Test extends ZIOSpecDefault:
       assertTrue(
         parsed.map(_.numbers.size) == Right(10),
         parsed.map(_.symbols) == Right(Seq(
-          Position(1, 3),
-          Position(3, 6),
-          Position(4, 3),
-          Position(5, 5),
-          Position(8, 3),
-          Position(8, 5),
+          SymbolCell(SymbolKind.Gear, Position(1, 3)),
+          SymbolCell(SymbolKind.Other, Position(3, 6)),
+          SymbolCell(SymbolKind.Gear, Position(4, 3)),
+          SymbolCell(SymbolKind.Other, Position(5, 5)),
+          SymbolCell(SymbolKind.Other, Position(8, 3)),
+          SymbolCell(SymbolKind.Gear, Position(8, 5)),
         )),
         parsed.map(_.numbers.head) ==
           Right(EngineNumber(467, Seq(Position(0, 0), Position(0, 1), Position(0, 2)))),
@@ -87,7 +87,28 @@ object Day03Test extends ZIOSpecDefault:
       )
     ,
     test("part1 - shared symbol"):
-      assertTrue(parse("sample", "12*34").map(part1) == Right(46)),
+      assertTrue(parse("sample", "12*34").map(part1) == Right(46))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(467835))
+    ,
+    test("part2 - one adjacent number is not a gear"):
+      assertTrue(parse("sample", "12*..").map(part2) == Right(0))
+    ,
+    test("part2 - two adjacent numbers"):
+      assertTrue(parse("sample", "12*34").map(part2) == Right(408))
+    ,
+    test("part2 - three adjacent numbers is not a gear"):
+      assertTrue(parse("sample", "1.2\n.*.\n..3").map(part2) == Right(0))
+    ,
+    test("part2 - multi-cell number counts once"):
+      assertTrue(parse("sample", "12\n*.").map(part2) == Right(0))
+    ,
+    test("part2 - non-gear symbol ignored"):
+      assertTrue(parse("sample", "12#34").map(part2) == Right(0))
+    ,
+    test("part2 - each gear is summed independently"):
+      assertTrue(parse("sample", "12*34*56").map(part2) == Right(2312)),
   )
   end spec
 
