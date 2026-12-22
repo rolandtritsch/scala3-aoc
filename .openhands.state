@@ -3072,6 +3072,12 @@
       "status": "accepted",
       "verified_at": "2026-12-22T15:08:31Z"
     },
+    "2025/06/2": {
+      "answer": "11494432585168",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-22T17:47:47Z"
+    },
     "2025/07/1": {
       "answer": "1605",
       "source": "compared",
@@ -3110,5 +3116,5 @@
     }
   },
   "schema": 1,
-  "updated_at": "2026-12-22T17:41:46Z"
+  "updated_at": "2026-12-22T17:47:47Z"
 }
