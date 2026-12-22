@@ -68,9 +68,23 @@ object Day21Test extends ZIOSpecDefault:
     test("part1 - single code 980A"):
       assertTrue(parse("sample", "980A").map(part1) == Right(60L * 980L))
     ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(154115708116294L))
+    ,
+    test("part2 - single code leading zero"):
+      assertTrue(parse("sample", "029A").map(part2) == Right(82050061710L * 29L))
+    ,
+    test("part2 - single code 980A"):
+      assertTrue(parse("sample", "980A").map(part2) == Right(72242026390L * 980L))
+    ,
     test("readFile - real input"):
-      readFile("inputs/Day21.txt")
-        .map(codes => assertTrue(codes.codes.length == 5, part1(codes) == 215374L))
+      readFile("inputs/Day21.txt").map(codes =>
+        assertTrue(
+          codes.codes.length == 5,
+          part1(codes) == 215374L,
+          part2(codes) == 260586897262600L,
+        )
+      )
     ,
     test("readFile - missing resource"):
       readFile("inputs/Day21-missing.txt").either.map(result =>
