@@ -82,12 +82,26 @@ object Day06Test extends ZIOSpecDefault:
     test("part1 - exits immediately from a one-cell map"):
       assertTrue(parse("sample", "v").map(part1) == Right(1))
     ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(6))
+    ,
+    test("part2 - a lone guard exiting can never be trapped"):
+      assertTrue(parse("sample", "^").map(part2) == Right(0))
+    ,
+    test("part2 - blocking the only escape path closes a square loop"):
+      val loopMap = ".#..\n.<.#\n#...\n..#."
+      assertTrue(
+        parse("sample", loopMap).map(part1) == Right(2),
+        parse("sample", loopMap).map(part2) == Right(1),
+      )
+    ,
     test("readFile - real input"):
       readFile("inputs/Day06.txt").map(lab =>
         assertTrue(
           lab.cells.length == 130,
           lab.cells.headOption.map(_.length) == Some(130),
           part1(lab) == 5531,
+          part2(lab) == 2165,
         )
       )
     ,
