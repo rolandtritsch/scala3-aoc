@@ -2760,6 +2760,12 @@
       "status": "accepted",
       "verified_at": "2026-12-22T07:31:23Z"
     },
+    "2024/07/2": {
+      "answer": "424977609625985",
+      "source": "compared",
+      "status": "accepted",
+      "verified_at": "2026-12-22T09:47:35Z"
+    },
     "2024/08/1": {
       "answer": "228",
       "source": "compared",
@@ -2894,5 +2900,5 @@
     }
   },
   "schema": 1,
-  "updated_at": "2026-12-22T09:37:44Z"
+  "updated_at": "2026-12-22T09:47:35Z"
 }
