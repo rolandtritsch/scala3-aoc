@@ -77,7 +77,13 @@ object Day02Test extends ZIOSpecDefault:
       assertTrue(parse("sample", example).map(part1) == Right(1227775554L))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day02.txt").map(ranges => assertTrue(part1(ranges) == 44487518055L)),
+      readFile("inputs/Day02.txt").map(ranges => assertTrue(part1(ranges) == 44487518055L))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(4174379265L))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day02.txt").map(ranges => assertTrue(part2(ranges) == 53481866137L)),
   )
   end spec
 
