@@ -208,6 +208,11 @@ object Main extends ZIOAppDefault:
       answerDay20 = day20.part1(input20)
       _ <- ZIO.logDebug(s"Day20 part1 result: $answerDay20")
       _ <- Console.printLine(s"Day20 - part1: $answerDay20").orDie
+      answerDay20Part2 <- ZIO.fromEither(
+        day20.part2(input20).toRight(AocError.ValidationError("Day20 never pulses rx low"))
+      ).tapError(e => ZIO.logError(s"Day20 part2 failed: $e"))
+      _ <- ZIO.logDebug(s"Day20 part2 result: $answerDay20Part2")
+      _ <- Console.printLine(s"Day20 - part2: $answerDay20Part2").orDie
       input21 <- day21.readFile("inputs/Day21.txt")
         .tapError(e => ZIO.logError(s"Day21 input failed: $e"))
       _ <- ZIO.logDebug(s"Day21 input: $input21")
