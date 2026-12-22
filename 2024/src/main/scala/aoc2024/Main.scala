@@ -6,8 +6,8 @@ import zio.*
 object Main extends ZIOAppDefault:
 
   // A single for-comprehension over every day overflows the Scala 3.10.1 compiler's
-  // recursion limit during erasure, so the days are split into two sequenced programs.
-  private val programUpToDay16: ZIO[Any, AocError, Unit] =
+  // recursion limit during erasure, so the days are split into three sequenced programs.
+  private val programUpToDay07: ZIO[Any, AocError, Unit] =
     for
       input1 <- day01.readFile("inputs/Day01.txt")
         .tapError(e => ZIO.logError(s"Day01 input failed: $e"))
@@ -63,6 +63,10 @@ object Main extends ZIOAppDefault:
       answerDay7Part2 = day07.part2(input7)
       _ <- ZIO.logDebug(s"Day07 part2 result: $answerDay7Part2")
       _ <- Console.printLine(s"Day07 - part2: $answerDay7Part2").orDie
+    yield ()
+
+  private val programFromDay08ToDay16: ZIO[Any, AocError, Unit] =
+    for
       input8 <- day08.readFile("inputs/Day08.txt")
         .tapError(e => ZIO.logError(s"Day08 input failed: $e"))
       _ <- ZIO.logDebug(s"Day08 input: $input8")
@@ -111,6 +115,9 @@ object Main extends ZIOAppDefault:
       answerDay14 = day14.part1(input14)
       _ <- ZIO.logDebug(s"Day14 part1 result: $answerDay14")
       _ <- Console.printLine(s"Day14 - part1: $answerDay14").orDie
+      answerDay14Part2 = day14.part2(input14)
+      _ <- ZIO.logDebug(s"Day14 part2 result: $answerDay14Part2")
+      _ <- Console.printLine(s"Day14 - part2: $answerDay14Part2").orDie
       input15 <- day15.readFile("inputs/Day15.txt")
         .tapError(e => ZIO.logError(s"Day15 input failed: $e"))
       _ <- ZIO.logDebug(s"Day15 input: $input15")
@@ -208,7 +215,8 @@ object Main extends ZIOAppDefault:
       _ <- Console.printLine(s"Day25 - part1: $answerDay25").orDie
     yield ()
 
-  private val program: ZIO[Any, AocError, Unit] = programUpToDay16 *> programFromDay17
+  private val program: ZIO[Any, AocError, Unit] = programUpToDay07 *> programFromDay08ToDay16 *>
+    programFromDay17
 
   def run: ZIO[Any, Any, Unit] = program.tapError(e => ZIO.logError(s"run failed: $e"))
 end Main
