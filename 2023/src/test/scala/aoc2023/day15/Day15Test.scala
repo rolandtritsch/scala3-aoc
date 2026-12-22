@@ -45,7 +45,23 @@ object Day15Test extends ZIOSpecDefault:
       for
         steps <- readFile("inputs/Day15.txt")
         result = part1(steps)
-      yield assertTrue(result == 504449),
+      yield assertTrue(result == 504449)
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).map(part2) == Some(145))
+    ,
+    test("part2 of an empty sequence is zero")(assertTrue(part2(Seq.empty) == 0)),
+    test("part2 replaces a lens in its existing slot"):
+      assertTrue(parsed("rn=1,cm=2,rn=9").map(part2) == Some(13))
+    ,
+    test("part2 closes the slot gap after removing a lens"):
+      assertTrue(parsed("rn=1,cm=2,rn-").map(part2) == Some(2))
+    ,
+    test("real input: part2"):
+      for
+        steps <- readFile("inputs/Day15.txt")
+        result = part2(steps)
+      yield assertTrue(result == 262044),
   )
   end spec
 
