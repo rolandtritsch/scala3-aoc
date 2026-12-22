@@ -16,6 +16,8 @@ private[day15] def operationText(operation: Operation): String = operation match
   case Operation.Remove     => "-"
   case Operation.Set(value) => s"=$value"
 
+private[day15] def focalLengthValue(focalLength: FocalLength): Int = focalLength
+
 /** Parse a single focal-length digit, rejecting anything outside 1 to 9. */
 private[day15] def parseFocalLength(
     filename: String,
