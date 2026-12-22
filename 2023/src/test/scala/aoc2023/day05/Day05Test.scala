@@ -132,6 +132,26 @@ object Day05Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parsed(example).map(part1) == Some(35L))
     ,
+    test("seedRanges pairs the official example seeds"):
+      assertTrue(
+        seedRanges(Seq(79L, 14L, 55L, 13L)) == Right(Seq(ValueRange(79, 93), ValueRange(55, 68)))
+      )
+    ,
+    test("seedRanges rejects an odd seed count"):
+      assertTrue(seedRanges(Seq(1L, 2L, 3L)).isLeft)
+    ,
+    test("seedRanges rejects a range that overflows"):
+      assertTrue(seedRanges(Seq(1L, Long.MaxValue)).isLeft)
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).flatMap(part2(_).toOption) == Some(46L))
+    ,
+    test("real input: part2"):
+      for
+        almanac <- readFile("inputs/Day05.txt")
+        result = part2(almanac)
+      yield assertTrue(result == Right(23738616L))
+    ,
     test("real input: part1"):
       for
         almanac <- readFile("inputs/Day05.txt")
