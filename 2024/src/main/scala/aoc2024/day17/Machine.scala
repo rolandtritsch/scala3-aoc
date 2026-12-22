@@ -133,7 +133,7 @@ private def decodeProgram(
                 .ParseError(filename, s"line $lineNumber: incomplete instruction at index $index")
             )
       }
-  }.map(Program.apply)
+  }.map(instructions => Program(instructions, values))
 end decodeProgram
 
 /** Decode one opcode and operand, applying the combo and jump-boundary rules. */

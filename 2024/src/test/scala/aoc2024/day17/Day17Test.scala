@@ -257,6 +257,44 @@ object Day17Test extends ZIOSpecDefault:
         )
       )
     ,
+    test("part2 - official example"):
+      val input = """Register A: 2024
+                    |Register B: 0
+                    |Register C: 0
+                    |
+                    |Program: 0,3,5,4,3,0""".stripMargin
+      val parsed = parse("sample", input)
+      val reproduces = parsed.exists { machine =>
+        val candidate = machine.copy(registers = machine.registers.copy(a = 117440L))
+        part1(candidate) == "0,3,5,4,3,0"
+      }
+      assertTrue(parsed.map(part2) == Right(Some(117440L)), reproduces)
+    ,
+    test("part2 - program with no reproducing register A value"):
+      val input = """Register A: 9
+                    |Register B: 0
+                    |Register C: 0
+                    |
+                    |Program: 5,1""".stripMargin
+      assertTrue(
+        parse("sample", input).map(part1) == Right("1"),
+        parse("sample", input).map(part2) == Right(None),
+      )
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day17.txt").map { machine =>
+        val candidate = part2(machine)
+        val reproduces = candidate.exists { registerA =>
+          part1(machine.copy(registers = machine.registers.copy(a = registerA))) ==
+            machine.program.values.mkString(",")
+        }
+        assertTrue(
+          candidate == Some(202991746427434L),
+          reproduces,
+          machine.program.values.mkString(",") == "2,4,1,1,7,5,4,4,1,4,0,3,5,5,3,0",
+        )
+      }
+    ,
     test("readFile - missing resource"):
       readFile("inputs/Day17-missing.txt").either.map(result =>
         assertTrue(result.left.exists {
