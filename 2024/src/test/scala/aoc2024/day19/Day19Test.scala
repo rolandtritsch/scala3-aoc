@@ -87,7 +87,20 @@ object Day19Test extends ZIOSpecDefault:
       assertTrue(parse("sample", "r, b\n\nrrrb\nrrrw").map(part1) == Right(1))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day19.txt").map(onsen => assertTrue(part1(onsen) == 278)),
+      readFile("inputs/Day19.txt").map(onsen => assertTrue(part1(onsen) == 278))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(BigInt(16)))
+    ,
+    test("part2 - multiple arrangements of one design"):
+      assertTrue(parse("sample", "r, rr, rrr\n\nrrrrr").map(part2) == Right(BigInt(13)))
+    ,
+    test("part2 - impossible designs contribute zero"):
+      assertTrue(parse("sample", "r, b\n\nrrrb\nrrrw").map(part2) == Right(BigInt(1)))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day19.txt")
+        .map(onsen => assertTrue(part2(onsen) == BigInt(569808947758890L))),
   )
   end spec
 
