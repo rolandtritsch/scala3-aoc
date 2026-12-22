@@ -66,7 +66,16 @@ object Day04Test extends ZIOSpecDefault:
       assertTrue(parse("sample", example).map(part1) == Right(13L))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day04.txt").map(diagram => assertTrue(part1(diagram) == 1356L)),
+      readFile("inputs/Day04.txt").map(diagram => assertTrue(part1(diagram) == 1356L))
+    ,
+    test("part2 - full block removes every roll"):
+      assertTrue(part2(fullBlock) == 9L)
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(43L))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day04.txt").map(diagram => assertTrue(part2(diagram) == 8713L)),
   )
   end spec
 
