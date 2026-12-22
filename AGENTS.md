@@ -24,6 +24,13 @@
   coverage is a silent gap (this happened once already: `2019/` existed for
   a while with an accepted day before anyone noticed it was missing from
   the matrix). Keep the matrix in ascending year order.
+- **Short years**: the 2025 event ran December 1st-12th, so its calendar
+  has days 1-12 only and days 13-25 return 404. Day 12 part 1 is that
+  year's final puzzle, and day 12 part 2 is the year-completion form (POST
+  `12/answer` with `level=2`/`answer=0`, the same role day 25 part 2 plays
+  in a 25-day year). The `.openhands.state` year-completion key
+  (`YYYY/25/2`, which `aoc-workflow`'s `claim_next_part.py` looks for) has
+  no 2025 counterpart, so a 2025 sweep has to stop at day 12.
 
 ## Company execution
 
