@@ -58,30 +58,67 @@ object Day17Test extends ZIOSpecDefault:
       val heatMap = parsed(example)
       assertTrue(heatMap.exists(map =>
         val straight = Crucible(Position(1, 4), Direction.Down, 2)
-        nextCrucibles(map, straight).map { case (next, _) => next.heading } ==
+        nextCrucibles(map, standardRules, straight).map { case (next, _) => next.heading } ==
           Seq(Direction.Down, Direction.Right, Direction.Left) &&
-          nextCrucibles(map, Crucible(Position(3, 4), Direction.Down, 3)).map { case (next, _) =>
-            next.heading
+          nextCrucibles(map, standardRules, Crucible(Position(3, 4), Direction.Down, 3)).map {
+            case (next, _) => next.heading
           } == Seq(Direction.Right, Direction.Left)
       ))
     ,
     test("a crucible cannot leave the map"):
       val heatMap = parsed(example)
       assertTrue(heatMap.exists(map =>
-        nextCrucibles(map, Crucible(Position(0, 0), Direction.Up, 1)).map { case (next, _) =>
-          next.position
-        } == Seq(Position(0, 1)) && nextCrucibles(map, Crucible(Position(0, 4), Direction.Left, 1))
-          .exists { case (next, _) => next.position == Position(0, 3) }
+        nextCrucibles(map, standardRules, Crucible(Position(0, 0), Direction.Up, 1))
+          .map { case (next, _) => next.position } == Seq(Position(0, 1)) &&
+          nextCrucibles(map, standardRules, Crucible(Position(0, 4), Direction.Left, 1)).exists {
+            case (next, _) => next.position == Position(0, 3)
+          }
       ))
     ,
     test("part1 matches the official example"):
       assertTrue(parsed(example).flatMap(part1) == Some(102))
     ,
+    test("an ultra crucible must run four blocks straight before turning"):
+      val heatMap = parsed(example)
+      assertTrue(heatMap.exists(map =>
+        nextCrucibles(map, ultraCrucibleRules, Crucible(Position(4, 4), Direction.Right, 1))
+          .map { case (next, _) => next.heading } == Seq(Direction.Right) &&
+          nextCrucibles(map, ultraCrucibleRules, Crucible(Position(4, 4), Direction.Right, 3))
+            .map { case (next, _) => next.heading } == Seq(Direction.Right) &&
+          nextCrucibles(map, ultraCrucibleRules, Crucible(Position(4, 4), Direction.Right, 4)).map {
+            case (next, _) => next.heading
+          } == Seq(Direction.Right, Direction.Up, Direction.Down)
+      ))
+    ,
+    test("an ultra crucible may not run eleven blocks straight"):
+      val heatMap = parsed(example)
+      assertTrue(heatMap.exists(map =>
+        nextCrucibles(map, ultraCrucibleRules, Crucible(Position(4, 4), Direction.Right, 10))
+          .map { case (next, _) => next.heading } == Seq(Direction.Up, Direction.Down)
+      ))
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).flatMap(part2) == Some(94))
+    ,
+    test("part2 matches the second official example"):
+      val secondExample = """111111111111
+                            |999999999991
+                            |999999999991
+                            |999999999991
+                            |999999999991""".stripMargin
+      assertTrue(parsed(secondExample).flatMap(part2) == Some(71))
+    ,
     test("real input: part1"):
       for
         heatMap <- readFile("inputs/Day17.txt")
         result = part1(heatMap)
-      yield assertTrue(result == Some(1023)),
+      yield assertTrue(result == Some(1023))
+    ,
+    test("real input: part2"):
+      for
+        heatMap <- readFile("inputs/Day17.txt")
+        result = part2(heatMap)
+      yield assertTrue(result == Some(1165)),
   )
   end spec
 

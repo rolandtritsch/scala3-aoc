@@ -1,24 +1,30 @@
 package aoc2023.day17
 
-/** The longest run of blocks a crucible may travel in one heading before it must turn. */
-val maxStraightSteps: Int = 3
-
 /** The allowed next crucibles from a crucible, each paired with the heat loss of its block. */
-def nextCrucibles(heatMap: HeatMap, crucible: Crucible): Seq[(Crucible, Int)] =
-  candidateHeadings(crucible).flatMap { heading =>
-    val straight = heading == crucible.heading
-    val steps = if straight then crucible.straightSteps + 1 else 1
-    val next = Crucible(step(crucible.position, heading), heading, steps)
-    if contains(heatMap, next.position) then
-      lossAt(heatMap, next.position).toSeq.map(loss => (next, loss))
-    else Seq.empty
-  }
+def nextCrucibles(
+    heatMap: HeatMap,
+    rules: CrucibleRules,
+    crucible: Crucible,
+): Seq[(Crucible, Int)] = candidateHeadings(rules, crucible).flatMap { heading =>
+  val straight = heading == crucible.heading
+  val steps = if straight then crucible.straightSteps + 1 else 1
+  val next = Crucible(step(crucible.position, heading), heading, steps)
+  if contains(heatMap, next.position) then
+    lossAt(heatMap, next.position).toSeq.map(loss => (next, loss))
+  else Seq.empty
+}
 end nextCrucibles
 
 /** Headings reachable in one move: straight while the run permits it, plus both quarter turns. */
-private def candidateHeadings(crucible: Crucible): Seq[Direction] =
-  val straight = Option.when(crucible.straightSteps < maxStraightSteps)(crucible.heading).toSeq
-  straight ++ Seq(turnLeft(crucible.heading), turnRight(crucible.heading))
+private def candidateHeadings(rules: CrucibleRules, crucible: Crucible): Seq[Direction] =
+  val straight =
+    if crucible.straightSteps < rules.maxStraightSteps then Seq(crucible.heading) else Seq.empty
+  val turns =
+    if crucible.straightSteps >= rules.minStraightSteps then
+      Seq(turnLeft(crucible.heading), turnRight(crucible.heading))
+    else Seq.empty
+  straight ++ turns
+end candidateHeadings
 
 /** The crucibles that can be entered directly from the top-left starting block. */
 def startingCrucibles(heatMap: HeatMap): Seq[Crucible] = allDirections
