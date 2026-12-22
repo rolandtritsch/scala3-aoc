@@ -61,6 +61,14 @@ object Main extends ZIOAppDefault:
       answerDay15 = day15.part1(input15)
       _ <- ZIO.logDebug(s"Day15 part1 result: $answerDay15")
       _ <- Console.printLine(s"Day15 - part1: $answerDay15").orDie
+      input16 <- day16.readFile("inputs/Day16.txt")
+        .tapError(e => ZIO.logError(s"Day16 input failed: $e"))
+      _ <- ZIO.logDebug(s"Day16 input: $input16")
+      answerDay16 <- ZIO.fromEither(
+        day16.part1(input16).toRight(AocError.ValidationError("Day16 has no open path"))
+      )
+      _ <- ZIO.logDebug(s"Day16 part1 result: $answerDay16")
+      _ <- Console.printLine(s"Day16 - part1: $answerDay16").orDie
       input19 <- day19.readFile("inputs/Day19.txt")
         .tapError(e => ZIO.logError(s"Day19 input failed: $e"))
       _ <- ZIO.logDebug(s"Day19 input: $input19")
