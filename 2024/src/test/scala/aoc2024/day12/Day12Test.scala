@@ -27,6 +27,19 @@ object Day12Test extends ZIOSpecDefault:
                            |MIIISIJEEE
                            |MMMISSJEEE""".stripMargin
 
+  private val example4 = """EEEEE
+                           |EXXXX
+                           |EEEEE
+                           |EXXXX
+                           |EEEEE""".stripMargin
+
+  private val example5 = """AAAAAA
+                           |AAABBA
+                           |AAABBA
+                           |ABBAAA
+                           |ABBAAA
+                           |AAAAAA""".stripMargin
+
   def spec: Spec[Any, Any] = suite("Day12")(
     test("parse - example map"):
       val parsed = parse("sample", example1)
@@ -83,6 +96,28 @@ object Day12Test extends ZIOSpecDefault:
     test("part1 - official larger example"):
       assertTrue(parse("sample", example3).map(part1) == Right(1930L))
     ,
+    test("sides - example map"):
+      assertTrue(
+        parse("sample", example1)
+          .map(map => regions(map).map(region => (region.plant, sides(map, region)))) ==
+          Right(Seq(('A', 4), ('B', 4), ('C', 8), ('D', 4), ('E', 4)))
+      )
+    ,
+    test("part2 - official first example"):
+      assertTrue(parse("sample", example1).map(part2) == Right(80L))
+    ,
+    test("part2 - official second example"):
+      assertTrue(parse("sample", example2).map(part2) == Right(436L))
+    ,
+    test("part2 - official E-shaped example"):
+      assertTrue(parse("sample", example4).map(part2) == Right(236L))
+    ,
+    test("part2 - official nested example"):
+      assertTrue(parse("sample", example5).map(part2) == Right(368L))
+    ,
+    test("part2 - official larger example"):
+      assertTrue(parse("sample", example3).map(part2) == Right(1206L))
+    ,
     test("readFile - real input"):
       readFile("inputs/Day12.txt")
         .map(map => assertTrue(map.plots.length == 140, map.plots.forall(_.length == 140)))
@@ -96,7 +131,10 @@ object Day12Test extends ZIOSpecDefault:
       )
     ,
     test("part1 - real input"):
-      readFile("inputs/Day12.txt").map(map => assertTrue(part1(map) == 1483212L)),
+      readFile("inputs/Day12.txt").map(map => assertTrue(part1(map) == 1483212L))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day12.txt").map(map => assertTrue(part2(map) == 897062L)),
   )
   end spec
 
