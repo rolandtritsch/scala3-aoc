@@ -70,7 +70,16 @@ object Day10Test extends ZIOSpecDefault:
       assertTrue(parse("sample", singleTrailhead).map(part1) == Right(1))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day10.txt").map(map => assertTrue(part1(map) == 607)),
+      readFile("inputs/Day10.txt").map(map => assertTrue(part1(map) == 607))
+    ,
+    test("part2 - official larger example"):
+      assertTrue(parse("sample", example).map(part2) == Right(81))
+    ,
+    test("part2 - single trailhead"):
+      assertTrue(parse("sample", singleTrailhead).map(part2) == Right(16))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day10.txt").map(map => assertTrue(part2(map) == 1384)),
   )
   end spec
 
