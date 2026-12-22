@@ -60,11 +60,28 @@ object Day22Test extends ZIOSpecDefault:
     test("part1 sees a tall brick as the supporter of the brick resting on its top"):
       assertTrue(parse("test", "0,0,1~0,0,3\n0,0,4~1,0,4").toOption.map(part1) == Some(1))
     ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).map(part2) == Some(7))
+    ,
+    test("part2 counts no falling bricks for a single brick"):
+      assertTrue(parse("test", "0,0,1~0,0,1").toOption.map(part2) == Some(0))
+    ,
+    test("part2 cascades through a vertical stack"):
+      assertTrue(
+        parse("test", "0,0,1~0,0,1\n0,0,2~0,0,2\n0,0,3~0,0,3").toOption.map(part2) == Some(3)
+      )
+    ,
     test("real input: part1"):
       for
         bricks <- readFile("inputs/Day22.txt")
         result = part1(bricks)
-      yield assertTrue(result == 485),
+      yield assertTrue(result == 485)
+    ,
+    test("real input: part2"):
+      for
+        bricks <- readFile("inputs/Day22.txt")
+        result = part2(bricks)
+      yield assertTrue(result == 74594),
   )
   end spec
 
