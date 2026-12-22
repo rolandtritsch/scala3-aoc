@@ -24,7 +24,10 @@ private def parseLine(filename: String, lineNumber: Int, line: String): Either[A
         direction <- parseDirection(filename, lineNumber, directionToken)
         distance <- parseDistance(filename, lineNumber, distanceToken)
         color <- parseColour(filename, lineNumber, colourToken)
-      yield Step(direction, distance, color)
+        encoded <- Color.decode(color).toRight(
+          AocError.ParseError(filename, s"line $lineNumber: colour '$colourToken' encodes no dig")
+        )
+      yield Step(direction, distance, color, encoded)
     case _ => Left(
         AocError
           .ParseError(filename, s"line $lineNumber: expected '<direction> <distance> (<colour>)'")

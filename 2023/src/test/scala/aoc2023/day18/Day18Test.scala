@@ -85,14 +85,46 @@ object Day18Test extends ZIOSpecDefault:
     test("parse rejects an empty line"):
       assertTrue(parse("test", "R 6 (#70c710)\n\nU 2 (#7a21e3)").isLeft)
     ,
+    test("parse decodes each colour into its part2 dig"):
+      assertTrue(parsed(example).exists(
+        _.map(_.encoded) == Seq(
+          Dig(Direction.Right, 461937L),
+          Dig(Direction.Down, 56407L),
+          Dig(Direction.Right, 356671L),
+          Dig(Direction.Down, 863240L),
+          Dig(Direction.Right, 367720L),
+          Dig(Direction.Down, 266681L),
+          Dig(Direction.Left, 577262L),
+          Dig(Direction.Up, 829975L),
+          Dig(Direction.Left, 112010L),
+          Dig(Direction.Down, 829975L),
+          Dig(Direction.Left, 491645L),
+          Dig(Direction.Up, 686074L),
+          Dig(Direction.Left, 5411L),
+          Dig(Direction.Up, 500254L),
+        )
+      ))
+    ,
+    test("parse rejects a colour whose last hex digit is not a direction"):
+      assertTrue(parse("test", "R 6 (#70c71f)").isLeft)
+    ,
     test("part1 matches the official example"):
       assertTrue(parsed(example).map(part1) == Some(62L))
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).map(part2) == Some(952408144115L))
     ,
     test("real input: part1"):
       for
         steps <- readFile("inputs/Day18.txt")
         result = part1(steps)
-      yield assertTrue(result == 62365L),
+      yield assertTrue(result == 62365L)
+    ,
+    test("real input: part2"):
+      for
+        steps <- readFile("inputs/Day18.txt")
+        result = part2(steps)
+      yield assertTrue(result == 159485361249806L),
   )
   end spec
 
