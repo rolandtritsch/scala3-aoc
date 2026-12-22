@@ -93,8 +93,20 @@ object Day18Test extends ZIOSpecDefault:
     test("shortestPath - blocked corridor"):
       assertTrue(shortestPath(MemorySpace(2, Seq(Position(1, 0), Position(0, 1))), 2) == None)
     ,
+    test("part2 - official example"):
+      assertTrue(
+        parse("sample", example).map(bytes => part2(MemorySpace(7, bytes))) ==
+          Right(Some(Position(6, 1)))
+      )
+    ,
+    test("part2 - no blocking byte"):
+      assertTrue(part2(MemorySpace(2, Seq(Position(1, 0)))) == None)
+    ,
     test("part1 - real input"):
-      readFile("inputs/Day18.txt").map(space => assertTrue(part1(space) == Some(318))),
+      readFile("inputs/Day18.txt").map(space => assertTrue(part1(space) == Some(318)))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day18.txt").map(space => assertTrue(part2(space) == Some(Position(56, 29)))),
   )
   end spec
 
