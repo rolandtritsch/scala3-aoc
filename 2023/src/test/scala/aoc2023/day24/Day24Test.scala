@@ -73,11 +73,31 @@ object Day24Test extends ZIOSpecDefault:
           .map(part1(_, TestArea(0, 10))) == Some(1L)
       )
     ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).flatMap(part2) == Some(47L))
+    ,
+    test("part2 solves a small hailstones example"):
+      assertTrue(
+        parse("test", "2, 2, 2 @ 0, 0, 0\n3, 0, 1 @ 0, 1, 0\n1, 2, 0 @ 1, 0, 0").toOption
+          .flatMap(part2) == Some(6L)
+      )
+    ,
+    test("part2 returns none when the rock path is underdetermined"):
+      assertTrue(
+        parse("test", "2, 2, 2 @ 0, 0, 0\n3, 0, 1 @ 0, 1, 0").toOption.flatMap(part2) == None
+      )
+    ,
     test("real input: part1"):
       for
         hailstones <- readFile("inputs/Day24.txt")
         result = part1(hailstones, defaultTestArea)
-      yield assertTrue(result == 15262L),
+      yield assertTrue(result == 15262L)
+    ,
+    test("real input: part2"):
+      for
+        hailstones <- readFile("inputs/Day24.txt")
+        result = part2(hailstones)
+      yield assertTrue(result == Some(695832176624149L)),
   )
   end spec
 
