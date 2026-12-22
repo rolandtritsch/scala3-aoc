@@ -58,7 +58,22 @@ Distance:  9  40  200"""
       for
         races <- readFile("inputs/Day06.txt")
         result = part1(races)
-      yield assertTrue(result == 2269432L),
+      yield assertTrue(result == 2269432L)
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).flatMap(part2) == Some(71503L))
+    ,
+    test("part2 leaves a single race unchanged"):
+      assertTrue(part2(Seq(Race(7, 9))) == Some(4L))
+    ,
+    test("part2 rejects merged numbers that exceed a Long"):
+      assertTrue(part2(Seq(Race(Long.MaxValue, 1L), Race(1L, 1L))) == None)
+    ,
+    test("real input: part2"):
+      for
+        races <- readFile("inputs/Day06.txt")
+        result = part2(races)
+      yield assertTrue(result == Some(35865985L)),
   )
   end spec
 
