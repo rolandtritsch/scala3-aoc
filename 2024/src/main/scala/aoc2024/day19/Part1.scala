@@ -16,8 +16,3 @@ private def canMake(towels: Seq[Towel], stripes: Seq[Stripe]): Boolean =
     }
   reachable(0)
 end canMake
-
-/** Whether `pattern` occurs in `stripes` starting at `start`. */
-private def matchesAt(stripes: Seq[Stripe], start: Int, pattern: Seq[Stripe]): Boolean =
-  start + pattern.length <= stripes.length &&
-    pattern.indices.forall(offset => stripes(start + offset) == pattern(offset))
