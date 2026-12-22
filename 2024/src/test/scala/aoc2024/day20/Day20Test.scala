@@ -97,12 +97,22 @@ object Day20Test extends ZIOSpecDefault:
     test("part1 - corridor above threshold"):
       assertTrue(parse("sample", corridor(52)).map(part1) == Right(2))
     ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(0))
+    ,
+    test("part2 - corridor below threshold"):
+      assertTrue(parse("sample", corridor(50)).map(part2) == Right(0))
+    ,
+    test("part2 - corridor at threshold"):
+      assertTrue(parse("sample", corridor(51)).map(part2) == Right(1))
+    ,
     test("readFile - real input"):
       readFile("inputs/Day20.txt").map(racetrack =>
         assertTrue(
           racetrack.cells.length == 141,
           racetrack.cells.headOption.map(_.length) == Some(141),
           part1(racetrack) == 1378,
+          part2(racetrack) == 975379,
         )
       )
     ,
