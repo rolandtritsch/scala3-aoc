@@ -177,7 +177,19 @@ object Day05Test extends ZIOSpecDefault:
       )
     ,
     test("part1 - real input"):
-      readFile("inputs/Day05.txt").map(queue => assertTrue(part1(queue) == 6949)),
+      readFile("inputs/Day05.txt").map(queue => assertTrue(part1(queue) == 6949))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(123))
+    ,
+    test("part2 - already ordered updates contribute nothing"):
+      assertTrue(parse("sample", "47|53\n\n47,53,1").map(part2) == Right(0))
+    ,
+    test("part2 - reorders a single rule"):
+      assertTrue(parse("sample", "2|1\n\n1,2,3").map(part2) == Right(1))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day05.txt").map(queue => assertTrue(part2(queue) == 4145)),
   )
   end spec
 
