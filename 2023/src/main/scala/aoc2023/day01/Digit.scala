@@ -27,5 +27,22 @@ private val digitByChar: Map[Char, Digit] = Map(
   '9' -> Digit.Nine,
 )
 
+/** Spelled-out digit words with their domain digits, in a stable order. */
+private val digitWords: Seq[(String, Digit)] = Seq(
+  "one" -> Digit.One,
+  "two" -> Digit.Two,
+  "three" -> Digit.Three,
+  "four" -> Digit.Four,
+  "five" -> Digit.Five,
+  "six" -> Digit.Six,
+  "seven" -> Digit.Seven,
+  "eight" -> Digit.Eight,
+  "nine" -> Digit.Nine,
+)
+
 /** Translate an ASCII digit character into its domain digit. */
 def digitFromChar(char: Char): Option[Digit] = digitByChar.get(char)
+
+/** The digit word starting at the given index of `text`, if any. */
+def digitWordAt(text: String, index: Int): Option[Digit] = digitWords
+  .collectFirst { case (word, digit) if text.startsWith(word, index) => digit }
