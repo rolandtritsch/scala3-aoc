@@ -16,6 +16,23 @@ object Day20Test extends ZIOSpecDefault:
                                    |%b -> con
                                    |&con -> output""".stripMargin
 
+  private val rxExample: String = """broadcaster -> a1, a2
+                                    |%a1 -> c1
+                                    |&c1 -> g
+                                    |%a2 -> b2
+                                    |%b2 -> c2
+                                    |&c2 -> g
+                                    |&g -> rx""".stripMargin
+
+  private val singleInputRxExample: String = """broadcaster -> a
+                                               |%a -> c
+                                               |&c -> g
+                                               |&g -> rx""".stripMargin
+
+  private val silentGateInputExample: String = """broadcaster -> sink
+                                                 |sink -> g
+                                                 |&g -> rx""".stripMargin
+
   private def parsed(input: String): Option[Network] = parse("test", input).toOption
 
   private def module(network: Network, name: String): Option[Module] = network.modules.get(name)
@@ -85,7 +102,31 @@ object Day20Test extends ZIOSpecDefault:
       assertTrue(parsed(example1).map(part1) == Some(32000000L))
     ,
     test("part1 matches the second official example"):
-      assertTrue(parsed(example2).map(part1) == Some(11687500L)),
+      assertTrue(parsed(example2).map(part1) == Some(11687500L))
+    ,
+    test("part2 matches the two-input rx example"):
+      assertTrue(parsed(rxExample).flatMap(part2) == Some(4L))
+    ,
+    test("part2 matches the single-input rx example"):
+      assertTrue(parsed(singleInputRxExample).flatMap(part2) == Some(2L))
+    ,
+    test("part2 returns None when no module feeds rx"):
+      assertTrue(parsed(example1).flatMap(part2).isEmpty && parsed(example2).flatMap(part2).isEmpty)
+    ,
+    test("part2 returns None when a gate input never sends a high pulse"):
+      assertTrue(parsed(silentGateInputExample).flatMap(part2).isEmpty)
+    ,
+    test("real input: part1"):
+      for
+        network <- readFile("inputs/Day20.txt")
+        result = part1(network)
+      yield assertTrue(result == 703315117L)
+    ,
+    test("real input: part2"):
+      for
+        network <- readFile("inputs/Day20.txt")
+        result = part2(network)
+      yield assertTrue(result == Some(230402300925361L)),
   )
   end spec
 

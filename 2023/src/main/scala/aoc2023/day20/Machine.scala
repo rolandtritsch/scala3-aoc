@@ -28,13 +28,42 @@ private def runQueue(
 ): SimulationState = queue.dequeueOption match
   case None                      => state
   case Some((record, remaining)) =>
-    val counted = record.pulse match
-      case Pulse.Low  => state.copy(lowCount = state.lowCount + 1)
-      case Pulse.High => state.copy(highCount = state.highCount + 1)
+    val counted = countPulse(state, record.pulse)
     val (nextState, outgoing) = react(network, counted, record)
     val nextQueue = outgoing.foldLeft(remaining)((pending, pulse) => pending.enqueue(pulse))
     runQueue(network, nextQueue, nextState)
 end runQueue
+
+/** Push the button once and return the state with every pulse delivered during the press, in order.
+  */
+def pressButtonDelivering(
+    network: Network,
+    state: SimulationState,
+): (SimulationState, Seq[PulseRecord]) =
+  val initialQueue = Queue(PulseRecord("button", "broadcaster", Pulse.Low))
+  runQueueRecording(network, initialQueue, state, List.empty)
+end pressButtonDelivering
+
+/** Process pending pulses, collecting each delivered pulse in reverse send order. */
+@tailrec
+private def runQueueRecording(
+    network: Network,
+    queue: Queue[PulseRecord],
+    state: SimulationState,
+    delivered: List[PulseRecord],
+): (SimulationState, Seq[PulseRecord]) = queue.dequeueOption match
+  case None                      => (state, delivered.reverse)
+  case Some((record, remaining)) =>
+    val counted = countPulse(state, record.pulse)
+    val (nextState, outgoing) = react(network, counted, record)
+    val nextQueue = outgoing.foldLeft(remaining)((pending, pulse) => pending.enqueue(pulse))
+    runQueueRecording(network, nextQueue, nextState, record :: delivered)
+end runQueueRecording
+
+/** Count one delivered pulse of the given level. */
+private def countPulse(state: SimulationState, pulse: Pulse): SimulationState = pulse match
+  case Pulse.Low  => state.copy(lowCount = state.lowCount + 1)
+  case Pulse.High => state.copy(highCount = state.highCount + 1)
 
 /** Apply one received pulse to its destination module and return its outgoing pulses. */
 private def react(
