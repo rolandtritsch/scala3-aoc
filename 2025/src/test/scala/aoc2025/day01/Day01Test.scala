@@ -72,7 +72,16 @@ object Day01Test extends ZIOSpecDefault:
       assertTrue(parse("sample", example).map(part1) == Right(3L))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day01.txt").map(rotations => assertTrue(part1(rotations) == 1129L)),
+      readFile("inputs/Day01.txt").map(rotations => assertTrue(part1(rotations) == 1129L))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(6L))
+    ,
+    test("part2 - multiple wraps"):
+      assertTrue(part2(Seq(Rotation(Direction.Right, 1000))) == 10L)
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day01.txt").map(rotations => assertTrue(part2(rotations) == 6638L)),
   )
   end spec
 
