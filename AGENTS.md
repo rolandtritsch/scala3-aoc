@@ -30,7 +30,14 @@
   `12/answer` with `level=2`/`answer=0`, the same role day 25 part 2 plays
   in a 25-day year). The `.openhands.state` year-completion key
   (`YYYY/25/2`, which `aoc-workflow`'s `claim_next_part.py` looks for) has
-  no 2025 counterpart, so a 2025 sweep has to stop at day 12.
+  no 2025 counterpart, so a 2025 sweep has to stop at day 12. Because
+  `claim_next_part.py`'s candidate list still includes days 13-25 for such
+  a year, a run that receives one of those nonexistent claims must delete
+  that claim branch and manually claim the lowest still-missing real part
+  by pushing a normal `aoc/claim/<year>/<day>/<part>` branch with the same
+  `claim: ...` commit shape (worker label
+  `manual-short-year-fallback-claim`), checking the remote branch list
+  first so two concurrent runs never claim the same real part.
 
 ## Company execution
 
