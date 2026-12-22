@@ -10,7 +10,7 @@ private val directionalButtons: Seq[DirectionalButton] = Seq(
 )
 
 /** Minimum top-keypad presses for each directional transition at one expansion depth. */
-type DirectionalCosts = Map[(DirectionalButton, DirectionalButton), Int]
+type DirectionalCosts = Map[(DirectionalButton, DirectionalButton), Long]
 
 /** Build the minimum-cost table after `level` directional expansions. */
 def directionalCosts(level: Int): DirectionalCosts =
@@ -20,7 +20,7 @@ def directionalCosts(level: Int): DirectionalCosts =
 private def levelZeroCosts(): DirectionalCosts = (for
   from <- directionalButtons
   to <- directionalButtons
-yield (from, to) -> directionalMoves(from, to).map(_.length).min).toMap
+yield (from, to) -> directionalMoves(from, to).map(_.length.toLong).min).toMap
 
 /** Expand directional transitions one more keypad, summing the previous table's costs. */
 private def expandedCosts(previous: DirectionalCosts): DirectionalCosts = (for
@@ -30,7 +30,7 @@ yield (from, to) ->
   directionalMoves(from, to).map(sequence => sequenceCost(sequence, previous)).min).toMap
 
 /** Sum one emitted sequence's transitions, starting with the controller aimed at A. */
-def sequenceCost(sequence: Seq[DirectionalButton], costs: DirectionalCosts): Int = sequence
-  .foldLeft((DirectionalButton.Activate, 0)) { case ((previous, total), button) =>
-    (button, total + costs.getOrElse((previous, button), 0))
+def sequenceCost(sequence: Seq[DirectionalButton], costs: DirectionalCosts): Long = sequence
+  .foldLeft((DirectionalButton.Activate, 0L)) { case ((previous, total), button) =>
+    (button, total + costs.getOrElse((previous, button), 0L))
   }._2
