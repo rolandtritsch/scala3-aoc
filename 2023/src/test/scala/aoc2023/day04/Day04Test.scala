@@ -66,11 +66,33 @@ Card 6: 31 18 13 56 72 | 74 77 10 23 35 67 36 11"""
     test("part1 matches the official example"):
       assertTrue(parsed(example).map(part1) == Some(13L))
     ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).map(part2) == Some(30L))
+    ,
+    test("part2 keeps a card with no matching numbers un-copied"):
+      assertTrue(part2(Seq(Card(1, Seq(1), Seq(2)))) == 1L)
+    ,
+    test("part2 propagates copies won by duplicated cards"):
+      assertTrue(
+        part2(
+          Seq(Card(1, Seq(1, 2), Seq(1, 2)), Card(2, Seq(1), Seq(1)), Card(3, Seq(1), Seq(2)))
+        ) == 7L
+      )
+    ,
+    test("part2 stops copying at the last card"):
+      assertTrue(part2(Seq(Card(1, Seq(1, 2, 3), Seq(1, 2, 3)), Card(2, Seq(1), Seq(2)))) == 3L)
+    ,
     test("real input: part1"):
       for
         cards <- readFile("inputs/Day04.txt")
         result = part1(cards)
-      yield assertTrue(result == 23678L),
+      yield assertTrue(result == 23678L)
+    ,
+    test("real input: part2"):
+      for
+        cards <- readFile("inputs/Day04.txt")
+        result = part2(cards)
+      yield assertTrue(result == 15455663L),
   )
   end spec
 
