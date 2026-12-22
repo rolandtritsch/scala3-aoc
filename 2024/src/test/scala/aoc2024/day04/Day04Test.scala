@@ -48,7 +48,13 @@ object Day04Test extends ZIOSpecDefault:
       readFile("inputs/Day04.txt").map(search => assertTrue(search.grid.nonEmpty))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day04.txt").map(search => assertTrue(part1(search) == 2536)),
+      readFile("inputs/Day04.txt").map(search => assertTrue(part1(search) == 2536))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(9))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day04.txt").map(search => assertTrue(part2(search) == 1875)),
   )
   end spec
 
