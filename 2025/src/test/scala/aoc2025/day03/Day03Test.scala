@@ -33,7 +33,15 @@ object Day03Test extends ZIOSpecDefault:
     test("parse - single battery"):
       assertTrue(
         parse("sample", "5") ==
-          Left(AocError.ParseError("sample", "line 1: expected at least two batteries in '5'"))
+          Left(AocError.ParseError("sample", "line 1: expected at least twelve batteries in '5'"))
+      )
+    ,
+    test("parse - eleven batteries"):
+      assertTrue(
+        parse("sample", "12345678912") == Left(
+          AocError
+            .ParseError("sample", "line 1: expected at least twelve batteries in '12345678912'")
+        )
       )
     ,
     test("parse - invalid joltage digit"):
@@ -68,7 +76,24 @@ object Day03Test extends ZIOSpecDefault:
       assertTrue(parse("sample", example).map(part1) == Right(357L))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day03.txt").map(banks => assertTrue(part1(banks) == 17207L)),
+      readFile("inputs/Day03.txt").map(banks => assertTrue(part1(banks) == 17207L))
+    ,
+    test("maxOrderedJoltage - official example banks"):
+      assertTrue(
+        maxOrderedJoltage(bank("987654321111111"), 12) == Some(987654321111L),
+        maxOrderedJoltage(bank("811111111111119"), 12) == Some(811111111119L),
+        maxOrderedJoltage(bank("234234234234278"), 12) == Some(434234234278L),
+        maxOrderedJoltage(bank("818181911112111"), 12) == Some(888911112111L),
+      )
+    ,
+    test("maxOrderedJoltage - too few batteries"):
+      assertTrue(maxOrderedJoltage(bank("12345"), 12) == None)
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).flatMap(part2) == Right(3121910778619L))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day03.txt").map(banks => assertTrue(part2(banks) == Right(170997883706617L))),
   )
   end spec
 
