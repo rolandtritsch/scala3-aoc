@@ -12,9 +12,18 @@ object Main extends ZIOAppDefault:
       input01 <- day01.readFile("inputs/Day01.txt")
         .tapError(e => ZIO.logError(s"Day01 input failed: $e"))
       _ <- ZIO.logDebug(s"Day01 input: $input01")
-      answerDay01 = day01.part1(input01)
+      answerDay01 <- ZIO.fromEither(
+        day01.part1(input01)
+          .toRight(AocError.ValidationError("Day01 part1 needs a decimal digit on every line"))
+      ).tapError(e => ZIO.logError(s"Day01 part1 failed: $e"))
       _ <- ZIO.logDebug(s"Day01 part1 result: $answerDay01")
       _ <- Console.printLine(s"Day01 - part1: $answerDay01").orDie
+      answerDay01Part2 <- ZIO.fromEither(
+        day01.part2(input01)
+          .toRight(AocError.ValidationError("Day01 part2 needs a digit on every line"))
+      ).tapError(e => ZIO.logError(s"Day01 part2 failed: $e"))
+      _ <- ZIO.logDebug(s"Day01 part2 result: $answerDay01Part2")
+      _ <- Console.printLine(s"Day01 - part2: $answerDay01Part2").orDie
       input02 <- day02.readFile("inputs/Day02.txt")
         .tapError(e => ZIO.logError(s"Day02 input failed: $e"))
       _ <- ZIO.logDebug(s"Day02 input: $input02")
