@@ -110,8 +110,44 @@ object Day14Test extends ZIOSpecDefault:
         })
       )
     ,
+    test("adjacentPairs - counts robots sharing a tile once"):
+      val robots = Robots(Seq(
+        Robot(Position(0, 0), Velocity(0, 0)),
+        Robot(Position(0, 0), Velocity(0, 0)),
+        Robot(Position(1, 0), Velocity(0, 0)),
+      ))
+      assertTrue(adjacentPairs(robots, exampleSpace, 0) == 1)
+    ,
+    test("adjacentPairs - edges do not wrap into neighbours"):
+      val robots = Robots(Seq(
+        Robot(Position(0, 0), Velocity(0, 0)),
+        Robot(Position(10, 0), Velocity(0, 0)),
+        Robot(Position(0, 6), Velocity(0, 0)),
+      ))
+      assertTrue(adjacentPairs(robots, exampleSpace, 0) == 0)
+    ,
+    test("adjacentPairs - counts both axes of one cluster"):
+      val robots = Robots(Seq(
+        Robot(Position(2, 2), Velocity(0, 0)),
+        Robot(Position(3, 2), Velocity(0, 0)),
+        Robot(Position(2, 3), Velocity(0, 0)),
+      ))
+      assertTrue(adjacentPairs(robots, exampleSpace, 0) == 2)
+    ,
+    test("pictureSecond - finds the first touching second"):
+      val smallSpace = Space(5, 5)
+      val robots =
+        Robots(Seq(Robot(Position(0, 0), Velocity(0, 0)), Robot(Position(4, 0), Velocity(1, 0))))
+      assertTrue(pictureSecond(robots, smallSpace) == 2L)
+    ,
+    test("periodOf - least common multiple of both wrap sizes"):
+      assertTrue(periodOf(exampleSpace) == 77L, periodOf(Space(101, 103)) == 10403L)
+    ,
     test("part1 - real input"):
-      readFile("inputs/Day14.txt").map(robots => assertTrue(part1(robots) == 228457125L)),
+      readFile("inputs/Day14.txt").map(robots => assertTrue(part1(robots) == 228457125L))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day14.txt").map(robots => assertTrue(part2(robots) == 6493L)),
   )
   end spec
 
