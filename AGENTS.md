@@ -37,7 +37,13 @@
   by pushing a normal `aoc/claim/<year>/<day>/<part>` branch with the same
   `claim: ...` commit shape (worker label
   `manual-short-year-fallback-claim`), checking the remote branch list
-  first so two concurrent runs never claim the same real part.
+  first so two concurrent runs never claim the same real part. Once the
+  site confirms 2025 is complete (calendar shows 24* — day 12's completion
+  form already claimed), record that fact under the protocol's synthetic
+  year-completion key `2025/25/2` (`submitted: 2025/25/2 accepted
+  answer=auto source=claimed`), matching every other year's day-25 claim;
+  otherwise `claim_next_part.py` keeps re-offering the nonexistent days
+  13-25 forever.
 
 ## Company execution
 
