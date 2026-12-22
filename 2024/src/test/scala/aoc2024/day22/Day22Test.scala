@@ -72,6 +72,39 @@ object Day22Test extends ZIOSpecDefault:
     test("readFile - real input"):
       readFile("inputs/Day22.txt").map(secrets => assertTrue(secrets.size == 2244))
     ,
+    test("prices - first ten prices after 123"):
+      assertTrue(
+        parse("sample", "123").map(_.head).map(secret => prices(secret).take(10)) ==
+          Right(Seq(3, 0, 6, 5, 4, 4, 6, 4, 4, 2))
+      )
+    ,
+    test("priceChanges - changes of the first ten prices after 123"):
+      assertTrue(
+        parse("sample", "123").map(_.head).map(secret => priceChanges(prices(secret).take(10))) ==
+          Right(Seq(-3, 6, -1, -1, 0, 2, -2, 0, -2))
+      )
+    ,
+    test("sequenceCode - every four-change sequence encodes to a unique in-range code"):
+      val codes =
+        for
+          a <- -9 to 9
+          b <- -9 to 9
+          c <- -9 to 9
+          d <- -9 to 9
+        yield sequenceCode(Seq(a, b, c, d))
+      assertTrue(
+        codes.size == 130321,
+        codes.distinct.size == codes.size,
+        codes.min == 0,
+        codes.max == 130320,
+      )
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", "1\n2\n3\n2024").map(part2) == Right(23L))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day22.txt").map(secrets => assertTrue(part2(secrets) == 2089L))
+    ,
     test("readFile - missing resource"):
       readFile("inputs/Day22-missing.txt").either.map(result =>
         assertTrue(result.left.exists {
