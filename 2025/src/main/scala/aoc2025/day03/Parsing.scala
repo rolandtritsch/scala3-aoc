@@ -13,18 +13,21 @@ def parse(filename: String, input: String): Either[AocError, Seq[BatteryBank]] =
     }
 end parse
 
-/** Parse one line into a bank, requiring at least two batteries so part 1 can pick a pair. */
+/** Parse one line into a bank, requiring at least twelve batteries so part 2 can pick twelve. */
 private def parseBank(
     filename: String,
     lineNumber: Int,
     line: String,
 ): Either[AocError, BatteryBank] =
   val text = line.trim
-  if text.length < 2 then
-    Left(
-      AocError.ParseError(filename, s"line $lineNumber: expected at least two batteries in '$text'")
-    )
-  else parseDigits(filename, lineNumber, text).map(BatteryBank(_))
+  parseDigits(filename, lineNumber, text).flatMap { joltages =>
+    if joltages.length < 12 then
+      Left(
+        AocError
+          .ParseError(filename, s"line $lineNumber: expected at least twelve batteries in '$text'")
+      )
+    else Right(BatteryBank(joltages))
+  }
 end parseBank
 
 /** Translate every character of the line into a validated joltage. */
