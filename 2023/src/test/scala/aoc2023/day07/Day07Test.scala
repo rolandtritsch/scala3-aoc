@@ -83,7 +83,45 @@ object Day07Test extends ZIOSpecDefault:
       for
         handBids <- readFile("inputs/Day07.txt")
         result = part1(handBids)
-      yield assertTrue(result == 246795406L),
+      yield assertTrue(result == 246795406L)
+    ,
+    test("jokerHandType lets jokers complete the strongest type"):
+      assertTrue(
+        Seq[(String, HandType)](
+          "QJJQ2" -> HandType.FourOfAKind,
+          "JKKK2" -> HandType.FourOfAKind,
+          "J2233" -> HandType.FullHouse,
+          "JJ234" -> HandType.ThreeOfAKind,
+          "J2345" -> HandType.OnePair,
+          "32T3K" -> HandType.OnePair,
+          "KK677" -> HandType.TwoPair,
+          "JJJJ2" -> HandType.FiveOfAKind,
+          "JJJJJ" -> HandType.FiveOfAKind,
+          "23456" -> HandType.HighCard,
+        ).forall((raw, expected) => handOf(raw).map(jokerHandType).contains(expected))
+      )
+    ,
+    test("compareHandsWithJokers treats J as the weakest card"):
+      val jokerAgainstQueen =
+        for
+          left <- handOf("JKKK2")
+          right <- handOf("QQQQ2")
+        yield compareHandsWithJokers(left, right) < 0
+      val jokerAgainstTwo =
+        for
+          left <- handOf("J2345")
+          right <- handOf("22345")
+        yield compareHandsWithJokers(left, right) < 0
+      assertTrue(jokerAgainstQueen.contains(true) && jokerAgainstTwo.contains(true))
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).map(part2) == Some(5905L))
+    ,
+    test("real input: part2"):
+      for
+        handBids <- readFile("inputs/Day07.txt")
+        result = part2(handBids)
+      yield assertTrue(result == 249356515L),
   )
   end spec
 
