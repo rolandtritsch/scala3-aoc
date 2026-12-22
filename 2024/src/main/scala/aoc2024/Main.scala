@@ -7,6 +7,12 @@ object Main extends ZIOAppDefault:
 
   private val program: ZIO[Any, AocError, Unit] =
     for
+      input1 <- day01.readFile("inputs/Day01.txt")
+        .tapError(e => ZIO.logError(s"Day01 input failed: $e"))
+      _ <- ZIO.logDebug(s"Day01 input: $input1")
+      answerDay1 = day01.part1(input1)
+      _ <- ZIO.logDebug(s"Day01 part1 result: $answerDay1")
+      _ <- Console.printLine(s"Day01 - part1: $answerDay1").orDie
       input8 <- day08.readFile("inputs/Day08.txt")
         .tapError(e => ZIO.logError(s"Day08 input failed: $e"))
       _ <- ZIO.logDebug(s"Day08 input: $input8")
