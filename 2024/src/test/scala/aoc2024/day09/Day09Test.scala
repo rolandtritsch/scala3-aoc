@@ -58,7 +58,19 @@ object Day09Test extends ZIOSpecDefault:
       assertTrue(parse("sample", "12").map(part1) == Right(0))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day09.txt").map(disk => assertTrue(part1(disk) == 6432869891895L)),
+      readFile("inputs/Day09.txt").map(disk => assertTrue(part1(disk) == 6432869891895L))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(2858))
+    ,
+    test("part2 - file moves into an earlier free span"):
+      assertTrue(parse("sample", "131").map(part2) == Right(1))
+    ,
+    test("part2 - whole files left in place when no span fits"):
+      assertTrue(parse("sample", "12345").map(part2) == Right(132))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day09.txt").map(disk => assertTrue(part2(disk) == 6467290479134L)),
   )
   end spec
 
