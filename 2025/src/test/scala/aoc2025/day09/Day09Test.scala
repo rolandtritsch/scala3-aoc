@@ -79,7 +79,19 @@ object Day09Test extends ZIOSpecDefault:
       assertTrue(parse("sample", example).map(part1) == Right(50L))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day09.txt").map(floor => assertTrue(part1(floor) == 4777967538L)),
+      readFile("inputs/Day09.txt").map(floor => assertTrue(part1(floor) == 4777967538L))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).flatMap(part2) == Right(24L))
+    ,
+    test("part2 - non-orthogonal loop"):
+      assertTrue(
+        part2(Floor(Seq(Tile(0, 0), Tile(1, 0), Tile(1, 1)))) ==
+          Left(AocError.ValidationError("expected adjacent red tiles to share a row or column"))
+      )
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day09.txt").map(floor => assertTrue(part2(floor) == Right(1439894345L))),
   )
   end spec
 

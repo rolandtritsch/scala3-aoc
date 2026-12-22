@@ -14,7 +14,3 @@ def largestArea(tiles: Seq[Tile]): Long =
       .foldLeft(best)((innerBest, j) => innerBest.max(areaBetween(points(i), points(j))))
   }
 end largestArea
-
-/** Inclusive tile area of the rectangle spanned by two opposite corners. */
-private def areaBetween(a: Tile, b: Tile): Long =
-  (math.abs(a.x.toLong - b.x.toLong) + 1) * (math.abs(a.y.toLong - b.y.toLong) + 1)
