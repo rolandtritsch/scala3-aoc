@@ -111,7 +111,23 @@ object Day23Test extends ZIOSpecDefault:
       assertTrue(parse("sample", "ab-cd\ncd-ef").map(part1) == Right(0))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day23.txt").map(network => assertTrue(part1(network) == 1218)),
+      readFile("inputs/Day23.txt").map(network => assertTrue(part1(network) == 1218))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right("co,de,ka,ta"))
+    ,
+    test("part2 - single connection"):
+      assertTrue(parse("sample", "ab-cd").map(part2) == Right("ab,cd"))
+    ,
+    test("part2 - prefers the largest clique"):
+      assertTrue(
+        parse("sample", "ab-ac\nab-bc\nac-bc\ncd-ef").map(part2) == Right("ab,ac,bc"),
+        parse("sample", "ab-ac\nab-bc\nac-bc\ncd-ef").map(largestClique(_).size) == Right(3),
+      )
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day23.txt")
+        .map(network => assertTrue(part2(network) == "ah,ap,ek,fj,fr,jt,ka,ln,me,mp,qa,ql,zg")),
   )
   end spec
 
