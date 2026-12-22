@@ -52,11 +52,20 @@ object Day21Test extends ZIOSpecDefault:
     test("reachableCount matches the official example in 6 steps"):
       assertTrue(parsed(example).map(reachableCount(_, 6)) == Some(16))
     ,
+    test("reachableCountInfinite matches the official example in 6 steps"):
+      assertTrue(parsed(example).map(reachableCountInfinite(_, 6)) == Some(16L))
+    ,
     test("real input: part1"):
       for
         garden <- readFile("inputs/Day21.txt")
         result = part1(garden)
-      yield assertTrue(result == 3585),
+      yield assertTrue(result == 3585)
+    ,
+    test("real input: part2"):
+      for
+        garden <- readFile("inputs/Day21.txt")
+        result = part2(garden)
+      yield assertTrue(result == 597102953699891L),
   )
   end spec
 
