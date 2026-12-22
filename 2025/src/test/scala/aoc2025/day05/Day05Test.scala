@@ -74,7 +74,16 @@ object Day05Test extends ZIOSpecDefault:
       assertTrue(parse("sample", example).map(part1) == Right(3L))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day05.txt").map(database => assertTrue(part1(database) == 848L)),
+      readFile("inputs/Day05.txt").map(database => assertTrue(part1(database) == 848L))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(14L))
+    ,
+    test("part2 - overlapping and separate ranges"):
+      assertTrue(parse("sample", "3-5\n4-10\n20-20\n\n1\n").map(part2) == Right(9L))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day05.txt").map(database => assertTrue(part2(database) == 334714395325710L)),
   )
   end spec
 
