@@ -146,6 +146,46 @@ object Day15Test extends ZIOSpecDefault:
         )
       )
     ,
+    test("widen - small example doubles every tile"):
+      val widened = parse("sample", puzzle(smallMap, smallMoves)).map(p => widen(p.warehouse))
+      assertTrue(
+        widened.map(_.width) == Right(16),
+        widened.map(_.height) == Right(8),
+        widened.map(_.robot) == Right(Position(2, 4)),
+        widened.map(_.boxes.size) == Right(6),
+        widened.map(_.boxes.contains(Position(1, 6))) == Right(true),
+        widened.map(_.boxes.contains(Position(2, 8))) == Right(true),
+        widened.map(_.walls.contains(Position(2, 3))) == Right(true),
+      )
+    ,
+    test("part2 - official wide example"):
+      val wideExample = """#######
+                          |#...#.#
+                          |#.....#
+                          |#..OO@#
+                          |#..O..#
+                          |#.....#
+                          |#######""".stripMargin
+      assertTrue(parse("sample", puzzle(wideExample, "<vv<<^^<<^^")).map(part2) == Right(618))
+    ,
+    test("part2 - official larger example"):
+      assertTrue(parse("sample", puzzle(largerMap, largerMoves)).map(part2) == Right(9021))
+    ,
+    test("part2 - pushing a wide box into a wall vertically moves nothing"):
+      val blocked = "#####\n#.O.#\n#.@.#\n#...#\n#####\n\n^"
+      assertTrue(parse("sample", blocked).map(part2) == Right(104))
+    ,
+    test("part2 - vertical push shifts a whole stack of boxes"):
+      val stack = "#######\n#.....#\n#..O..#\n#..O..#\n#..@..#\n#.....#\n#######\n\n^"
+      assertTrue(parse("sample", stack).map(part2) == Right(312))
+    ,
+    test("part2 - horizontal push shifts a row of wide boxes"):
+      val row = "##########\n#@OO.O...#\n#........#\n##########\n\n>>>"
+      assertTrue(parse("sample", row).map(part2) == Right(106 + 108 + 110))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day15.txt").map(puzzle => assertTrue(part2(puzzle) == 1486520))
+    ,
     test("readFile - missing resource"):
       readFile("inputs/Day15-missing.txt").either.map(result =>
         assertTrue(result.left.exists {
