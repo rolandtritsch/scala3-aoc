@@ -49,11 +49,32 @@ object Day09Test extends ZIOSpecDefault:
     test("part1 matches the official example"):
       assertTrue(parsed(example).map(part1) == Some(114L))
     ,
+    test("extrapolateBackwards matches the first official history"):
+      assertTrue(extrapolateBackwards(History(Seq(0L, 3L, 6L, 9L, 12L, 15L))) == -3L)
+    ,
+    test("extrapolateBackwards matches the second official history"):
+      assertTrue(extrapolateBackwards(History(Seq(1L, 3L, 6L, 10L, 15L, 21L))) == 0L)
+    ,
+    test("extrapolateBackwards matches the third official history"):
+      assertTrue(extrapolateBackwards(History(Seq(10L, 13L, 16L, 21L, 30L, 45L))) == 5L)
+    ,
+    test("extrapolateBackwards repeats the only value of a single-value history"):
+      assertTrue(extrapolateBackwards(History(Seq(7L))) == 7L)
+    ,
+    test("part2 matches the official example"):
+      assertTrue(parsed(example).map(part2) == Some(2L))
+    ,
     test("real input: part1"):
       for
         histories <- readFile("inputs/Day09.txt")
         result = part1(histories)
-      yield assertTrue(result == 1884768153L),
+      yield assertTrue(result == 1884768153L)
+    ,
+    test("real input: part2"):
+      for
+        histories <- readFile("inputs/Day09.txt")
+        result = part2(histories)
+      yield assertTrue(result == 1031L),
   )
   end spec
 
