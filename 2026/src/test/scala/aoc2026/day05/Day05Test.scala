@@ -88,7 +88,16 @@ object Day05Test extends ZIOSpecDefault:
       }
     ,
     test("part1 - real input"):
-      readFile("inputs/Day05.txt").map(buttons => assertTrue(part1(buttons) == 23141L)),
+      readFile("inputs/Day05.txt").map(buttons => assertTrue(part1(buttons) == 23141L))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(35332647L))
+    ,
+    test("part2 - press exceeding four digits does nothing"):
+      assertTrue(parse("sample", "[9] [bksp]").map(part2) == Right(11106L))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day05.txt").map(buttons => assertTrue(part2(buttons) == 40354128L)),
   )
   end spec
 
