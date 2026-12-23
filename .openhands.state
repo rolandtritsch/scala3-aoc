@@ -3145,6 +3145,12 @@
       "status": "accepted",
       "verified_at": "2026-12-22T16:36:41Z"
     },
+    "2025/12/2": {
+      "answer": "auto",
+      "source": "claimed",
+      "status": "accepted",
+      "verified_at": "2026-12-23T07:57:00Z"
+    },
     "2026/07/1": {
       "answer": "17517,15487",
       "source": "submitted",
@@ -3153,7 +3159,7 @@
     }
   },
   "schema": 2,
-  "updated_at": "2026-12-23T07:41:28Z",
+  "updated_at": "2026-12-23T07:57:00Z",
   "years": {
     "2025": {
       "day_count": 12,
