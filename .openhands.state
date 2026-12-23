@@ -5,7 +5,11 @@
     "status": "accepted",
     "verified_at": "2026-12-20T12:32:05.033581Z"
   },
-  "next_year_probe": null,
+  "next_year_probe": {
+    "checked_at": "2026-12-23T14:03:46Z",
+    "exists": false,
+    "year": 2027
+  },
   "parts": {
     "2015/01/1": {
       "answer": "138",
@@ -3297,7 +3301,7 @@
     }
   },
   "schema": 2,
-  "updated_at": "2026-12-23T13:51:17Z",
+  "updated_at": "2026-12-23T14:03:46Z",
   "years": {
     "2025": {
       "day_count": 12,
