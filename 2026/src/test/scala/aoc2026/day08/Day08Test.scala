@@ -118,6 +118,9 @@ object Day08Test extends ZIOSpecDefault:
     test("part1 - official example"):
       assertTrue(part1(examplePuzzle) == Right("dceacbed"))
     ,
+    test("part2 - official example"):
+      assertTrue(part2(examplePuzzle) == Right("edebcaac"))
+    ,
     test("readFile - real input"):
       readFile("inputs/Day08.txt").map(puzzle =>
         assertTrue(puzzle == Puzzle(seed("qkftmdcw"), passwordStart(1485), passwordLength(16)))
@@ -133,7 +136,11 @@ object Day08Test extends ZIOSpecDefault:
     ,
     test("part1 - real input"):
       readFile("inputs/Day08.txt")
-        .map(puzzle => assertTrue(part1(puzzle) == Right("kmtfcdmtqtqwcdmk"))),
+        .map(puzzle => assertTrue(part1(puzzle) == Right("kmtfcdmtqtqwcdmk")))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day08.txt")
+        .map(puzzle => assertTrue(part2(puzzle) == Right("cftmkfqwmdcmkfqw"))),
   )
   end spec
 
