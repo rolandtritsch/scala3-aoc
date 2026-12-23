@@ -67,7 +67,22 @@ object Day02Test extends ZIOSpecDefault:
       )
     ,
     test("part1 - real input"):
-      readFile("inputs/Day02.txt").map(program => assertTrue(part1(program) == 3697L)),
+      readFile("inputs/Day02.txt").map(program => assertTrue(part1(program) == 3697L))
+    ,
+    test("part2 - official example rybryb"):
+      assertTrue(parse("sample", "rybryb").map(part2) == Right(32L))
+    ,
+    test("part2 - official example vrvbvg"):
+      assertTrue(parse("sample", "vrvbvg").map(part2) == Right(33L))
+    ,
+    test("part2 - official example groovyyoyo"):
+      assertTrue(parse("sample", "groovyyoyo").map(part2) == Right(55L))
+    ,
+    test("part2 - official example roygbvroygbvroygbv"):
+      assertTrue(parse("sample", "roygbvroygbvroygbv").map(part2) == Right(103L))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day02.txt").map(program => assertTrue(part2(program) == 6109L)),
   )
   end spec
 
