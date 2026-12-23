@@ -13,6 +13,21 @@ object Day04Test extends ZIOSpecDefault:
                                   |??b?????
                                   |???""".stripMargin
 
+  private val officialPart2Document = """rro??
+                                        |?g
+                                        |?g???
+                                        |??r?????
+                                        |??g?
+                                        |??
+                                        |yy?v?o
+                                        |???v
+                                        |b?g??
+                                        |?y??v?or
+                                        |????r?o
+                                        |??
+                                        |?????
+                                        |?r??v?r""".stripMargin
+
   private def exampleAnswer(barcode: String): Either[AocError, Long] = parse("sample", barcode)
     .map(part1)
 
@@ -77,7 +92,21 @@ object Day04Test extends ZIOSpecDefault:
       )
     ,
     test("part1 - real input"):
-      readFile("inputs/Day04.txt").map(barcodes => assertTrue(part1(barcodes) == 7993L)),
+      readFile("inputs/Day04.txt").map(barcodes => assertTrue(part1(barcodes) == 7993L))
+    ,
+    test("part2 - official example document"):
+      assertTrue(parse("sample", officialPart2Document).map(part2) == Right(16L))
+    ,
+    test("part2 - newlines join lines into one barcode instead of summing them"):
+      assertTrue(parse("sample", "rg\nrg").map(part2) == Right(2L))
+    ,
+    test("part2 - single illegible cell needs one instruction"):
+      assertTrue(parse("sample", "?").map(part2) == Right(1L))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day04.txt").map(barcodes =>
+        assertTrue(part2(barcodes) == 1709L, barcodes.flatMap(_.cells).length == 20000)
+      ),
   )
   end spec
 
