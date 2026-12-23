@@ -34,7 +34,7 @@ object Day10Test extends ZIOSpecDefault:
 
   private val example = s"$firstRegion\n\n$secondRegion\n\n$thirdRegion"
 
-  private def errorMessage(result: Either[AocError, Seq[Region]]): Option[String] = result match
+  private def errorMessage[Answer](result: Either[AocError, Answer]): Option[String] = result match
     case Left(AocError.ParseError(_, message))   => Some(message)
     case Left(AocError.ValidationError(message)) => Some(message)
     case Left(AocError.FileReadError(_, _))      => None
@@ -99,6 +99,34 @@ object Day10Test extends ZIOSpecDefault:
         case _ => false
       assertTrue(result)
     ,
+    test("part2 - first official region is 21"):
+      assertTrue(parse("sample", firstRegion).flatMap(part2) == Right(21L))
+    ,
+    test("part2 - second official region is 16"):
+      assertTrue(parse("sample", secondRegion).flatMap(part2) == Right(16L))
+    ,
+    test("part2 - third official region is 34"):
+      assertTrue(parse("sample", thirdRegion).flatMap(part2) == Right(34L))
+    ,
+    test("part2 - official example product is 11424"):
+      assertTrue(parse("sample", example).flatMap(part2) == Right(11424L))
+    ,
+    test("part2 - single robot walks two steps to the shelter"):
+      assertTrue(parse("sample", "#@.S#").flatMap(part2) == Right(2L))
+    ,
+    test("part2 - robots sharing a cell are rejected"):
+      assertTrue(
+        errorMessage(parse("sample", "#@S@S#").flatMap(part2))
+          .contains("region 1: robots 1 and 2 share walkable cell (0, 1)")
+      )
+    ,
+    test("part2 - unreachable shelter reports a validation error"):
+      val result = parse("sample", "#@#S#").flatMap(part2) match
+        case Left(AocError.ValidationError(message)) => message ==
+            "region 1 cannot settle its robots in broadcast mode"
+        case _ => false
+      assertTrue(result)
+    ,
     test("readFile - real input"):
       readFile("inputs/Day10.txt").map(regions =>
         assertTrue(
@@ -117,7 +145,10 @@ object Day10Test extends ZIOSpecDefault:
       }
     ,
     test("part1 - real input"):
-      readFile("inputs/Day10.txt").map(regions => assertTrue(part1(regions) == Right(53973319680L))),
+      readFile("inputs/Day10.txt").map(regions => assertTrue(part1(regions) == Right(53973319680L)))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day10.txt").map(regions => assertTrue(part2(regions) == Right(1120801500L))),
   )
   end spec
 
