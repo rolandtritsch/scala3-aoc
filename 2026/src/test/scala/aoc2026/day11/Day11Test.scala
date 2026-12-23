@@ -122,7 +122,26 @@ object Day11Test extends ZIOSpecDefault:
       )
     ,
     test("part1 - real input"):
-      readFile("inputs/Day11.txt").map(software => assertTrue(part1(software) == 20000939L)),
+      readFile("inputs/Day11.txt").map(software => assertTrue(part1(software) == 20000939L))
+    ,
+    test("part2 - official example counts 40 location IDs"):
+      assertTrue(parse("sample", example).map(part2) == Right(40L))
+    ,
+    test("part2 - unconditional instructions have one preimage"):
+      assertTrue(
+        part2(Software(Seq(Instruction.Add(5, None)))) == 1L,
+        part2(Software(Seq(Instruction.SubtractFrom(10, None)))) == 1L,
+      )
+    ,
+    test("part2 - condition splits changed and unchanged preimages"):
+      assertTrue(
+        part2(Software(Seq(Instruction.Add(1, Some(Condition.LessThan(2026)))))) == 2L,
+        part2(Software(Seq(Instruction.SubtractFrom(10, Some(Condition.LessThan(0)))))) == 2L,
+        part2(Software(Seq(Instruction.Add(1, Some(Condition.GreaterThan(2026)))))) == 1L,
+      )
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day11.txt").map(software => assertTrue(part2(software) == 181611556387898L)),
   )
   end spec
 
