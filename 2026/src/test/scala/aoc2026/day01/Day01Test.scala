@@ -82,6 +82,15 @@ object Day01Test extends ZIOSpecDefault:
     test("part1 - ties pick the smaller ID first"):
       assertTrue(parse("sample", "9\n9\n9\n7\n7\n7\n5\n5\n5\n5\n3").map(part1) == Right(315L))
     ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).map(part2) == Right(193050L))
+    ,
+    test("part2 - ties pick the smaller ID first"):
+      assertTrue(parse("sample", "9\n9\n9\n7\n7\n7\n5\n5\n5\n5\n3").map(part2) == Right(189L))
+    ,
+    test("part2 - all distinct IDs pick the three smallest"):
+      assertTrue(parse("sample", "4\n3\n2\n1").map(part2) == Right(6L))
+    ,
     test("readFile - real input"):
       readFile("inputs/Day01.txt").map(list => assertTrue(list.length == 2033))
     ,
@@ -94,7 +103,10 @@ object Day01Test extends ZIOSpecDefault:
       )
     ,
     test("part1 - real input"):
-      readFile("inputs/Day01.txt").map(list => assertTrue(part1(list) == 122120325L)),
+      readFile("inputs/Day01.txt").map(list => assertTrue(part1(list) == 122120325L))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day01.txt").map(list => assertTrue(part2(list) == 134809948L)),
   )
   end spec
 
