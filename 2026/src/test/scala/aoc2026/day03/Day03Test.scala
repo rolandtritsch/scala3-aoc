@@ -65,6 +65,62 @@ object Day03Test extends ZIOSpecDefault:
                                 |#####
                                 |#####""".stripMargin
 
+  private val oneRotatedSquare = Seq(
+    """#...#
+      |.....
+      |.....
+      |.....
+      |#...#""".stripMargin,
+    """.#...
+      |....#
+      |.....
+      |#....
+      |...#.""".stripMargin,
+    """..#..
+      |.....
+      |#...#
+      |.....
+      |..#..""".stripMargin,
+    """....#..
+      |.......
+      |#......
+      |.......
+      |......#
+      |.......
+      |..#....""".stripMargin,
+  )
+
+  private val sixSquares = Seq(
+    """#..#..#
+      |.......
+      |.......
+      |#..#..#
+      |.......
+      |.......
+      |#..#..#""".stripMargin,
+    """..#....
+      |....#..
+      |.#....#
+      |...#...
+      |#....#.
+      |..#....
+      |....#..""".stripMargin,
+  )
+
+  private val rotatedFiveSquares = """#.###
+                                     |.##.#
+                                     |##.##
+                                     |.#.#.
+                                     |.##.#""".stripMargin
+
+  private val fullSevenBySeven = """#######
+                                   |#######
+                                   |#######
+                                   |#######
+                                   |#######
+                                   |#######
+                                   |#######""".stripMargin
+
   private def errorMessage(result: Either[AocError, Forest]): Option[String] = result match
     case Left(AocError.ParseError(_, message))   => Some(message)
     case Left(AocError.ValidationError(message)) => Some(message)
@@ -72,6 +128,8 @@ object Day03Test extends ZIOSpecDefault:
     case Right(_)                                => None
 
   private def countOf(text: String): Option[Long] = parse("sample", text).toOption.map(part1)
+
+  private def rotatedCountOf(text: String): Option[Long] = parse("sample", text).toOption.map(part2)
 
   def spec: Spec[Any, Any] = suite("Day03")(
     test("parse - official example shape"):
@@ -128,7 +186,28 @@ object Day03Test extends ZIOSpecDefault:
       }
     ,
     test("part1 - real input"):
-      readFile("inputs/Day03.txt").map(forest => assertTrue(part1(forest) == 270L)),
+      readFile("inputs/Day03.txt").map(forest => assertTrue(part1(forest) == 270L))
+    ,
+    test("part2 - each single rotated-square example has one square"):
+      assertTrue(oneRotatedSquare.forall(map => rotatedCountOf(map).contains(1L)))
+    ,
+    test("part2 - each six-square rotated example has six squares"):
+      assertTrue(sixSquares.forall(map => rotatedCountOf(map).contains(6L)))
+    ,
+    test("part2 - rotated example with four small and one large square has five squares"):
+      assertTrue(rotatedCountOf(rotatedFiveSquares).contains(5L))
+    ,
+    test("part2 - full seven by seven map has 196 squares"):
+      assertTrue(rotatedCountOf(fullSevenBySeven).contains(196L))
+    ,
+    test("part2 - empty map has no squares"):
+      assertTrue(rotatedCountOf(".....\n.....\n").contains(0L))
+    ,
+    test("part2 - single tree has no squares"):
+      assertTrue(rotatedCountOf("#").contains(0L))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day03.txt").map(forest => assertTrue(part2(forest) == 821L)),
   )
   end spec
 
