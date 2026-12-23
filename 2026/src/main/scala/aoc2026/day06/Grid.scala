@@ -104,12 +104,9 @@ private def axisIndex(size: Int, fromEnd: Int, fromOrigin: Int): Either[AocError
     .toRight(AocError.ValidationError("the wiring is not a square grid"))
 
 /** Check that no two lights were placed at the same coordinate. */
-private def checkCoordinates(positions: Map[LightId, Coordinate]): Either[AocError, Unit] = Either
-  .cond(
-    positions.values.toSet.size == positions.size,
-    (),
-    AocError.ValidationError("two lights share the same grid coordinate"),
-  )
+private def checkCoordinates(positions: Map[LightId, Coordinate]): Either[AocError, Unit] =
+  val distinct = positions.values.toSet.size == positions.size
+  Either.cond(distinct, (), AocError.ValidationError("two lights share the same grid coordinate"))
 
 /** Re-check every wire against the computed coordinates: each joins lights one step apart. */
 private def checkWires(
@@ -132,13 +129,18 @@ private def checkConnection(
     _ <- Either.cond(
       math.abs(first.x - second.x) + math.abs(first.y - second.y) == 1,
       (),
-      AocError.ValidationError(s"lights ${lightIdValue(connection.first)} and ${lightIdValue(
-          connection.second
-        )} are not adjacent in the grid"),
+      notAdjacent(connection),
     )
   yield ()
 end checkConnection
 
+/** The error for a wire whose lights are not one grid step apart. */
+private def notAdjacent(connection: Connection): AocError =
+  val first = lightIdValue(connection.first)
+  val second = lightIdValue(connection.second)
+  AocError.ValidationError(s"lights $first and $second are not adjacent in the grid")
+
 /** The error for a wired light that the reconstruction left without a coordinate. */
-private def unplaced(light: LightId): AocError = AocError
-  .ValidationError(s"light ${lightIdValue(light)} has no grid coordinate")
+private def unplaced(light: LightId): AocError =
+  val message = s"light ${lightIdValue(light)} has no grid coordinate"
+  AocError.ValidationError(message)
