@@ -5,6 +5,7 @@
     "status": "accepted",
     "verified_at": "2026-12-20T12:32:05.033581Z"
   },
+  "next_year_probe": null,
   "parts": {
     "2015/01/1": {
       "answer": "138",
@@ -3139,6 +3140,12 @@
       "verified_at": "2026-12-22T18:25:17Z"
     }
   },
-  "schema": 1,
-  "updated_at": "2026-12-22T18:25:17Z"
+  "schema": 2,
+  "updated_at": "2026-12-23T06:52:12Z",
+  "years": {
+    "2026": {
+      "day_count": 12,
+      "day_count_confirmed_at": "2026-12-23T06:52:12Z"
+    }
+  }
 }
