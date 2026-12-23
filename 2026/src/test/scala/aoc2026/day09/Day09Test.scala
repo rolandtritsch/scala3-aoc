@@ -94,7 +94,26 @@ object Day09Test extends ZIOSpecDefault:
       )
     ,
     test("part1 - real input"):
-      readFile("inputs/Day09.txt").map(board => assertTrue(part1(board) == Right(8116659078L))),
+      readFile("inputs/Day09.txt").map(board => assertTrue(part1(board) == Right(8116659078L)))
+    ,
+    test("part2 - official tiny example"):
+      assertTrue(parse("sample", tinyExample).flatMap(part2) == Right(50104L))
+    ,
+    test("part2 - official six-by-six example"):
+      assertTrue(parse("sample", sixBySix).flatMap(part2) == Right(662985L))
+    ,
+    test("part2 - official ten-by-ten example"):
+      assertTrue(parse("sample", tenByTen).flatMap(part2) == Right(2663193L))
+    ,
+    test("part2 - contradictory board reports a validation error"):
+      val result = parse("sample", "F").flatMap(part2) match
+        case Left(AocError.ValidationError(message)) => message ==
+            "no valid trace shape at row 0, column 0"
+        case _ => false
+      assertTrue(result)
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day09.txt").map(board => assertTrue(part2(board) == Right(8818499963L))),
   )
   end spec
 
