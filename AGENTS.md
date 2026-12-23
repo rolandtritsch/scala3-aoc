@@ -28,22 +28,21 @@
   has days 1-12 only and days 13-25 return 404. Day 12 part 1 is that
   year's final puzzle, and day 12 part 2 is the year-completion form (POST
   `12/answer` with `level=2`/`answer=0`, the same role day 25 part 2 plays
-  in a 25-day year). The `.openhands.state` year-completion key
-  (`YYYY/25/2`, which `aoc-workflow`'s `claim_next_part.py` looks for) has
-  no 2025 counterpart, so a 2025 sweep has to stop at day 12. Because
-  `claim_next_part.py`'s candidate list still includes days 13-25 for such
-  a year, a run that receives one of those nonexistent claims must delete
-  that claim branch and manually claim the lowest still-missing real part
-  by pushing a normal `aoc/claim/<year>/<day>/<part>` branch with the same
-  `claim: ...` commit shape (worker label
-  `manual-short-year-fallback-claim`), checking the remote branch list
-  first so two concurrent runs never claim the same real part. Once the
-  site confirms 2025 is complete (calendar shows 24* — day 12's completion
-  form already claimed), record that fact under the protocol's synthetic
-  year-completion key `2025/25/2` (`submitted: 2025/25/2 accepted
-  answer=auto source=claimed`), matching every other year's day-25 claim;
-  otherwise `claim_next_part.py` keeps re-offering the nonexistent days
-  13-25 forever.
+  in a 25-day year). `oh-aoc-solver-scala`'s `probe_next_year.py` now
+  discovers a year's real day-count automatically, once, at bootstrap time
+  (binary search against the live site), and records it in
+  `.openhands.state`'s `years.<year>.day_count` — so `claim_next_part.py`
+  never generates a candidate for a nonexistent day in the first place.
+  There should be no need for manual intervention when a short year comes
+  up again.
+
+  (Historical note: before that fix existed, a 2025 run worked around the
+  gap itself by manually claiming real parts past the nonexistent-day
+  offers and writing a synthetic `2025/25/2` year-completion key — this
+  incorrectly marked the year done while `2025/10/2` and `2025/11/2` were
+  still unsolved. Both the synthetic key and this paragraph's superseded
+  "manual-short-year-fallback-claim" procedure were removed once the real
+  fix landed.)
 
 ## Company execution
 
