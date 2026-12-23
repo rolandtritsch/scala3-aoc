@@ -116,7 +116,17 @@ object Day10Test extends ZIOSpecDefault:
     ,
     test("part1 - real input"):
       readFile("inputs/Day10.txt").flatMap(factory => ZIO.fromEither(part1(factory)))
-        .map(answer => assertTrue(answer == 417)),
+        .map(answer => assertTrue(answer == 417))
+    ,
+    test("part2 - tiny machine"):
+      assertTrue(parse("sample", tiny).flatMap(part2) == Right(7))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", example).flatMap(part2) == Right(33))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day10.txt").flatMap(factory => ZIO.fromEither(part2(factory)))
+        .map(answer => assertTrue(answer == 16765)),
   )
   end spec
 
