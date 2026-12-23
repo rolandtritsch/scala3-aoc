@@ -144,7 +144,72 @@ object Day06Test extends ZIOSpecDefault:
       )
     ,
     test("part1 - real input"):
-      readFile("inputs/Day06.txt").map(wiring => assertTrue(part1(wiring) == Right(lightId(1072)))),
+      readFile("inputs/Day06.txt").map(wiring => assertTrue(part1(wiring) == Right(lightId(1072))))
+    ,
+    test("layOut - official example"):
+      assertTrue(
+        parse("sample", example).flatMap(layOut).map(layout =>
+          layout.positions.get(lightId(6)) == Some(Coordinate(1, 1)) &&
+            layout.positions.values.toSet.size == 9
+        ) == Right(true)
+      )
+    ,
+    test("layOut - wiring that is not a grid"):
+      assertTrue(
+        parse("sample", "1-2\n2-3").flatMap(layOut) ==
+          Left(AocError.ValidationError("expected four corner lights, found 1"))
+      )
+    ,
+    test("layOut - disconnected wiring"):
+      assertTrue(
+        parse("sample", "1-2\n2-3\n3-4\n4-1\n5-6").flatMap(layOut) ==
+          Left(AocError.ValidationError("the wiring does not connect every light"))
+      )
+    ,
+    test("part2 - official example"):
+      assertTrue(
+        parse("sample", example).flatMap(wiring =>
+          part2(
+            wiring,
+            Seq(
+              Placement(lightId(1), Coordinate(11, 20)),
+              Placement(lightId(2), Coordinate(10, 22)),
+              Placement(lightId(3), Coordinate(12, 20)),
+            ),
+            lightId(7),
+          )
+        ) == Right(Coordinate(12, 22))
+      )
+    ,
+    test("part2 - placed light is not in the wiring"):
+      assertTrue(
+        parse("sample", example).flatMap(wiring =>
+          part2(wiring, Seq(Placement(lightId(42), Coordinate(11, 20))), lightId(7))
+        ) == Left(AocError.ValidationError("light 42 is not in the wiring"))
+      )
+    ,
+    test("part2 - placements that do not match the wiring"):
+      assertTrue(
+        parse("sample", example).flatMap(wiring =>
+          part2(
+            wiring,
+            Seq(Placement(lightId(1), Coordinate(0, 0)), Placement(lightId(2), Coordinate(0, 0))),
+            lightId(7),
+          )
+        ) == Left(AocError.ValidationError("the placed lights do not match the wiring"))
+      )
+    ,
+    test("part2 - placements that leave the orientation open"):
+      assertTrue(
+        parse("sample", example).flatMap(wiring =>
+          part2(wiring, Seq(Placement(lightId(1), Coordinate(0, 0))), lightId(7))
+        ) == Left(AocError.ValidationError("the placed lights leave 8 orientations"))
+      )
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day06.txt").map(wiring =>
+        assertTrue(part2(wiring, referencePlacements, targetLight) == Right(Coordinate(31, 38)))
+      ),
   )
   end spec
 
