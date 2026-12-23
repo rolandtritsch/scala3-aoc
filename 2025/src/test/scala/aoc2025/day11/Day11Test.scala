@@ -17,6 +17,20 @@ object Day11Test extends ZIOSpecDefault:
                           |hhh: ccc fff iii
                           |iii: out""".stripMargin
 
+  private val filterExample = """svr: aaa bbb
+                                |aaa: fft
+                                |fft: ccc
+                                |bbb: tty
+                                |tty: ccc
+                                |ccc: ddd eee
+                                |ddd: hub
+                                |hub: fff
+                                |eee: dac
+                                |dac: fff
+                                |fff: ggg hhh
+                                |ggg: out
+                                |hhh: out""".stripMargin
+
   private val tinyWiring = Wiring(Map(Device("you") -> Seq(Device("out"))))
 
   def spec: Spec[Any, Any] = suite("Day11")(
@@ -98,7 +112,19 @@ object Day11Test extends ZIOSpecDefault:
       assertTrue(parse("sample", example).map(part1) == Right(5L))
     ,
     test("part1 - real input"):
-      readFile("inputs/Day11.txt").map(wiring => assertTrue(part1(wiring) == 543L)),
+      readFile("inputs/Day11.txt").map(wiring => assertTrue(part1(wiring) == 543L))
+    ,
+    test("part2 - tiny wiring"):
+      assertTrue(parse("sample", "you: out").map(part2) == Right(0L))
+    ,
+    test("part2 - single path through both filter devices"):
+      assertTrue(parse("sample", "svr: dac\ndac: fft\nfft: out").map(part2) == Right(1L))
+    ,
+    test("part2 - official example"):
+      assertTrue(parse("sample", filterExample).map(part2) == Right(2L))
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day11.txt").map(wiring => assertTrue(part2(wiring) == 479511112939968L)),
   )
   end spec
 
