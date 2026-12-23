@@ -173,7 +173,51 @@ object Day07Test extends ZIOSpecDefault:
     ,
     test("part1 - real input"):
       readFile("inputs/Day07.txt")
-        .map(puzzle => assertTrue(part1(puzzle) == Right(Position(17517, 15487)))),
+        .map(puzzle => assertTrue(part1(puzzle) == Right(Position(17517, 15487))))
+    ,
+    test("part2 - official example has no X"):
+      assertTrue(
+        part2(examplePuzzle) ==
+          Left(AocError.ValidationError("could not resolve the X's coordinates"))
+      )
+    ,
+    test("part2 - X between two known locations"):
+      assertTrue(
+        parse("sample", "A is at 0,0\nB is at 4,6\nX is between A and B").flatMap(part2) ==
+          Right(Position(2, 3))
+      )
+    ,
+    test("part2 - X fixed only by combining midpoint equations"):
+      assertTrue(
+        parse(
+          "sample",
+          "A is at 0,0\nB is at 6,0\nP is between A and Q\nQ is between B and P\nX is between P and Q",
+        ).flatMap(part2) == Right(Position(3, 0))
+      )
+    ,
+    test("part2 - X underdetermined by its equations"):
+      assertTrue(
+        parse("sample", "A is at 0,0\nX is between A and B").flatMap(part2) ==
+          Left(AocError.ValidationError("could not resolve the X's coordinates"))
+      )
+    ,
+    test("part2 - X at whole coordinates only"):
+      assertTrue(
+        parse("sample", "A is at 0,0\nB is at 1,0\nX is between A and B").flatMap(part2) ==
+          Left(AocError.ValidationError("could not resolve the X's coordinates"))
+      )
+    ,
+    test("part2 - contradictory instructions"):
+      assertTrue(
+        parse(
+          "sample",
+          "A is at 1,1\nB is at 3,3\nC is at 5,5\nM is between A and B\nM is between A and C\nX is between M and A",
+        ).flatMap(part2) == Left(AocError.ValidationError("could not resolve the X's coordinates"))
+      )
+    ,
+    test("part2 - real input"):
+      readFile("inputs/Day07.txt")
+        .map(puzzle => assertTrue(part2(puzzle) == Right(Position(15699, 13150)))),
   )
   end spec
 
